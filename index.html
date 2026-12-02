@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<link rel="icon" href="favicon.ico" type="image/x-icon">
-<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link rel="icon" href="/KKB-HUB-SYSTEM/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="/KKB-HUB-SYSTEM/favicon.ico" type="image/x-icon">
 
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="KKB-HUB-SYSTEM">
@@ -25,6 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{
   /* KKB-HUB-SYSTEM: wad hospital yang hangat. Krim kertas, merah salib KKB, maroon gelap, mint scrub. Layout: rel kiri + bento kad bulat. */
   --cream:#FFF4E8; --paper:#FFFCF7; --red:#D3343A; --maroon:#5E1A20; --mint:#9ED9C8; --mint-deep:#23806F;
@@ -468,7 +469,6 @@ html{scrollbar-color:#C79A97 transparent}
 .jk-tbl.hidemoney .jk-money{display:none}
 .rs-type{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rs-opt{display:grid;gap:2px;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);transition:.2s}.rs-opt span{font-size:24px}.rs-opt b{font-size:16px}.rs-opt small{font-size:12px;opacity:.7}.rs-opt:hover{transform:translateY(-2px)}.rs-opt.on{border-color:var(--red);background:#FFF0EE;box-shadow:0 6px 16px -10px rgba(200,56,60,.6)}
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{
  --cream:#080E1A!important;--paper:#101A2B!important;--red:#16C7B7!important;--maroon:#0B1424!important;
  --mint:#8BE9DE!important;--mint-deep:#16A99D!important;--butter:#F3C969!important;
@@ -2249,13 +2249,13 @@ function annForm(){const tk=myToday();modal(`<h3>${L('Buat pengumuman','Buat pen
  let type='meeting';$$('[data-at]',m).forEach(b=>b.onclick=()=>{type=b.dataset.at;$$('[data-at]',m).forEach(x=>x.classList.toggle('on',x===b));$('#anMeet',m).classList.toggle('hide',type!=='meeting');$('#anUntil',m).classList.toggle('hide',type==='meeting');Snd.play('nav')});
  $('#anf',m).onsubmit=async e=>{e.preventDefault();const d={type,title:$('#ant',m).value.trim(),body:$('#anb',m).value.trim(),pinned:$('#anpin',m).checked,by:S.me.id,at:now()};
   if(type==='meeting'){d.date=$('#and',m).value;d.time=$('#anh',m).value||'00:00';d.place=$('#anp',m).value.trim();if(!d.date){toast(L('Sila isi tarikh','Isi tanggal dulu'),'err');return}}else{d.until=$('#anu',m).value||''}
-  if(await safe(Store.add('announce',d),L('Pengumuman diterbitkan','Pengumuman diterbitkan'))){logAct('buat pengumuman',d.title);close()}}})}
+  if(await safe(Store.add('announce',d),L('Pengumuman diterbitkan','Pengumuman diterbitkan'))){logAct('buat pengumuman',d.title);if(whOn('announce')){const lines=[`📢 **${d.title}**`];if(d.type==='meeting'){lines.push(`📅 ${d.date} · ${d.time||'00:00'} MYT`);if(d.place)lines.push(`📍 ${d.place}`)}if(d.body)lines.push('',d.body);lines.push('',`— ${S.me?.name||'KKB-HUB-SYSTEM'} · KKB-HUB-SYSTEM`);sendDiscord('announce',lines.join('\n'),null,true).then(ok=>{if(!ok)toast(L('Pengumuman disimpan, tetapi gagal dihantar ke Discord.','Pengumuman disimpan, tetapi gagal dikirim ke Discord.'),'err')})}close()}}})}
 function bindAnn(el){$$('[data-anndel]',el).forEach(b=>b.onclick=()=>modal(`<h3>${L('Padam pengumuman ini?','Hapus pengumuman ini?')}</h3><div class="row" style="margin-top:14px"><button class="btn red" id="yes">${L('Padam','Hapus')}</button><button class="btn ghost" data-close>${L('Batal','Batal')}</button></div>`,(m,close)=>{$('#yes',m).onclick=async()=>{await safe(Store.del('announce/'+b.dataset.anndel),L('Pengumuman dipadam','Pengumuman dihapus'));close()}}));
  $$('[data-annpin]',el).forEach(b=>b.onclick=()=>{const a=S.announce.find(x=>x.id===b.dataset.annpin);safe(Store.update('announce/'+a.id,{pinned:!a.pinned}))});
  $('#annNew')&&($('#annNew').onclick=annForm)}
 
 /* ---------------- Discord webhook ---------------- */
-const WH_KEYS=[['kawalan','#bilik-kawalan'],['pukat','#pembelian-pukat'],['storage','#storage'],['cuti','#apply-cuti'],['resign','#resign'],['gaji','#gaji']];
+const WH_KEYS=[['kawalan','#bilik-kawalan'],['pukat','#pembelian-pukat'],['storage','#storage'],['cuti','#apply-cuti'],['resign','#resign'],['gaji','#gaji'],['announce','#announcement']];
 const WH_RE=/^https:\/\/(?:ptb\.|canary\.)?(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/;
 const whOn=k=>!!(S.webhooks||{})[k];
 function dataURLtoBlob(d){const [hd,b]=d.split(',');const bin=atob(b);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(hd.match(/:(.*?);/)||[])[1]||'image/jpeg'})}
@@ -3029,8 +3029,8 @@ R.dev=el=>{
  <form id="roleAddForm" class="grid g3" style="align-items:end"><div class="field"><label for="newRoleName">Nama role</label><input id="newRoleName" maxlength="40" required placeholder="Contoh: SUPERVISOR"></div><div class="field"><label for="newRoleShort">Singkatan</label><input id="newRoleShort" maxlength="12" placeholder="Contoh: SUP"></div><div class="field"><label for="newRoleRank">Tahap akses (0–9)</label><input id="newRoleRank" type="number" min="0" max="9" value="0" required></div><div><button class="btn red" type="submit">＋ Tambah role</button></div></form>
  <div class="sep"></div><div class="list" id="customRoleList">${(S.customRoles||[]).length?(S.customRoles||[]).map((r,i)=>`<div class="li" style="align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:160px"><b>${esc(r.name)}</b><div class="muted" style="font-size:12px">Singkatan: ${esc(r.short||r.name)} · Tahap akses: ${Number(r.rank)||0} · Susunan: ${i+1}</div></div><button type="button" class="btn sm ghost" data-role-up="${i}" ${i===0?'disabled':''} title="Naikkan">↑</button><button type="button" class="btn sm ghost" data-role-down="${i}" ${i===(S.customRoles||[]).length-1?'disabled':''} title="Turunkan">↓</button><button type="button" class="btn sm ghost" data-role-edit="${i}">Edit nama / jabatan</button><button type="button" class="btn sm ghost" data-role-del="${i}">Padam</button></div>`).join(''):'<div class="empty">Belum ada role tambahan.</div>'}</div>
  <p class="muted" style="font-size:12px;margin-top:10px">Tahap 0 = staff biasa. Tahap lebih tinggi membuka fungsi pengurusan mengikut sistem akses sedia ada. Role asal sistem tidak boleh dipadam dari sini.</p></div>
- <form class="card" id="whf" style="margin-bottom:16px"><div class="card-h"><h3 class="grow">Webhook Discord</h3><span class="chip ${WH_KEYS.every(([k])=>whOn(k))?'mint':'butter'}">${WH_KEYS.filter(([k])=>whOn(k)).length}/5 ${L('aktif','aktif')}</span></div>
- <p class="muted" style="margin-bottom:12px">${L('Tampal URL webhook setiap channel. Form di web akan dihantar automatik ke channel itu. Jangan kongsi URL ini dengan sesiapa.','Tempel URL webhook tiap channel. Form di web akan otomatis terkirim ke channel itu. Jangan bagikan URL ini ke siapa pun.')}</p>
+ <form class="card" id="whf" style="margin-bottom:16px"><div class="card-h"><h3 class="grow">Webhook Discord</h3><span class="chip ${WH_KEYS.every(([k])=>whOn(k))?'mint':'butter'}">${WH_KEYS.filter(([k])=>whOn(k)).length}/${WH_KEYS.length} ${L('aktif','aktif')}</span></div>
+ <p class="muted" style="margin-bottom:12px">${L('Tampal URL webhook setiap channel. Pengumuman baharu juga boleh dihantar automatik ke #announcement. Jangan kongsi URL ini dengan sesiapa.','Tempel URL webhook tiap channel. Pengumuman baru juga dapat dikirim otomatis ke #announcement. Jangan bagikan URL ini ke siapa pun.')}</p>
  <div class="stack">${WH_KEYS.map(([k,ch])=>`<div class="row" style="flex-wrap:nowrap"><span class="chip ${whOn(k)?'mint':''}" style="min-width:150px">${ch}</span><input type="password" data-wh="${k}" value="${esc((S.webhooks||{})[k]||'')}" placeholder="https://discord.com/api/webhooks/..." autocomplete="off" style="flex:1"><button type="button" class="btn sm ghost" data-whshow="${k}" aria-label="Tunjuk">👁</button><button type="button" class="btn sm" data-whtest="${k}">${L('Uji','Tes')}</button></div>`).join('')}</div>
  <div class="sep"></div><h4 style="margin-bottom:6px">${L('ID role untuk tag di surat resign (pilihan)','ID role untuk tag di surat resign (opsional)')}</h4>
  <p class="muted" style="font-size:13px;margin-bottom:10px">${L('Discord: Tetapan Pengguna → Advanced → hidupkan Developer Mode. Kemudian Server Settings → Roles → klik kanan role → Copy Role ID.','Discord: User Settings → Advanced → nyalakan Developer Mode. Lalu Server Settings → Roles → klik kanan role → Copy Role ID.')}</p>
