@@ -2540,6 +2540,7 @@ R.cuti=el=>{
 };
 R.resign=async el=>{
  const mine=S.resign.filter(c=>c.staffId===S.me.id).sort((a,b)=>b.at-a.at);const ty=S.ui.rsType||'resign';const isCd=ty==='cd';const meCd=!!S.me.cd;
+ const savedLetterTemplate=await Store.get('settings/'+(isCd?'cdLetterTemplate':'resignLetterTemplate'))||{};
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>${L('Resign / CD','Resign / CD')} ${whChip('resign')}</h2><p class="muted">${L('Borang ini dihantar kepada BA BL, KP dan TKP yang mengurus resign dan CD.','Formulir ini dikirim ke BA BL, KP dan TKP yang mengurus resign dan CD.')}</p></div></div>
  ${meCd?`<div class="card butter" style="margin-bottom:14px"><div class="card-h"><span style="font-size:30px">⏸️</span><div class="grow"><h3>${L('Kamu sedang CD','Kamu sedang CD')}</h3><div class="muted" style="font-size:13px">${S.me.cdSince?L('Sejak','Sejak')+' '+esc(fmtDT(S.me.cdSince)):''}</div></div><button class="btn red" id="cdBack">🔙 ${L('Saya dah balik bertugas','Saya sudah kembali bertugas')}</button></div></div>`:''}
  <div class="grid g2" style="align-items:start"><form class="card stack" id="rsf">
@@ -2564,7 +2565,7 @@ R.resign=async el=>{
  const generatedLetter=()=>{const v=letterValues();return isCd?cdLetter(v.name,v.position,v.date,v.back,v.reason):resignLetter(v.name,v.position,v.date,v.reason)};
  const prev=()=>{const v=letterValues();const generated=generatedLetter();const txt=savedLetterTemplate?.text?applyResignTemplate(savedLetterTemplate.text,v):generated;$('#rsPrev').value!==undefined?($('#rsPrev').value=txt):($('#rsPrev').textContent=txt)};
  $('#rs1').oninput=prev;$('#rs2').oninput=prev;if(isDev())$('#rsPosition').oninput=prev;
- if($('#rsSaveTemplate'))$('#rsSaveTemplate').onclick=async()=>{const v=letterValues();const current=$('#rsPrev').value;const template=resignTemplateFromText(current,v,isCd);const ok=await safe(Store.set('settings/'+(isCd?'cdLetterTemplate':'resignLetterTemplate'),{text:template,updatedAt:now(),updatedBy:S.me.id,updatedByName:S.me.name}), 'Teks surat berjaya disimpan untuk semua staff');if(ok){savedLetterTemplate=savedLetterTemplate||{};savedLetterTemplate.text=template;$('#rsTemplateStatus').textContent='Tersimpan. Boleh edit dan simpan semula bila-bila masa.';logAct('kemas kini templat surat',isCd?'CD':'Resign')}};
+ if($('#rsSaveTemplate'))$('#rsSaveTemplate').onclick=async()=>{const v=letterValues();const current=$('#rsPrev').value;const template=resignTemplateFromText(current,v,isCd);const ok=await safe(Store.set('settings/'+(isCd?'cdLetterTemplate':'resignLetterTemplate'),{text:template,updatedAt:now(),updatedBy:S.me.id,updatedByName:S.me.name}), 'Teks surat berjaya disimpan untuk semua staff');if(ok){savedLetterTemplate.text=template;$('#rsTemplateStatus').textContent='Tersimpan. Boleh edit dan simpan semula bila-bila masa.';logAct('kemas kini templat surat',isCd?'CD':'Resign')}};
  if(isCd){$('#rsB').onchange=()=>{const on=$('#rsB').value==='date';$('#rsBd').classList.toggle('hide',!on);$('#rsBd').required=on;if(on&&!$('#rsBd').value)$('#rsBd').value=$('#rs1').value;prev()};$('#rsBd').oninput=prev}
  prev();
  $('#rsf').onsubmit=async e=>{e.preventDefault();const dt=$('#rs1').value,rs=$('#rs2').value.trim(),bk=back();if(bk&&bk<dt){toast(L('Tarikh kembali sebelum tarikh mula.','Tanggal kembali sebelum tanggal mulai.'),'err');Snd.play('err');return}
