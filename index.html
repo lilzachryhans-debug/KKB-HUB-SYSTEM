@@ -1,31 +1,30 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<link rel="icon" href="/KKB-HUB-SYSTEM/favicon.ico" type="image/x-icon">
-<link rel="shortcut icon" href="/KKB-HUB-SYSTEM/favicon.ico" type="image/x-icon">
-
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="KKB-HUB-SYSTEM">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KKB-HUB-SYSTEM · Portal Rasmi KKB</title>
-<meta name="description" content="Portal rasmi KKB-HUB-SYSTEM untuk pengurusan Kementerian Kesihatan Bloodline: dashboard, bilik kawalan, pembelian pukat, storan, cuti, rekod jam kerja dan gaji, SOP, kod pakaian, carta organisasi, pengumuman, IBAN kakitangan, sembang staff, maklum balas, pengurusan kakitangan dan KKB Sim 3D.">
+<meta name="description" content="Portal staff KKB: bilik kawalan, pembelian pukat, storage, cuti, rekap jam kerja & gaji, SOP, uniform, kos rawatan dan KKB Sim 3D.">
 <meta name="theme-color" content="#0b1420">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KKB-HUB-SYSTEM">
 <meta property="og:title" content="KKB-HUB-SYSTEM · Kementerian Kesihatan Bloodline">
-<meta property="og:description" content="Portal rasmi KKB-HUB-SYSTEM untuk pengurusan Kementerian Kesihatan Bloodline: dashboard, bilik kawalan, pembelian pukat, storan, cuti, rekod jam kerja dan gaji, SOP, kod pakaian, carta organisasi, pengumuman, IBAN kakitangan, sembang staff, maklum balas, pengurusan kakitangan dan KKB Sim 3D.">
-<meta property="og:url" content="https://lilzachryhans-debug.github.io/KKB-HUB-SYSTEM/">
+<meta property="og:description" content="Portal KKB-HUB-SYSTEM untuk pengurusan staff, announcement, SOP, uniform, pembelian pukat, storage, cuti, jam kerja dan gaji.">
 <meta property="og:image" content="https://lilzachryhans-debug.github.io/KKB-HUB-SYSTEM/kkb-logo-social.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="498">
-<meta name="twitter:image" content="https://lilzachryhans-debug.github.io/KKB-HUB-SYSTEM/kkb-logo-social.png">
+<meta property="og:image:secure_url" content="https://lilzachryhans-debug.github.io/KKB-HUB-SYSTEM/kkb-logo-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Logo KKB-HUB-SYSTEM">
+<meta property="og:url" content="https://lilzachryhans-debug.github.io/KKB-HUB-SYSTEM/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KKB-HUB-SYSTEM · Kementerian Kesihatan Bloodline">
+<meta name="twitter:description" content="Portal KKB-HUB-SYSTEM untuk pengurusan staff, announcement, SOP, uniform, pembelian pukat, storage, cuti, jam kerja dan gaji.">
+<meta name="twitter:image" content="https://lilzachryhans-debug.github.io/KKB-HUB-SYSTEM/kkb-logo-social.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{
   /* KKB-HUB-SYSTEM: wad hospital yang hangat. Krim kertas, merah salib KKB, maroon gelap, mint scrub. Layout: rel kiri + bento kad bulat. */
   --cream:#FFF4E8; --paper:#FFFCF7; --red:#D3343A; --maroon:#5E1A20; --mint:#9ED9C8; --mint-deep:#23806F;
@@ -469,6 +468,7 @@ html{scrollbar-color:#C79A97 transparent}
 .jk-tbl.hidemoney .jk-money{display:none}
 .rs-type{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rs-opt{display:grid;gap:2px;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);transition:.2s}.rs-opt span{font-size:24px}.rs-opt b{font-size:16px}.rs-opt small{font-size:12px;opacity:.7}.rs-opt:hover{transform:translateY(-2px)}.rs-opt.on{border-color:var(--red);background:#FFF0EE;box-shadow:0 6px 16px -10px rgba(200,56,60,.6)}
 
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{
  --cream:#080E1A!important;--paper:#101A2B!important;--red:#16C7B7!important;--maroon:#0B1424!important;
  --mint:#8BE9DE!important;--mint-deep:#16A99D!important;--butter:#F3C969!important;
@@ -1141,16 +1141,6 @@ img.dashboard-crest{display:block!important;visibility:visible!important;positio
   .login.login-v2{max-width:none!important;margin:0!important;}
   .login-v2 .login-side{align-items:center!important;}
 }
-
-/* FIX: paparkan imej preview IC walaupun gaya global menyembunyikan semua img */
-#icDrop img, #spDrop img, .dropz img {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  max-width: 100% !important;
-  height: auto !important;
-}
-#icDrop img { max-height: 220px !important; object-fit: contain !important; }
 </style>
 
 <style id="kkb-black-red-white-neon-theme">
@@ -1403,6 +1393,73 @@ html{scrollbar-color:#344d63 #0b1420}
 @media(prefers-reduced-motion:reduce){
  .ecg path{animation:none}
 }
+</style>
+
+
+<style id="kkb-nextgen-medical-redesign">
+/* KKB-HUB | independent clinical operations interface redesign */
+:root{--ink:#eaf2f7!important;--paper:#0a1118!important;--white:#101b25!important;--red:#e34d5b!important;--maroon:#8f2636!important;--mint:#27c6b2!important;--butter:#d9edf0!important;--muted:#91a4b2!important;--line:#263744!important;--display:Inter,ui-sans-serif,system-ui,sans-serif!important;--body:Inter,ui-sans-serif,system-ui,sans-serif!important}
+html,body{background:#081018!important;color:#eaf2f7!important;font-family:Inter,ui-sans-serif,system-ui,sans-serif!important}
+body{background:radial-gradient(ellipse at 80% -15%,rgba(34,190,174,.12),transparent 38%),#081018!important}
+#app{min-height:100vh}
+.shell{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;gap:0!important;max-width:none!important;width:100%!important;min-height:100vh!important;padding:0!important;background:transparent!important}
+.rail{position:sticky!important;top:0!important;height:100vh!important;width:248px!important;max-height:100vh!important;overflow-y:auto!important;padding:26px 16px 18px!important;background:#0d1922!important;border:0!important;border-right:1px solid #243642!important;border-radius:0!important;display:flex!important;flex-direction:column!important;gap:22px!important;box-shadow:12px 0 40px rgba(0,0,0,.16)!important}
+.brand{padding:4px 8px 20px!important;border-bottom:1px solid #263944!important;gap:12px!important;align-items:center!important}
+.brand-logo{width:42px!important;height:42px!important;object-fit:contain!important;border-radius:12px!important;background:#172a35!important;padding:5px!important}
+.brand-name{font-size:14px!important;letter-spacing:.06em!important;font-weight:850!important;color:#f2f7fa!important}
+.brand-sub{font-size:9px!important;line-height:1.5!important;color:#8ca2ae!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+.nav{display:flex!important;flex-direction:column!important;gap:5px!important;overflow:visible!important;padding:0 2px!important}
+.nav-group{margin:18px 10px 7px!important;color:#6f8794!important;font-size:9px!important;letter-spacing:.16em!important;font-weight:850!important;text-transform:uppercase!important}
+.nav a,.nav button{border:0!important;border-radius:10px!important;background:transparent!important;color:#a9bac4!important;padding:11px 12px!important;font-size:12px!important;font-weight:650!important;transition:background .18s,color .18s!important}
+.nav a:hover,.nav button:hover{background:#172b36!important;color:#fff!important}
+.nav a.on{background:linear-gradient(100deg,rgba(35,194,174,.2),rgba(35,194,174,.06))!important;color:#61e1ce!important;box-shadow:inset 3px 0 #28c9b4!important}
+.me{margin-top:auto!important;padding:13px 10px!important;border:1px solid #2b404b!important;border-radius:14px!important;background:#13232d!important;gap:10px!important}
+.me b{font-size:11px!important;color:#edf5f7!important}.me span{color:#91a5af!important}
+.main{min-width:0!important;padding:0 34px 42px!important;background:transparent!important}
+.topbar{position:sticky!important;top:0!important;z-index:20!important;min-height:78px!important;margin:0 -34px 28px!important;padding:14px 34px!important;background:rgba(8,16,24,.88)!important;backdrop-filter:blur(18px)!important;border:0!important;border-bottom:1px solid #243540!important;border-radius:0!important;display:flex!important;align-items:center!important}
+.topbar h3{font-size:18px!important;letter-spacing:-.03em!important;color:#edf5f7!important}
+.topbar .muted{color:#8197a3!important;font-size:11px!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+#myClock{background:#12232d!important;border:1px solid #2b4650!important;color:#a8c2c9!important;border-radius:8px!important;font-size:10px!important}
+.ecg{opacity:.16!important;max-width:130px!important}
+.card,.panel,.modal,.li,.list,.tbl-wrap,.page,.content,.main .box{background:#101c26!important;color:#e8f1f5!important;border:1px solid #263a46!important;border-radius:16px!important;box-shadow:0 12px 30px rgba(0,0,0,.14)!important}
+.card{padding:20px!important}
+.hero{grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr)!important;gap:18px!important;margin-bottom:24px!important}
+.hero-main{min-height:280px!important;border:1px solid rgba(67,216,194,.28)!important;border-radius:20px!important;background:linear-gradient(125deg,#12333a 0%,#10242e 55%,#14212c 100%)!important;padding:30px!important;display:flex!important;align-items:center!important}
+.hero-main:after{content:"✚";position:absolute;right:7%;top:7%;font-size:150px;font-weight:900;color:rgba(90,221,204,.055);pointer-events:none}
+.hero-main .txt{max-width:70%!important;gap:12px!important}.hero-main h1{font-size:clamp(25px,3vw,38px)!important;line-height:1.12!important;letter-spacing:-.05em!important;color:#f3fbfb!important}
+.dashboard-brand-title{font-size:11px!important;letter-spacing:.22em!important;color:#64dfcf!important}.dashboard-brand-sub{font-size:9px!important;letter-spacing:.14em!important;color:#9cb7bd!important}
+.dashboard-crest{width:74px!important;height:74px!important;object-fit:contain!important;opacity:.9!important;filter:drop-shadow(0 8px 20px rgba(0,0,0,.2))!important}
+.hero .chip{background:#21464b!important;color:#bdf7ed!important;border:1px solid #39716d!important;border-radius:6px!important}
+.hero .btn{border-radius:8px!important;font-size:11px!important;padding:11px 15px!important}
+button,.btn,.chip,.badge,.tab,.iconbtn{border-radius:9px!important;box-shadow:none!important;transition:transform .16s,background .16s!important}
+button,.btn{font-weight:700!important;letter-spacing:.01em!important}
+.btn.red,.btn.mint,.btn.butter,.chip.red,.chip.mint,.chip.butter{background:#1d746e!important;color:#eafffc!important;border:1px solid #32988d!important}
+.btn.ghost{background:#142530!important;color:#c4d6dc!important;border:1px solid #314955!important}
+button:hover,.btn:hover{transform:translateY(-1px)!important}
+input,select,textarea{background:#0b151e!important;color:#eaf2f7!important;border:1px solid #304653!important;border-radius:9px!important;outline:none!important}
+input:focus,select:focus,textarea:focus{border-color:#35c9b5!important;box-shadow:0 0 0 3px rgba(53,201,181,.12)!important}
+label{color:#a8bac3!important;font-size:10px!important;font-weight:750!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+.muted,.subtle{color:#8da2ad!important}
+table{color:#dce8ed!important}th{background:#172832!important;color:#9fb6bf!important}td,th{border-color:#263b46!important}tr:hover td{background:rgba(45,191,174,.045)!important}
+hr,.divider{border-color:#263b46!important}
+.modal-backdrop{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(8px)!important}
+.modal{background:#101d27!important;border:1px solid #36505b!important}
+.toasts>div{background:#142630!important;color:#edf7f7!important;border:1px solid #34535c!important}
+/* Login is now a clean split clinical welcome screen */
+.login.login-v2{min-height:100vh!important;display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(390px,.9fr)!important;background:#081018!important;gap:0!important;padding:0!important}
+.login-art{min-height:100vh!important;position:relative!important;overflow:hidden!important;padding:clamp(35px,7vw,100px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;background:linear-gradient(145deg,#123b40 0%,#102a35 48%,#0b1721 100%)!important;border:0!important;border-radius:0!important}
+.login-art:before{content:"";position:absolute;width:540px;height:540px;border:1px solid rgba(117,230,212,.15);border-radius:50%;right:-160px;top:-150px;box-shadow:0 0 0 55px rgba(117,230,212,.025),0 0 0 110px rgba(117,230,212,.02)}
+.login-art:after{content:"MEDICAL OPERATIONS / STAFF PORTAL";position:absolute;bottom:35px;left:clamp(35px,7vw,100px);font-size:9px;letter-spacing:.2em;color:#7fa9a9}
+.login-brand-mark{position:relative!important;width:82px!important;height:82px!important;margin-bottom:35px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:22px!important;padding:12px!important}
+.login-brand-logo{width:100%!important;height:100%!important;object-fit:contain!important}
+.login-copy{position:relative!important;max-width:620px!important}.login-copy .eyebrow{font-size:10px!important;letter-spacing:.24em!important;color:#7ce0d0!important;font-weight:800!important}.login-copy h1{font-size:clamp(50px,8vw,100px)!important;letter-spacing:-.08em!important;line-height:1!important;color:#f4fbfc!important;margin:18px 0!important}.login-copy h1 span{color:#51d4c1!important}.login-copy p{max-width:420px!important;font-size:16px!important;line-height:1.7!important;color:#b1c9cd!important}.login-pills span{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;color:#c5e4e2!important;border-radius:7px!important;padding:8px 11px!important;font-size:10px!important}
+.login-side{display:flex!important;align-items:center!important;justify-content:center!important;padding:40px!important;background:#0b141d!important;border:0!important;border-radius:0!important}
+.login-card.login-card-v2{width:min(100%,440px)!important;padding:clamp(25px,4vw,44px)!important;background:#111f2a!important;border:1px solid #2c424e!important;border-radius:20px!important;box-shadow:0 30px 90px rgba(0,0,0,.28)!important}
+.login-form-top h2{font-size:29px!important;letter-spacing:-.05em!important;color:#f0f7f8!important}.login-card .muted{font-size:12px!important;line-height:1.7!important}.login-submit{width:100%!important;min-height:48px!important;background:#168f83!important;border:0!important;border-radius:9px!important;font-size:12px!important;letter-spacing:.06em!important}
+.float-emoji,.orbit{opacity:.18!important}
+@media(max-width:900px){.shell{grid-template-columns:205px minmax(0,1fr)!important}.rail{width:205px!important;padding:20px 11px!important}.main{padding:0 20px 30px!important}.topbar{margin:0 -20px 22px!important;padding:12px 20px!important}.hero{grid-template-columns:1fr!important}}
+@media(max-width:680px){.shell{display:block!important}.rail{position:relative!important;top:auto!important;width:100%!important;height:auto!important;max-height:none!important;padding:12px!important;border-right:0!important;border-bottom:1px solid #263b46!important}.brand{padding:3px 5px 10px!important}.nav{flex-direction:row!important;overflow-x:auto!important;gap:6px!important;padding-bottom:4px!important}.nav-group{display:none!important}.nav a,.nav button{white-space:nowrap!important;flex:0 0 auto!important;padding:9px 11px!important}.me{display:none!important}.main{padding:0 13px 25px!important}.topbar{position:relative!important;margin:0 -13px 17px!important;padding:12px 13px!important;min-height:62px!important}.topbar h3{font-size:14px!important}.ecg{display:none!important}.hero-main{min-height:260px!important;padding:22px!important}.hero-main .txt{max-width:100%!important}.dashboard-crest{width:52px!important;height:52px!important}.login.login-v2{grid-template-columns:1fr!important}.login-art{min-height:310px!important;padding:34px 26px!important}.login-art:after{left:26px;bottom:18px}.login-brand-mark{width:55px!important;height:55px!important;margin-bottom:16px!important}.login-copy h1{font-size:54px!important;margin:10px 0!important}.login-copy p{font-size:12px!important}.login-side{padding:22px 14px!important}.login-card.login-card-v2{padding:24px!important}.login-form-top h2{font-size:24px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 </head>
@@ -2249,13 +2306,13 @@ function annForm(){const tk=myToday();modal(`<h3>${L('Buat pengumuman','Buat pen
  let type='meeting';$$('[data-at]',m).forEach(b=>b.onclick=()=>{type=b.dataset.at;$$('[data-at]',m).forEach(x=>x.classList.toggle('on',x===b));$('#anMeet',m).classList.toggle('hide',type!=='meeting');$('#anUntil',m).classList.toggle('hide',type==='meeting');Snd.play('nav')});
  $('#anf',m).onsubmit=async e=>{e.preventDefault();const d={type,title:$('#ant',m).value.trim(),body:$('#anb',m).value.trim(),pinned:$('#anpin',m).checked,by:S.me.id,at:now()};
   if(type==='meeting'){d.date=$('#and',m).value;d.time=$('#anh',m).value||'00:00';d.place=$('#anp',m).value.trim();if(!d.date){toast(L('Sila isi tarikh','Isi tanggal dulu'),'err');return}}else{d.until=$('#anu',m).value||''}
-  if(await safe(Store.add('announce',d),L('Pengumuman diterbitkan','Pengumuman diterbitkan'))){logAct('buat pengumuman',d.title);if(whOn('announce')){const lines=[`📢 **${d.title}**`];if(d.type==='meeting'){lines.push(`📅 ${d.date} · ${d.time||'00:00'} MYT`);if(d.place)lines.push(`📍 ${d.place}`)}if(d.body)lines.push('',d.body);lines.push('',`— ${S.me?.name||'KKB-HUB-SYSTEM'} · KKB-HUB-SYSTEM`);sendDiscord('announce',lines.join('\n'),null,true).then(ok=>{if(!ok)toast(L('Pengumuman disimpan, tetapi gagal dihantar ke Discord.','Pengumuman disimpan, tetapi gagal dikirim ke Discord.'),'err')})}close()}}})}
+  if(await safe(Store.add('announce',d),L('Pengumuman diterbitkan','Pengumuman diterbitkan'))){logAct('buat pengumuman',d.title);close()}}})}
 function bindAnn(el){$$('[data-anndel]',el).forEach(b=>b.onclick=()=>modal(`<h3>${L('Padam pengumuman ini?','Hapus pengumuman ini?')}</h3><div class="row" style="margin-top:14px"><button class="btn red" id="yes">${L('Padam','Hapus')}</button><button class="btn ghost" data-close>${L('Batal','Batal')}</button></div>`,(m,close)=>{$('#yes',m).onclick=async()=>{await safe(Store.del('announce/'+b.dataset.anndel),L('Pengumuman dipadam','Pengumuman dihapus'));close()}}));
  $$('[data-annpin]',el).forEach(b=>b.onclick=()=>{const a=S.announce.find(x=>x.id===b.dataset.annpin);safe(Store.update('announce/'+a.id,{pinned:!a.pinned}))});
  $('#annNew')&&($('#annNew').onclick=annForm)}
 
 /* ---------------- Discord webhook ---------------- */
-const WH_KEYS=[['kawalan','#bilik-kawalan'],['pukat','#pembelian-pukat'],['storage','#storage'],['cuti','#apply-cuti'],['resign','#resign'],['gaji','#gaji'],['announce','#announcement']];
+const WH_KEYS=[['kawalan','#bilik-kawalan'],['pukat','#pembelian-pukat'],['storage','#storage'],['cuti','#apply-cuti'],['resign','#resign'],['gaji','#gaji']];
 const WH_RE=/^https:\/\/(?:ptb\.|canary\.)?(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/;
 const whOn=k=>!!(S.webhooks||{})[k];
 function dataURLtoBlob(d){const [hd,b]=d.split(',');const bin=atob(b);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(hd.match(/:(.*?);/)||[])[1]||'image/jpeg'})}
@@ -2447,93 +2504,33 @@ function renderChatList(jump){const box=$('#chatList');if(!box)return;const col=
 }
 
 R.sop=el=>{
- if(!S.sopData){
-  if(!S.sopLoading){S.sopLoading=true;Store.get('content/sop').then(d=>{S.sopData=d&&d.sections?d.sections:JSON.parse(JSON.stringify(SOP));S.sopLoading=false;rerender(true)}).catch(()=>{S.sopData=JSON.parse(JSON.stringify(SOP));S.sopLoading=false;rerender(true)})}
-  el.innerHTML='<div class="card"><div class="empty">Memuatkan SOP…</div></div>';return;
- }
- const data=S.sopData,keys=Object.keys(data),cur=(S.ui.sop&&data[S.ui.sop])?S.ui.sop:(keys[0]||''),q=(S.ui.sopq||'').toLowerCase(),edit=can('staff')||isDev();
- const hits=q?keys.flatMap(k=>(data[k].items||[]).map((t,i)=>({k,t,i})).filter(x=>String(x.t).toLowerCase().includes(q))):[];
- el.innerHTML=`<div class="page-h"><div class="grow"><h2>SOP Kerja</h2><p class="muted">Rujukan dan panduan kerja KKB.</p></div><div style="width:min(320px,100%)"><input type="text" id="sq" placeholder="Cari dalam SOP… (cth: bandage)" value="${esc(S.ui.sopq||'')}" aria-label="Cari SOP"></div></div>
- ${edit?`<div class="row" style="margin-bottom:14px"><button class="btn red" id="sopAddSection">＋ Tambah Bahagian SOP</button></div>`:''}
- ${q?`<div class="card"><h3 style="margin-bottom:10px">${hits.length} hasil untuk "${esc(q)}"</h3><div class="list">${hits.map(h=>`<div class="li"><span class="chip red">${esc(h.k)} #${h.i+1}</span><div class="grow">${esc(h.t)}</div></div>`).join('')||'<div class="empty">Tiada hasil</div>'}</div></div>`:
- cur?`<div class="tabs" role="tablist" style="margin-bottom:16px">${keys.map(k=>`<button role="tab" class="${k===cur?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
- <div class="card"><div class="card-h"><h3 class="grow" style="font-size:24px">${esc(cur)}</h3>${data[cur].note?`<span class="chip butter">${esc(data[cur].note)}</span>`:''}${edit?`<button class="btn sm red" id="sopDeleteSection">🗑 Padam Bahagian</button>`:''}</div>
- <ol class="ol">${(data[cur].items||[]).map((t,i)=>`<li style="display:flex;align-items:center;gap:12px"><span class="grow" style="min-width:0">${cur==='Bind Keyboard'?`<span class="copybox"><code>${esc(String(t).split(' (')[0])}</code><button class="btn sm" data-cp="${esc(String(t).split(' (')[0])}">Salin</button></span><span class="muted" style="font-size:13px">${esc(String(t).includes('(')?'('+String(t).split(' (')[1]:'')}</span>`:esc(t)}</span>${edit?`<span style="display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-shrink:0;margin-left:auto"><button class="btn sm" data-sopedititem="${i}" title="Edit SOP">✎ Edit</button><button class="btn sm red" data-sopdelitem="${i}" title="Padam SOP">🗑 Delete</button></span>`:''}</li>`).join('')}</ol>
- ${edit?`<div class="row" style="margin-top:14px"><button class="btn" id="sopAddItem">＋ Tambah SOP</button></div>`:''}</div>`:
- `<div class="card"><div class="empty">Belum ada bahagian SOP. Tekan “Tambah Bahagian SOP” untuk mula.</div></div>`}`;
+ const keys=Object.keys(SOP);const cur=S.ui.sop||keys[0];const q=(S.ui.sopq||'').toLowerCase();
+ const hits=q?keys.flatMap(k=>SOP[k].items.map((t,i)=>({k,t,i})).filter(x=>x.t.toLowerCase().includes(q))):[];
+ el.innerHTML=`<div class="page-h"><div class="grow"><h2>SOP Kerja</h2><p class="muted">Diambil dari forum #sop-kerja. Wajib baca dan fahami.</p></div><div style="width:min(320px,100%)"><input type="text" id="sq" placeholder="Cari dalam SOP… (cth: bandage)" value="${esc(S.ui.sopq||'')}" aria-label="Cari SOP"></div></div>
+ ${q?`<div class="card"><h3 style="margin-bottom:10px">${hits.length} ${L('hasil untuk','hasil untuk')} "${esc(q)}"</h3><div class="list">${hits.map(h=>`<div class="li"><span class="chip red">${esc(h.k)} #${h.i+1}</span><div class="grow">${esc(h.t)}</div></div>`).join('')||'<div class="empty">Tiada hasil</div>'}</div></div>`:
+ `<div class="tabs" role="tablist" style="margin-bottom:16px">${keys.map(k=>`<button role="tab" class="${k===cur?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+ <div class="card"><div class="card-h"><h3 class="grow" style="font-size:24px">${esc(cur)}</h3>${SOP[cur].note?`<span class="chip butter">${esc(SOP[cur].note)}</span>`:''}</div>
+ <ol class="ol">${SOP[cur].items.map(t=>`<li><span>${cur==='Bind Keyboard'?`<span class="copybox"><code>${esc(t.split(' (')[0])}</code><button class="btn sm" data-cp="${esc(t.split(' (')[0])}">Salin</button></span><span class="muted" style="font-size:13px">${esc(t.includes('(')?'('+t.split(' (')[1]:'')}</span>`:esc(t)}</span></li>`).join('')}</ol></div>`}`;
  $$('[data-k]').forEach(b=>b.onclick=()=>{S.ui.sop=b.dataset.k;Snd.play('nav');rerender(true)});
  $$('[data-cp]').forEach(b=>b.onclick=()=>copy(b.dataset.cp));
- const sq=$('#sq');sq.oninput=()=>{S.ui.sopq=sq.value;const p=sq.selectionStart;rerender(true);const n=$('#sq');n.focus();n.setSelectionRange(p,p)};
- if(edit){
-  $('#sopAddSection')?.addEventListener('click',()=>modal(`<h3>Tambah Bahagian SOP</h3><label>Nama bahagian</label><input id="sopSectionName" placeholder="Contoh: SOP Rawatan"><label style="display:block;margin-top:10px">Nota (pilihan)</label><input id="sopSectionNote" placeholder="Nota ringkas"><div class="row" style="margin-top:14px"><button class="btn" id="sopSectionSave">Simpan</button><button class="btn ghost" data-close>Batal</button></div>`,m=>{$('#sopSectionSave',m).onclick=async()=>{const name=$('#sopSectionName',m).value.trim();if(!name)return toast('Masukkan nama bahagian','err');if(data[name])return toast('Bahagian sudah wujud','err');data[name]={note:$('#sopSectionNote',m).value.trim(),items:[]};if(await safe(Store.set('content/sop',{sections:data}),'Bahagian SOP ditambah')){S.ui.sop=name;rerender(true);m.closest('.modal-bg').remove()}}}));
-  $('#sopDeleteSection')?.addEventListener('click',()=>{if(!confirm(`Padam seluruh bahagian "${cur}" dan semua kandungannya?`))return;delete data[cur];safe(Store.set('content/sop',{sections:data}),'Bahagian SOP dipadam').then(ok=>{if(ok){S.ui.sop=Object.keys(data)[0]||'';rerender(true)}})});
-  $('#sopAddItem')?.addEventListener('click',()=>modal(`<h3>Tambah SOP — ${esc(cur)}</h3><textarea id="sopItemText" placeholder="Tulis arahan / peraturan SOP…" style="min-height:110px"></textarea><div class="row" style="margin-top:14px"><button class="btn" id="sopItemSave">Simpan</button><button class="btn ghost" data-close>Batal</button></div>`,m=>{$('#sopItemSave',m).onclick=async()=>{const v=$('#sopItemText',m).value.trim();if(!v)return toast('Sila isi kandungan SOP','err');data[cur].items.push(v);if(await safe(Store.set('content/sop',{sections:data}),'SOP ditambah')){rerender(true);m.closest('.modal-bg').remove()}}}));
-  $$('[data-sopedititem]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.sopedititem),old=String(data[cur].items[i]??'');modal(`<h3>Edit SOP — ${esc(cur)}</h3><textarea id="sopItemEditText" style="min-height:110px">${esc(old)}</textarea><div class="row" style="margin-top:14px"><button class="btn" id="sopItemEditSave">Simpan</button><button class="btn ghost" data-close>Batal</button></div>`,m=>{$('#sopItemEditSave',m).onclick=async()=>{const v=$('#sopItemEditText',m).value.trim();if(!v)return toast('Sila isi kandungan SOP','err');data[cur].items[i]=v;if(await safe(Store.set('content/sop',{sections:data}),'SOP dikemas kini')){rerender(true);m.closest('.modal-bg').remove()}}})});
-  $$('[data-sopdelitem]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.sopdelitem);if(!confirm('Padam SOP ini?'))return;data[cur].items.splice(i,1);safe(Store.set('content/sop',{sections:data}),'SOP dipadam').then(ok=>ok&&rerender(true))});
- }
+ const sq=$('#sq');let t;sq.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{S.ui.sopq=sq.value;const p=sq.selectionStart;rerender(true);const n=$('#sq');n.focus();n.setSelectionRange(p,p)},250)};
 };
 
 R.uniform=el=>{
  const items=(S.uniform?.items||[]).map(u=>({label:u.label,female:u.female??u.code??'',male:u.male??''}));const edit=can('staff')||isDev();
  const g=S.ui.ug||'female';const key=g;
- const parts=[['jacket','Jacket'],['shirt','Shirt'],['hand','Hand'],['pants','Pants'],['shoes','Shoes'],['hat','Hat'],['scarfchain','Scarf & Chain'],['mask','Mask'],['bodyarmor','Body Armor'],['bag','Bag']];
- const fmt=v=>{
-  if(!v)return '';
-  if(typeof v==='string')return v;
-  const p=v.pieces||{};
-  if(v.legacy&&!Object.keys(p).length)return v.legacy;
-  if(v.mode==='direct')return v.code||parts.map(([k])=>(p[k]||{}).direct||'').filter(Boolean).join('\n')||'-';
-  return parts.map(([k,n],i)=>{const x=p[k]||{};return `${i+1}. ${n} : ${x.code||'-'}  |  TEXTURE : ${x.texture||'-'}`}).join('\n');
- };
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>Kod Pakaian</h2><p class="muted">${L('Kod pakaian ikut jabatan. Uniform mesti lengkap, kemas dan profesional.','Kode pakaian sesuai jabatan. Seragam wajib lengkap, rapi, dan profesional.')}</p></div>
  <div class="tabs" role="tablist"><button class="${g==='female'?'on':''}" data-ug="female">👩‍⚕️ ${L('Perempuan','Perempuan')}</button><button class="${g==='male'?'on':''}" data-ug="male">👨‍⚕️ ${L('Lelaki','Laki-laki')}</button></div>
  ${edit?`<button class="btn" id="addU">+ ${L('Tambah kod','Tambah kode')}</button>`:''}</div>
  ${items.length?`<div class="grid g3">${items.map((u,i)=>`<div class="card tilt"><div class="row" style="justify-content:space-between"><span style="font-size:30px">🥼</span><span class="chip ${g==='female'?'red':'mint'}">${g==='female'?L('Perempuan','Perempuan'):L('Lelaki','Laki-laki')}</span></div><h3 style="margin:8px 0">${esc(u.label)}</h3>
- ${u[key]?`<pre class="kw-prev">${esc(fmt(u[key]))}</pre><button class="btn sm red" data-cu="${i}">${L('Salin semua kod','Salin semua kode')}</button>`:`<div class="empty" style="padding:12px">${L('Kod belum tersedia','Kode belum tersedia')}</div>`}
+ ${u[key]?`<div class="copybox"><code>${esc(u[key])}</code><button class="btn sm red" data-cu="${i}">${L('Salin','Salin')}</button></div>`:`<div class="empty" style="padding:12px">${L('Kod belum tersedia','Kode belum tersedia')}</div>`}
  ${edit?`<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-eu="${i}">Edit</button><button class="btn sm ghost" data-du="${i}">${L('Padam','Hapus')}</button></div>`:''}</div>`).join('')}</div>`:`<div class="empty">${L('Belum ada kod uniform.','Belum ada kode seragam.')}</div>`}`;
  $$('[data-ug]').forEach(b=>b.onclick=()=>{S.ui.ug=b.dataset.ug;Snd.play('nav');rerender(true)});
- $$('[data-cu]').forEach(b=>b.onclick=()=>copy(fmt(items[b.dataset.cu][key]),L('Kod pakaian disalin','Kode pakaian disalin')));
- const save=list=>safe(Store.set('content/uniform',{items:list}),L('Kod pakaian disimpan','Kode pakaian disimpan'));
- const form=(u={},i=-1)=>{
-  const build=(prefix,title,data)=>{
-   const old=typeof data==='string'?{mode:'direct',legacy:data,pieces:{}}:(data||{});
-   const mode=old.mode||'manual',pieces=old.pieces||{};
-   return `<section class="card flat stack" style="padding:13px;margin:10px 0">
-    <div class="row"><b>${title}</b><span class="chip">${L('Set kod','Set code')}</span></div>
-    <div class="field"><label for="${prefix}mode">${L('Kaedah input','Input method')}</label><select id="${prefix}mode"><option value="direct" ${mode==='direct'?'selected':''}>1 · Direct Code</option><option value="manual" ${mode==='manual'?'selected':''}>2 · Manual Code</option></select></div>
-    <div id="${prefix}direct" class="stack ${mode==='direct'?'':'hide'}">
-    <div class="field"><label>${L('Direct Code','Direct Code')}</label><input type="text" id="${prefix}directcode" value="${esc(old.code??(old.legacy||parts.map(([k])=>(pieces[k]||{}).direct||'').filter(Boolean).join(' '))) }" placeholder="Enter Code"></div>
-    </div>
-    <div id="${prefix}manual" class="stack ${mode==='manual'?'':'hide'}">
-    ${parts.map(([k,n],idx)=>{const x=pieces[k]||{};return `<div class="pair-row" style="align-items:center"><span class="pair-no">${idx+1}</span><b style="min-width:62px">${n}</b><div class="field" style="flex:1;min-width:90px"><label>${L('Code / ID','Code / ID')}</label><input type="number" step="1" id="${prefix}${k}c" value="${esc(x.code??'')}" placeholder="0"></div><div class="field" style="flex:1;min-width:90px"><label>Texture</label><input type="number" step="1" id="${prefix}${k}t" value="${esc(x.texture??'')}" placeholder="0"></div></div>`}).join('')}
-    </div></section>`;
-  };
-  modal(`<h3>${i<0?L('Tambah','Tambah'):'Edit'} ${L('kod pakaian','dress code')}</h3>
-   <form class="stack" style="margin-top:12px">
-    <div class="field"><label for="ul">${L('Jabatan / jenis uniform','Department / uniform type')}</label><input type="text" id="ul" value="${esc(u.label||'')}" required placeholder="Contoh: Medic / Bloodwings"></div>
-    ${build('f','👩‍⚕️ '+L('Perempuan','Female'),u.female)}
-    ${build('m','👨‍⚕️ '+L('Lelaki','Male'),u.male)}
-    <div class="row"><button class="btn red">${L('Simpan','Save')}</button><button type="button" class="btn ghost" data-close>${L('Batal','Cancel')}</button></div>
-   </form>`,(m,close)=>{
-    ['f','m'].forEach(p=>{
-     const sel=$('#'+p+'mode',m),direct=$('#'+p+'direct',m),manual=$('#'+p+'manual',m);
-     sel.onchange=()=>{direct.classList.toggle('hide',sel.value!=='direct');manual.classList.toggle('hide',sel.value!=='manual')};
-    });
-    $('form',m).onsubmit=e=>{
-     e.preventDefault();
-     const read=p=>{
-      const mode=$('#'+p+'mode',m).value;
-      const pieces={};
-      if(mode==='direct')return {mode,code:$('#'+p+'directcode',m).value.trim()};
-      parts.forEach(([k])=>{pieces[k]={code:$('#'+p+k+'c',m).value.trim(),texture:$('#'+p+k+'t',m).value.trim()}});
-      return {mode,pieces};
-     };
-     const list=[...items],v={label:$('#ul',m).value.trim(),female:read('f'),male:read('m')};
-     if(i<0)list.push(v);else list[i]=v;
-     save(list);logAct('ubah kod pakaian',v.label);close();
-    };
-   });
- };
+ $$('[data-cu]').forEach(b=>b.onclick=()=>copy(items[b.dataset.cu][key],L('Kod uniform disalin','Kode seragam disalin')));
+ const save=list=>safe(Store.set('content/uniform',{items:list}),L('Kod uniform disimpan','Kode seragam disimpan'));
+ const form=(u={},i=-1)=>modal(`<h3>${i<0?L('Tambah','Tambah'):'Edit'} ${L('kod uniform','kode seragam')}</h3><form class="stack" style="margin-top:12px"><div class="field"><label for="ul">${L('Jabatan / jenis','Jabatan / jenis')}</label><input type="text" id="ul" value="${esc(u.label||'')}" required></div>
+ <div class="field"><label for="uf">${L('Kod perempuan','Kode perempuan')}</label><input type="text" id="uf" value="${esc(u.female||'')}"></div><div class="field"><label for="um">${L('Kod lelaki','Kode laki-laki')}</label><input type="text" id="um" value="${esc(u.male||'')}" placeholder="${L('Kosongkan jika belum ada','Kosongkan jika belum ada')}"></div>
+ <div class="row"><button class="btn red">${L('Simpan','Simpan')}</button><button type="button" class="btn ghost" data-close>${L('Batal','Batal')}</button></div></form>`,(m,close)=>{$('form',m).onsubmit=e=>{e.preventDefault();const l=[...items];const v={label:$('#ul',m).value.trim(),female:$('#uf',m).value.trim(),male:$('#um',m).value.trim()};if(i<0)l.push(v);else l[i]=v;save(l);logAct('ubah kod uniform',v.label);close()}});
  $('#addU')&&($('#addU').onclick=()=>form());
  $$('[data-eu]').forEach(b=>b.onclick=()=>form(items[b.dataset.eu],+b.dataset.eu));
  $$('[data-du]').forEach(b=>b.onclick=()=>{const l=items.filter((_,i)=>i!=b.dataset.du);save(l)});
@@ -2604,20 +2601,16 @@ async function pasteFromClipboardApi(){if(!pasteHandler)return;
  catch(err){toast(L('Akses clipboard ditolak. Benarkan izin clipboard di browser, atau klik kotak gambar lalu tekan Ctrl+V.','Akses clipboard ditolak. Izinkan clipboard di browser, atau klik kotak gambar lalu tekan Ctrl+V.'),'err')}}
 function keepForm(sel,key){const f=$(sel);if(!f)return;const d=S.ui[key]||{};$$('input:not([type=file]),select,textarea',f).forEach(i=>{if(!i.id)return;if(d[i.id]!==undefined){if(i.type==='checkbox')i.checked=d[i.id];else i.value=d[i.id]}
  i.addEventListener('input',()=>{S.ui[key]={...(S.ui[key]||{}),[i.id]:i.type==='checkbox'?i.checked:i.value}})})}
-function photoField(inputSel,dropSel,set,draftKey){const drop=$(dropSel),input=$(inputSel);if(!drop||!input)return;
- const show=v=>{if(!v)return;drop.innerHTML=`<img src="${v}" alt="Preview foto IC" style="display:block;max-width:100%;width:auto;max-height:220px;object-fit:contain;margin:0 auto 8px;border-radius:12px"><span class="muted" style="display:block;font-size:12px">${L('Gambar berjaya dipilih · Klik untuk tukar atau Ctrl+V untuk gambar lain','Foto berhasil dipilih · Klik untuk ganti atau Ctrl+V untuk foto lain')}</span>`;drop.classList.add('has');drop.style.minHeight='190px';drop.style.display='flex';drop.style.flexDirection='column';drop.style.alignItems='center';drop.style.justifyContent='center'};
- const use=async f=>{if(!f)return;if(!f.type||!f.type.startsWith('image/')){toast(L('Sila pilih fail gambar (JPG, PNG atau WEBP).','Pilih file gambar (JPG, PNG atau WEBP).'),'err');return}try{const v=await resizeWide(f,900);if(!v||!v.startsWith('data:image/'))throw new Error('Preview gambar tidak sah');set(v);if(draftKey)S.ui[draftKey]=v;show(v);Snd.play('pop');toast(L('Gambar berjaya dimasukkan ✓','Foto berhasil dimasukkan ✓'),'ok')}catch(err){console.error('Photo upload error:',err);toast(L('Gambar gagal diproses. Cuba fail JPG atau PNG yang lain.','Foto gagal diproses. Coba file JPG atau PNG lain.'),'err')}};
+function photoField(inputSel,dropSel,set,draftKey){const drop=$(dropSel);
+ const show=v=>{drop.innerHTML=`<img src="${v}" alt="" style="max-height:170px;border-radius:12px"><span class="muted" style="font-size:12px">${L('Klik untuk tukar, atau Ctrl+V gambar lain','Klik untuk ganti, atau Ctrl+V gambar lain')}</span>`;drop.classList.add('has')};
+ const use=async f=>{if(!f)return;try{const v=await resizeWide(f,720);set(v);if(draftKey)S.ui[draftKey]=v;show(v);Snd.play('pop');toast(L('Gambar dimasukkan ✓','Gambar dimasukkan ✓'),'ok')}catch(err){toast(L('Gambar tidak boleh dibaca','Gambar tidak bisa dibaca'),'err')}};
  if(draftKey&&S.ui[draftKey]){set(S.ui[draftKey]);show(S.ui[draftKey])}
  const pb=document.createElement('button');pb.type='button';pb.className='btn sm butter';pb.style.width='max-content';pb.textContent='📋 '+L('Tampal dari clipboard','Tempel dari clipboard');pb.onclick=pasteFromClipboardApi;drop.after(pb);
- input.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)use(f);e.target.value=''});
- pasteHandler=use;
- drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});
+ $(inputSel).onchange=e=>{use(e.target.files[0]);e.target.value=''};pasteHandler=use;
  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
- drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)use(f)});
-}
-
+ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');use(e.dataTransfer.files[0])})}
 function icView(src){modal(`<img src="${esc(src)}" alt="Foto IC" style="width:100%;border-radius:16px"><div class="row" style="margin-top:12px"><button class="btn" data-close>${L('Tutup','Tutup')}</button></div>`)}
-function resizeWide(file,max=900){return new Promise((res,rej)=>{if(!file||!file.type||!file.type.startsWith('image/'))return rej(new Error('Fail bukan gambar'));const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{try{const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;if(!w||!h)throw new Error('Saiz gambar tidak sah');const scale=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));const ctx=c.getContext('2d');if(!ctx)throw new Error('Canvas tidak tersedia');ctx.drawImage(img,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.78);if(!data||data==='data:,')throw new Error('Gagal menukar gambar');res(data)}catch(err){rej(err)}};img.onerror=()=>rej(new Error('Gambar tidak dapat dibuka'));img.src=fr.result};fr.onerror=()=>rej(new Error('Fail tidak dapat dibaca'));fr.readAsDataURL(file)})}
+function resizeWide(file,max=720){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};img.onerror=rej;img.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 
 R.pukat=el=>{
  const names=S.staff.filter(s=>s.active!==false).map(s=>s.name);const tk=myToday();
@@ -3029,8 +3022,8 @@ R.dev=el=>{
  <form id="roleAddForm" class="grid g3" style="align-items:end"><div class="field"><label for="newRoleName">Nama role</label><input id="newRoleName" maxlength="40" required placeholder="Contoh: SUPERVISOR"></div><div class="field"><label for="newRoleShort">Singkatan</label><input id="newRoleShort" maxlength="12" placeholder="Contoh: SUP"></div><div class="field"><label for="newRoleRank">Tahap akses (0–9)</label><input id="newRoleRank" type="number" min="0" max="9" value="0" required></div><div><button class="btn red" type="submit">＋ Tambah role</button></div></form>
  <div class="sep"></div><div class="list" id="customRoleList">${(S.customRoles||[]).length?(S.customRoles||[]).map((r,i)=>`<div class="li" style="align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:160px"><b>${esc(r.name)}</b><div class="muted" style="font-size:12px">Singkatan: ${esc(r.short||r.name)} · Tahap akses: ${Number(r.rank)||0} · Susunan: ${i+1}</div></div><button type="button" class="btn sm ghost" data-role-up="${i}" ${i===0?'disabled':''} title="Naikkan">↑</button><button type="button" class="btn sm ghost" data-role-down="${i}" ${i===(S.customRoles||[]).length-1?'disabled':''} title="Turunkan">↓</button><button type="button" class="btn sm ghost" data-role-edit="${i}">Edit nama / jabatan</button><button type="button" class="btn sm ghost" data-role-del="${i}">Padam</button></div>`).join(''):'<div class="empty">Belum ada role tambahan.</div>'}</div>
  <p class="muted" style="font-size:12px;margin-top:10px">Tahap 0 = staff biasa. Tahap lebih tinggi membuka fungsi pengurusan mengikut sistem akses sedia ada. Role asal sistem tidak boleh dipadam dari sini.</p></div>
- <form class="card" id="whf" style="margin-bottom:16px"><div class="card-h"><h3 class="grow">Webhook Discord</h3><span class="chip ${WH_KEYS.every(([k])=>whOn(k))?'mint':'butter'}">${WH_KEYS.filter(([k])=>whOn(k)).length}/${WH_KEYS.length} ${L('aktif','aktif')}</span></div>
- <p class="muted" style="margin-bottom:12px">${L('Tampal URL webhook setiap channel. Pengumuman baharu juga boleh dihantar automatik ke #announcement. Jangan kongsi URL ini dengan sesiapa.','Tempel URL webhook tiap channel. Pengumuman baru juga dapat dikirim otomatis ke #announcement. Jangan bagikan URL ini ke siapa pun.')}</p>
+ <form class="card" id="whf" style="margin-bottom:16px"><div class="card-h"><h3 class="grow">Webhook Discord</h3><span class="chip ${WH_KEYS.every(([k])=>whOn(k))?'mint':'butter'}">${WH_KEYS.filter(([k])=>whOn(k)).length}/5 ${L('aktif','aktif')}</span></div>
+ <p class="muted" style="margin-bottom:12px">${L('Tampal URL webhook setiap channel. Form di web akan dihantar automatik ke channel itu. Jangan kongsi URL ini dengan sesiapa.','Tempel URL webhook tiap channel. Form di web akan otomatis terkirim ke channel itu. Jangan bagikan URL ini ke siapa pun.')}</p>
  <div class="stack">${WH_KEYS.map(([k,ch])=>`<div class="row" style="flex-wrap:nowrap"><span class="chip ${whOn(k)?'mint':''}" style="min-width:150px">${ch}</span><input type="password" data-wh="${k}" value="${esc((S.webhooks||{})[k]||'')}" placeholder="https://discord.com/api/webhooks/..." autocomplete="off" style="flex:1"><button type="button" class="btn sm ghost" data-whshow="${k}" aria-label="Tunjuk">👁</button><button type="button" class="btn sm" data-whtest="${k}">${L('Uji','Tes')}</button></div>`).join('')}</div>
  <div class="sep"></div><h4 style="margin-bottom:6px">${L('ID role untuk tag di surat resign (pilihan)','ID role untuk tag di surat resign (opsional)')}</h4>
  <p class="muted" style="font-size:13px;margin-bottom:10px">${L('Discord: Tetapan Pengguna → Advanced → hidupkan Developer Mode. Kemudian Server Settings → Roles → klik kanan role → Copy Role ID.','Discord: User Settings → Advanced → nyalakan Developer Mode. Lalu Server Settings → Roles → klik kanan role → Copy Role ID.')}</p>
