@@ -288,7 +288,11 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .stat-aktif{border-color:#9ED9C8}.stat-cd{border-color:var(--butter);background:#FFF6DA}.stat-nonaktif{border-color:#F2B6B3;background:#FDECEB}
 .endbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:16px;background:#FBE0DF}
 .duty{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.duty.dash span{background:rgba(255,255,255,.12);color:#fff}
-.duty span{font-variant-numeric:tabular-nums;background:rgba(124,245,196,.12);color:#7CF5C4;border-radius:999px;padding:3px 10px;font-size:12px}
+.duty .rank-duty{font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--rank-color) 17%,transparent);color:var(--rank-color);border:1px solid color-mix(in srgb,var(--rank-color) 48%,transparent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;box-shadow:0 0 12px color-mix(in srgb,var(--rank-color) 12%,transparent)}
+.duty .rank-duty .rank-short{display:inline-flex;align-items:center;margin:0 3px;padding:1px 5px;border-radius:5px;background:color-mix(in srgb,var(--rank-color) 18%,transparent);border:1px solid color-mix(in srgb,var(--rank-color) 38%,transparent);font-size:10px;letter-spacing:.06em;font-weight:900;line-height:1.35;vertical-align:1px}
+/* Pastikan warna pangkat mengatasi gaya umum tag dalam paparan dashboard */
+.duty.dash .rank-duty{background:color-mix(in srgb,var(--rank-color) 17%,transparent);color:var(--rank-color);border-color:color-mix(in srgb,var(--rank-color) 58%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--rank-color) 16%,transparent)}
+.rank-color-settings{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.rank-color-item{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:8px 10px;border-radius:12px;font-size:12px}.rank-color-item input{width:32px;height:28px;padding:0;border:0;background:transparent;cursor:pointer}
 .rk-list{display:grid}
 .rk-row{border-radius:16px;transition:background .15s}.rk-row:hover,.rk-row.open{background:var(--cream)}
 .rk-head{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:26px 32px minmax(140px,1.2fr) minmax(80px,2fr) 96px;gap:10px;align-items:center;padding:10px;cursor:pointer;border-radius:16px}
@@ -1791,7 +1795,7 @@ const Store={
 async function safe(p,okMsg){try{await p;if(okMsg){toast(okMsg,'ok');Snd.play('ok')}return true}catch(e){console.error(e);toast(e&&e.code==='invalid_argument'?L('Simpan ditolak. Akaun Claude anda mungkin belum ada akses edit pada KKB-HUB-SYSTEM.','Gagal menyimpan. Akun Claude kamu mungkin belum punya akses edit di KKB-HUB-SYSTEM.'):L('Gagal simpan: ','Gagal menyimpan: ')+(e.message||e.code||e),'err');Snd.play('err');return false}}
 
 /* ---------------- state ---------------- */
-const S={customRoles:[],duty:{map:{},at:0,loaded:false},shifts:[],suara:[],leadchat:[],announce:[],webhooks:{},pukat:[],storage:[],staff:[],iban:{},cuti:[],resign:[],rekom:[],kawalan:null,kawalanLog:[],chat:[],log:[],bugs:[],bimbingan:{},uniform:null,evals:{},pimpinan:{},me:null,viewAs:null,loaded:false,ui:{}};
+const S={rankColors:{NURSE:'#42D8C8',INTERN:'#579BFF',DOCTOR:'#43C982',DEV:'#FF4D6D'},customRoles:[],duty:{map:{},at:0,loaded:false},shifts:[],suara:[],leadchat:[],announce:[],webhooks:{},pukat:[],storage:[],staff:[],iban:{},cuti:[],resign:[],rekom:[],kawalan:null,kawalanLog:[],chat:[],log:[],bugs:[],bimbingan:{},uniform:null,evals:{},pimpinan:{},soalan:[],me:null,viewAs:null,loaded:false,ui:{}};
 const staffById=id=>S.staff.find(s=>s.id===id);
 const nameOf=id=>staffById(id)?.name||'(staff dipadam)';
 const role=()=>{const r=S.viewAs||S.me?.role;return r==='TIMBALAN PENGARAH'?'TIMBALAN PENGARAH I':r};
@@ -1807,6 +1811,7 @@ function can(page){
   case 'diskusi':return isLeadGroup(r);
   case 'evaluasi':case 'permohonan':case 'staff':return lead||over;
   case 'pantau':return over;
+  case 'soalan-mgmt':return (RANK[r]||0)>=6;
   case 'dev':return isDev();
   default:return true;
  }
@@ -1906,12 +1911,12 @@ function resizeImg(file,max=256){return new Promise((res,rej)=>{if(!file||!file.
 /* ---------------- routing & render ---------------- */
 const PAGES=[
  {id:'dashboard',label:'Utama',ico:'🏥',g:'Wad Utama'},{id:'chat',label:'Sembang Kakitangan',ico:'💬',g:'Wad Utama'},{id:'suara',label:'Maklum Balas',ico:'💌',g:'Wad Utama'},
- {id:'kawalan',label:'Bilik Kawalan',ico:'📡',g:'KKB Center'},{id:'pukat',label:'Pembelian Pukat',ico:'🧾',g:'KKB Center'},{id:'storage',label:'Storan',ico:'📦',g:'KKB Center'},
+ {id:'kawalan',label:'Bilik Kawalan',ico:'📡',g:'KKB Center'},{id:'pukat',label:'Pembelian Pukat',ico:'🧾',g:'KKB Center'},{id:'storage',label:'Storan',ico:'📦',g:'KKB Center'},{id:'soalan',label:'Soalan Saya',ico:'📝',g:'KKB Center'},
  {id:'sop',label:'SOP Kerja',ico:'📘',g:'Info KKB'},{id:'uniform',label:'Kod Pakaian',ico:'🥼',g:'Info KKB'},{id:'kos',label:'Kos Rawatan',ico:'💊',g:'Info KKB'},
  {id:'chart',label:'Carta Organisasi',ico:'🧬',g:'Info KKB'},{id:'akkb',label:'Announcement /announce',ico:'📣',g:'Info KKB'},
  {id:'cuti',label:'Permohonan Cuti',ico:'🌴',g:'Saya'},{id:'resign',label:'Letak Jawatan / CD',ico:'📤',g:'Saya'},{id:'iban',label:'IBAN Kakitangan',ico:'💳',g:'Saya'},{id:'profil',label:'Profil Saya',ico:'🙂',g:'Saya'},
  {id:'rekap',label:'Rekod Jam Kerja',ico:'⏱️',g:'Pengurusan'},{id:'bimbingan',label:'Bimbingan Kakitangan',ico:'🩺',g:'Pengurusan'},{id:'diskusi',label:'Perbincangan Pengurusan',ico:'🗣️',g:'Pengurusan'},{id:'evaluasi',label:'Penilaian Kakitangan',ico:'⭐',g:'Pengurusan'},
- {id:'permohonan',label:'Permohonan',ico:'📥',g:'Pengurusan'},{id:'staff',label:'Urus Kakitangan',ico:'👥',g:'Pengurusan'},{id:'pantau',label:'Pantau KP & TKP',ico:'🔭',g:'Pengurusan'},
+ {id:'permohonan',label:'Permohonan',ico:'📥',g:'Pengurusan'},{id:'soalan-mgmt',label:'Pengurusan Soalan',ico:'📋',g:'Pengurusan'},{id:'staff',label:'Urus Kakitangan',ico:'👥',g:'Pengurusan'},{id:'pantau',label:'Pantau KP & TKP',ico:'🔭',g:'Pengurusan'},
  {id:'dev',label:'Panel Pembangun',ico:'🛠️',g:'Developer'},
 ];
 function current(){const h=location.hash.slice(1);return PAGES.find(p=>p.id===h&&can(h))?h:'dashboard'}
@@ -2045,12 +2050,12 @@ R.suara=el=>{const f=S.ui.sf||'all';const list=[...S.suara].filter(n=>f==='all'|
  $$('[data-sfil]').forEach(b=>b.onclick=()=>{S.ui.sf=b.dataset.sfil;Snd.play('nav');rerender(true)});bindSuara(el)};
 
 /* ---------------- Rekap jam kerja ---------------- */
-function periodRange(mode,key){if(mode==='bulan'){const [y,m]=key.split('-').map(Number);const a=Date.UTC(y,m-1,1)-8*36e5,b=Date.UTC(y,m,1)-8*36e5;return [a,b,`${MON_L[m-1]} ${y}`]}
+function periodRange(mode,key){if(mode==='hari'){const [y,m,d]=key.split('-').map(Number);const a=Date.UTC(y,m-1,d)-8*36e5;return [a,a+864e5,`${d} ${MON_L[m-1]} ${y}`]}if(mode==='bulan'){const [y,m]=key.split('-').map(Number);const a=Date.UTC(y,m-1,1)-8*36e5,b=Date.UTC(y,m,1)-8*36e5;return [a,b,`${MON_L[m-1]} ${y}`]}
  const [y,w]=key.split('-W').map(Number);const d=new Date(Date.UTC(y,0,4));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()-day+1+(w-1)*7);const a=d.getTime()-8*36e5;const e=new Date(a+8*36e5+6*864e5);return [a,a+7*864e5,`${d.getUTCDate()} ${MON[d.getUTCMonth()]} – ${e.getUTCDate()} ${MON[e.getUTCMonth()]} ${e.getUTCFullYear()}`]}
 const monthKey=()=>{const q=myParts();return `${q.y}-${p2(q.m)}`};
 const shiftMonth=(k,n)=>{let [y,m]=k.split('-').map(Number);m+=n;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return `${y}-${p2(m)}`};
 function allSessions(){const live=Object.entries(S.duty.map||{}).map(([n,o])=>({id:'live:'+n,name:o.raw,norm:n,staffId:o.staffId||matchStaff(n)?.id||'',start:o.start,end:now(),live:true}));return [...S.shifts,...live]}
-function rekapAuto(el){const mode=S.ui.rkMode||'minggu';const key=mode==='bulan'?(S.ui.rkMonth||monthKey()):(S.ui.rkWeek||weekKey());const [A,B,label]=periodRange(mode,key);
+function rekapAuto(el){const mode=S.ui.rkMode||'minggu';const key=mode==='hari'?(S.ui.rkDay||myToday()):mode==='bulan'?(S.ui.rkMonth||monthKey()):(S.ui.rkWeek||weekKey());const [A,B,label]=periodRange(mode,key);
  const rows={};const lead=can('staff')||isDev();
  const WK=[];if(mode==='bulan'){let s=A;while(s<B){const d=new Date(s+8*36e5);const dow=d.getUTCDay()||7;const nxt=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+(8-dow))-8*36e5;WK.push([s,Math.min(nxt,B)]);s=nxt}}
  const wkLbl=([ws,we])=>{const a=new Date(ws+8*36e5),b=new Date(we-1+8*36e5);return `${a.getUTCDate()}–${b.getUTCDate()}`};
@@ -2061,7 +2066,7 @@ function rekapAuto(el){const mode=S.ui.rkMode||'minggu';const key=mode==='bulan'
  const list=Object.entries(rows).map(([id,r])=>({id,...r})).sort((a,b)=>b.mins-a.mins||(RANK[b.s.role]||0)-(RANK[a.s.role]||0));
  const max=Math.max(60,...list.map(r=>r.mins));const total=list.reduce((t,r)=>t+r.mins,0);const worked=list.filter(r=>r.mins>0).length;const liveN=Object.keys(S.duty.map||{}).length;const allLive=list.flatMap(r=>r.liveSince||[]);const baseTotal=list.reduce((t,r)=>t+(r.baseMs||0),0);
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>${L('Rekap Jam Kerja','Rekap Jam Kerja')}</h2><p class="muted">${L('Dikira automatik daripada bilik kawalan: mula bila nama diisi, tamat bila nama dikosongkan. Semua jam dikira penuh tanpa had. Sesi lebih 12 jam ditanda ⚠ supaya mudah disemak (mungkin lupa kosongkan).','Dihitung otomatis dari ruang kendali: mulai saat nama diisi, selesai saat nama dikosongkan. Semua jam dihitung penuh tanpa batas. Sesi lebih dari 12 jam ditandai ⚠ supaya mudah dicek (mungkin lupa dikosongkan).')}</p></div>
- <div class="tabs"><button class="${mode==='minggu'?'on':''}" data-rkm="minggu">${L('Mingguan','Mingguan')}</button><button class="${mode==='bulan'?'on':''}" data-rkm="bulan">${L('Bulanan','Bulanan')}</button></div></div>
+ <div class="tabs"><button class="${mode==='hari'?'on':''}" data-rkm="hari">${L('Harian','Harian')}</button><button class="${mode==='minggu'?'on':''}" data-rkm="minggu">${L('Mingguan','Mingguan')}</button><button class="${mode==='bulan'?'on':''}" data-rkm="bulan">${L('Bulanan','Bulanan')}</button></div></div>
  <div class="row" style="margin-bottom:14px"><button class="iconbtn" id="rkP" aria-label="${L('Sebelum','Sebelumnya')}">‹</button><span class="chip butter" style="font-size:14px">${esc(label)}</span><button class="iconbtn" id="rkN" aria-label="${L('Seterusnya','Berikutnya')}">›</button><button class="btn sm ghost" id="rkCopy" style="margin-left:auto">📋 ${L('Salin rekap','Salin rekap')}</button></div>
  <div class="grid g4" style="margin-bottom:16px">${[['red',allLive.length?liveSpan(baseTotal,allLive,B):fmtH(total),L('jumlah jam kerja','total jam kerja')+(allLive.length?' · LIVE':'')],['maroon',worked+' / '+list.filter(r=>!r.s.raw).length,L('staff yang bekerja','staff yang bekerja')],['mint',fmtH(worked?total/worked:0),L('purata setiap staff','rata-rata per staff')],['butter',liveN,L('sedang bertugas','sedang bertugas')]].map(([c,v,l])=>`<div class="card ${c} tilt" style="padding:14px"><div style="font-family:var(--display);font-size:28px;font-weight:800" class="num">${v}</div><div style="font-size:12px">${l}</div></div>`).join('')}</div>
  ${mode==='bulan'&&list[0]&&list[0].mins>0?`<div class="card butter sotm"><span style="font-size:40px">🏆</span><div class="grow"><div style="font-size:12px;font-weight:800;letter-spacing:.1em">${L('CALON STAFF OF THE MONTH','KANDIDAT STAFF OF THE MONTH')} · ${esc(label.toUpperCase())}</div><h2>${esc(list[0].s.name)}</h2><div>${fmtH(list[0].mins)} · ${list[0].n} ${L('sesi','sesi')} · ${L('berdasarkan jam kerja','berdasarkan jam kerja')}</div></div>${list[0].s.raw?'':av(list[0].s,'lg')}</div>`:''}
@@ -2070,15 +2075,15 @@ function rekapAuto(el){const mode=S.ui.rkMode||'minggu';const key=mode==='bulan'
   <div class="rk-bar-wrap"><div class="rk-bar"><i style="width:${Math.round(r.mins/max*100)}%"></i></div>${mode==='bulan'&&r.mins>0?`<div class="rk-weeks">${WK.map((w,wi)=>`<span title="${L('Minggu','Minggu')} ${wi+1}: ${wkLbl(w)}">M${wi+1} <b>${fmtH((r.weeks||[])[wi]||0)}</b></span>`).join('')}</div>`:''}</div><div class="rk-val num"><b>${r.liveSince?liveSpan(r.baseMs||0,r.liveSince,B):fmtH(r.mins)}</b><span class="muted">${r.n} ${L('sesi','sesi')}</span></div></button>
   ${S.ui.rkOpen===r.id?`<div class="rk-sess">${r.sess.length?r.sess.sort((a,b)=>b.start-a.start).map(x=>`<div class="row" style="justify-content:space-between;font-size:13px;padding:6px 4px;border-top:1.5px dashed var(--line)"><span>📅 ${esc(fmtDT(x.start))} → ${x.live?`<b>${L('sekarang','sekarang')}</b>`:esc(fmtDT(x.end))}</span><span class="row" style="gap:6px"><b>${x.live?liveSpan(0,[x.a],B):fmtH(x.mins)}</b>${x.over?'<span class="chip butter">⚠ >12j</span>':''}${lead&&!x.live?`<button class="linkbtn" data-shdel="${esc(x.id)}">${L('padam','hapus')}</button>`:''}${lead&&x.live?`<button class="linkbtn" data-shend="${esc(x.norm)}">${L('tamatkan sekarang','selesaikan sekarang')}</button>`:''}</span></div>`).join(''):`<div class="muted" style="font-size:13px;padding:6px">${L('Tiada sesi dalam tempoh ini.','Tidak ada sesi di periode ini.')}</div>`}</div>`:''}</div>`).join('')}</div></div>`;
  $$('[data-rkm]').forEach(b=>b.onclick=()=>{S.ui.rkMode=b.dataset.rkm;Snd.play('nav');rerender(true)});
- $('#rkP').onclick=()=>{if(mode==='bulan')S.ui.rkMonth=shiftMonth(key,-1);else S.ui.rkWeek=shiftWeek(key,-1);rerender(true)};
- $('#rkN').onclick=()=>{if(mode==='bulan')S.ui.rkMonth=shiftMonth(key,1);else S.ui.rkWeek=shiftWeek(key,1);rerender(true)};
+ $('#rkP').onclick=()=>{if(mode==='hari')S.ui.rkDay=ymdAdd(key,-1);else if(mode==='bulan')S.ui.rkMonth=shiftMonth(key,-1);else S.ui.rkWeek=shiftWeek(key,-1);rerender(true)};
+ $('#rkN').onclick=()=>{if(mode==='hari')S.ui.rkDay=ymdAdd(key,1);else if(mode==='bulan')S.ui.rkMonth=shiftMonth(key,1);else S.ui.rkWeek=shiftWeek(key,1);rerender(true)};
  $$('[data-rko]').forEach(b=>b.onclick=()=>{S.ui.rkOpen=S.ui.rkOpen===b.dataset.rko?null:b.dataset.rko;Snd.play('pop');rerender(true)});
  $$('[data-shdel]').forEach(b=>b.onclick=()=>modal(`<h3>${L('Padam sesi kerja ini?','Hapus sesi kerja ini?')}</h3><p class="muted" style="margin:8px 0 14px">${L('Guna jika sesi tersalah rekod (cth: lupa kosongkan bilik kawalan).','Pakai kalau sesi salah tercatat (cth: lupa mengosongkan ruang kendali).')}</p><div class="row"><button class="btn red" id="yes">${L('Padam','Hapus')}</button><button class="btn ghost" data-close>${L('Batal','Batal')}</button></div>`,(m,close)=>{$('#yes',m).onclick=async()=>{const sh=S.shifts.find(x=>x.id===b.dataset.shdel);if(await safe(Store.del('shifts/'+b.dataset.shdel),L('Sesi dipadam','Sesi dihapus')))logAct('padam sesi kerja',sh?.name||'');close()}}));
  $$('[data-shend]').forEach(b=>b.onclick=async()=>{const n=b.dataset.shend;const o=(S.duty.map||{})[n];if(!o)return;const {id,...k}=S.kawalan||{};const st=v=>normName(v)===n?'':v;
   const d={...k,kawalan:st(k.kawalan),pairs:(k.pairs||[]).map(p=>{let a=st(p.a),bb=st(p.b);if(!a&&bb){a=bb;bb=''}return {...p,a,b:bb,area:a?p.area:''}}),backup:(k.backup||[]).filter(x=>normName(x)!==n),by:S.me.id,at:now()};
   d.pairing=(d.pairs.length?d.pairs.map(pairLine):(k.pairing||[]).map(st));['register','diagnosis','treatment','pharmacy'].forEach(x=>d[x]=st(k[x]));
   if(await safe(Store.set('kawalan/current',d),L('Sesi ditamatkan','Sesi diselesaikan'))){S.kawalan={...d};reconcileDuty(d);logAct('tamatkan sesi kerja',o.raw)}});
- $('#rkCopy').onclick=()=>copy(cb(`REKAP JAM KERJA KKB${mode==='bulan'?' (BULANAN)':' (MINGGUAN)'}\n${label}\n\n${list.filter(r=>r.mins>0).map((r,i)=>`${i+1}. ${r.s.name} - ${fmtH(r.mins)} (${r.n} sesi)${mode==='bulan'?'\n   '+WK.map((w,wi)=>`M${wi+1}: ${fmtH((r.weeks||[])[wi]||0)}`).join(' | '):''}`).join('\n')||'-'}\n\nJUMLAH : ${fmtH(total)}${mode==='bulan'&&list[0]&&list[0].mins>0?`\n\n🏆 CALON STAFF OF THE MONTH : ${list[0].s.name} (${fmtH(list[0].mins)})`:''}`),L('Rekap disalin','Rekap disalin'));
+ $('#rkCopy').onclick=()=>copy(cb(`REKAP JAM KERJA KKB${mode==='hari'?' (HARIAN)':mode==='bulan'?' (BULANAN)':' (MINGGUAN)'}\n${label}\n\n${list.filter(r=>r.mins>0).map((r,i)=>`${i+1}. ${r.s.name} - ${fmtH(r.mins)} (${r.n} sesi)${mode==='bulan'?'\n   '+WK.map((w,wi)=>`M${wi+1}: ${fmtH((r.weeks||[])[wi]||0)}`).join(' | '):''}`).join('\n')||'-'}\n\nJUMLAH : ${fmtH(total)}${mode==='bulan'&&list[0]&&list[0].mins>0?`\n\n🏆 CALON STAFF OF THE MONTH : ${list[0].s.name} (${fmtH(list[0].mins)})`:''}`),L('Rekap disalin','Rekap disalin'));
 };
 
 /* ---------------- Rekap jam kerja MANUAL (diisi KP/TKP) + gaji mingguan ---------------- */
@@ -2249,7 +2254,10 @@ function annForm(){const tk=myToday();modal(`<h3>${L('Buat pengumuman','Buat pen
  let type='meeting';$$('[data-at]',m).forEach(b=>b.onclick=()=>{type=b.dataset.at;$$('[data-at]',m).forEach(x=>x.classList.toggle('on',x===b));$('#anMeet',m).classList.toggle('hide',type!=='meeting');$('#anUntil',m).classList.toggle('hide',type==='meeting');Snd.play('nav')});
  $('#anf',m).onsubmit=async e=>{e.preventDefault();const d={type,title:$('#ant',m).value.trim(),body:$('#anb',m).value.trim(),pinned:$('#anpin',m).checked,by:S.me.id,at:now()};
   if(type==='meeting'){d.date=$('#and',m).value;d.time=$('#anh',m).value||'00:00';d.place=$('#anp',m).value.trim();if(!d.date){toast(L('Sila isi tarikh','Isi tanggal dulu'),'err');return}}else{d.until=$('#anu',m).value||''}
-  if(await safe(Store.add('announce',d),L('Pengumuman diterbitkan','Pengumuman diterbitkan'))){logAct('buat pengumuman',d.title);if(whOn('announce')){const lines=[`📢 **${d.title}**`];if(d.type==='meeting'){lines.push(`📅 ${d.date} · ${d.time||'00:00'} MYT`);if(d.place)lines.push(`📍 ${d.place}`)}if(d.body)lines.push('',d.body);lines.push('',`— ${S.me?.name||'KKB-HUB-SYSTEM'} · KKB-HUB-SYSTEM`);sendDiscord('announce',lines.join('\n'),null,true).then(ok=>{if(!ok)toast(L('Pengumuman disimpan, tetapi gagal dihantar ke Discord.','Pengumuman disimpan, tetapi gagal dikirim ke Discord.'),'err')})}close()}}})}
+  if(await safe(Store.add('announce',d),L('Pengumuman diterbitkan','Pengumuman diterbitkan'))){logAct('buat pengumuman',d.title);const announceWebhook=(S.webhooks||{}).announce;
+  if(!announceWebhook){toast(L('Pengumuman disimpan di portal, tetapi webhook #announcement belum disimpan. Buka Panel Pembangun → Webhook Discord → simpan URL announce.','Pengumuman disimpan di portal, tetapi webhook #announcement belum disimpan. Buka Panel Pembangun → Webhook Discord → simpan URL announce.'),'err')}
+  else await sendAnnouncementDiscord(d,announceWebhook);
+  close()}}})}
 function bindAnn(el){$$('[data-anndel]',el).forEach(b=>b.onclick=()=>modal(`<h3>${L('Padam pengumuman ini?','Hapus pengumuman ini?')}</h3><div class="row" style="margin-top:14px"><button class="btn red" id="yes">${L('Padam','Hapus')}</button><button class="btn ghost" data-close>${L('Batal','Batal')}</button></div>`,(m,close)=>{$('#yes',m).onclick=async()=>{await safe(Store.del('announce/'+b.dataset.anndel),L('Pengumuman dipadam','Pengumuman dihapus'));close()}}));
  $$('[data-annpin]',el).forEach(b=>b.onclick=()=>{const a=S.announce.find(x=>x.id===b.dataset.annpin);safe(Store.update('announce/'+a.id,{pinned:!a.pinned}))});
  $('#annNew')&&($('#annNew').onclick=annForm)}
@@ -2259,6 +2267,27 @@ const WH_KEYS=[['kawalan','#bilik-kawalan'],['pukat','#pembelian-pukat'],['stora
 const WH_RE=/^https:\/\/(?:ptb\.|canary\.)?(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[\w-]+$/;
 const whOn=k=>!!(S.webhooks||{})[k];
 function dataURLtoBlob(d){const [hd,b]=d.split(',');const bin=atob(b);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(hd.match(/:(.*?);/)||[])[1]||'image/jpeg'})}
+async function sendAnnouncementDiscord(a,url){
+ const title=String(a.title||'Pengumuman KKB').trim().slice(0,256);
+ const body=String(a.body||'').trim().slice(0,4000);
+ const embed={title,description:body||'Pengumuman rasmi KKB-HUB-SYSTEM',color:0xD3343A,
+  footer:{text:`${S.me?.name||'KKB-HUB-SYSTEM'} · KKB-HUB-SYSTEM`},
+  timestamp:new Date(a.at||Date.now()).toISOString()};
+ if(a.type==='meeting'){
+  embed.fields=[{name:'📅 Tarikh & masa',value:`${a.date||'-'} · ${a.time||'00:00'} MYT`,inline:true}];
+  if(a.place)embed.fields.push({name:'📍 Tempat',value:String(a.place).slice(0,1024),inline:true});
+ }
+ const payload={content:'📢 **Pengumuman KKB-HUB-SYSTEM**',embeds:[embed],allowed_mentions:{parse:[]}};
+ try{
+  const response=await fetch(url+'?wait=true',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!response.ok){let detail='';try{detail=await response.text()}catch(e){}throw new Error(`Discord HTTP ${response.status}${detail?': '+detail.slice(0,250):''}`)}
+  toast(L('Pengumuman berjaya dihantar ke Discord #announcement ✓','Pengumuman berhasil dikirim ke Discord #announcement ✓'),'ok');
+  return true;
+ }catch(error){
+  toast(L('Pengumuman sudah disimpan di portal, tetapi Discord gagal: ','Pengumuman sudah disimpan di portal, tetapi Discord gagal: ')+(error.message||error),'err');
+  return false;
+ }
+}
 async function sendDiscord(key,content,file,silent,urlOverride){const url=urlOverride||(S.webhooks||{})[key];if(!url)return false;
  const payload={content:String(content).slice(0,1990),username:((S.me?.name||'KKB')+' · KKB-HUB-SYSTEM').slice(0,80),allowed_mentions:{parse:['everyone','roles']}};
  try{let opt;if(file){const fd=new FormData();fd.append('payload_json',JSON.stringify(payload));fd.append('files[0]',file,'ic.jpg');opt={method:'POST',body:fd}}else opt={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};
@@ -2306,7 +2335,7 @@ R.dashboard=el=>{
  <div style="font-family:var(--display);font-size:26px;font-weight:800;margin-bottom:8px">${esc(k.kawalan||'Belum diisi')}</div>
  ${((k.pairing||[]).length?k.pairing:['','','']).map((x,i)=>`<div class="slot"><span style="opacity:.7">Pairing ${i+1}</span><b style="text-align:right">${esc(x||'·')}</b></div>`).join('')}
  <div class="slot"><span style="opacity:.7">Backup</span><b>${esc((k.backup||[]).filter(Boolean).join(', ')||'·')}</b></div>
- ${Object.keys(S.duty.map||{}).length?`<div style="margin-top:10px;font-size:12px;opacity:.75;letter-spacing:.08em">● ${L('SEDANG BERTUGAS','SEDANG BERTUGAS')}</div><div class="duty dash">${Object.values(S.duty.map).map(o=>`<span>${esc(o.raw)} · ${liveSpan(0,[o.start])}</span>`).join('')}</div>`:''}</div></div>
+ ${Object.keys(S.duty.map||{}).length?`<div style="margin-top:10px;font-size:12px;opacity:.75;letter-spacing:.08em">● ${L('SEDANG BERTUGAS','SEDANG BERTUGAS')}</div><div class="duty dash">${sortedDutyEntries().map(o=>dutyRankTag(o)).join('')}</div>`:''}</div></div>
  ${(()=>{const list=S.announce.filter(annVisible).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||((annTime(a)??a.at)-(annTime(b)??b.at)));
   return `<div class="card ann-wrap" style="margin-top:16px"><div class="card-h"><span style="font-size:22px">📣</span><h3 class="grow">${L('Pengumuman','Pengumuman')}</h3>${canAnnounce()?`<button class="btn sm red" id="annNew">+ ${L('Buat pengumuman','Buat pengumuman')}</button>`:''}</div>
   ${list.length?`<div class="ann-list">${list.map(annItem).join('')}</div>`:`<div class="empty">${L('Tiada pengumuman buat masa ini.','Belum ada pengumuman saat ini.')}</div>`}</div>`})()}
@@ -2331,7 +2360,20 @@ R.dashboard=el=>{
 /* ---------------- Jam kerja (dari bilik kawalan) ---------------- */
 const SHIFT_CAP=12*60;
 const normName=s=>{let x=String(s||'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim();let prev;do{prev=x;x=x.replace(/^(DR|DOKTOR|DOCTOR|NURSE|NRS|SD|HD|HDS|INTERN|MADAM|MISS|PUAN|SIR|TUAN|MR|MS|ENCIK|CIK)\s+/,'')}while(x!==prev);return x};
-function matchStaff(n){if(!n)return null;return S.staff.find(s=>normName(s.name)===n||normName(s.username)===n)||null}
+function matchStaff(n){if(!n)return null;const key=normName(n);if(!key)return null;return S.staff.find(s=>normName(s.name)===key||normName(s.username)===key)||null}
+const DEFAULT_RANK_COLORS={
+ 'BA BL':'#F4C95D','PENASIHAT':'#B78CFF','KETUA PENGARAH':'#FF6B6B',
+ 'TIMBALAN PENGARAH I':'#FF955C','TIMBALAN PENGARAH II':'#E5A04B',
+ 'HEAD DOCTOR':'#E879A8','SENIOR DOCTOR':'#A78BFA','DOCTOR':'#43C982',
+ 'NURSE':'#42D8C8','BLOODWINGS':'#5EA8FF','INTERN':'#579BFF','DEV':'#FF4D6D'
+};
+const EXTRA_RANK_PALETTE=['#D18BFF','#6BC5E8','#E58D6A','#A3C96A','#D77BA8','#8CA3B8','#E0B45C','#70B7A5'];
+function allRankColorKeys(){return [...new Set([...(ROLES||[]),'DEV',...(S.customRoles||[]).map(r=>String(r.name||'').toUpperCase().trim())])].filter(Boolean)}
+function rankColor(rank){const key=String(rank||'').toUpperCase().trim();if(S.rankColors&&S.rankColors[key])return S.rankColors[key];if(DEFAULT_RANK_COLORS[key])return DEFAULT_RANK_COLORS[key];const i=Math.max(0,allRankColorKeys().indexOf(key));return EXTRA_RANK_PALETTE[i%EXTRA_RANK_PALETTE.length]||'#8CA3B8'}
+const DUTY_RANK_SHORT={'BA BL':'BA/BL','PENASIHAT':'ADV','KETUA PENGARAH':'KP','TIMBALAN PENGARAH I':'TP I','TIMBALAN PENGARAH II':'TP II','HEAD DOCTOR':'HD','SENIOR DOCTOR':'SD','DOCTOR':'DR','NURSE':'NUR','BLOODWINGS':'BW','INTERN':'INT','DEV':'DEV'};
+function dutyRankShort(rank){const key=String(rank||'').toUpperCase().trim();const custom=(S.customRoles||[]).find(r=>String(r.name||'').toUpperCase().trim()===key);return String(custom?.short||DUTY_RANK_SHORT[key]||SHORT[key]||key||'—').toUpperCase()}
+function dutyRankTag(o){const staff=matchStaff(o.raw);const rank=staff?.role||'';const color=rankColor(rank);const short=dutyRankShort(rank);return `<span class="rank-duty" style="--rank-color:${color}" title="${esc(rank||'Pangkat belum ditetapkan')}">${esc(o.raw)} <span class="rank-short">${esc(short)}</span> · ${liveSpan(0,[o.start])}</span>`}
+function sortedDutyEntries(){return Object.values(S.duty.map||{}).sort((a,b)=>(Number(a.start)||0)-(Number(b.start)||0)||String(a.raw||'').localeCompare(String(b.raw||'')))}
 function dutyMap(d){const m={};const add=r=>{const n=normName(r);if(n&&!m[n])m[n]=String(r).trim()};add(d.kawalan);(d.pairs||[]).forEach(p=>{add(p.a);add(p.b)});(d.backup||[]).forEach(add);['register','diagnosis','treatment','pharmacy'].forEach(k=>add(d[k]));return m}
 const shiftId=(n,start)=>(n+'_'+start).replace(/[^A-Za-z0-9_-]/g,'-');
 /* Jam duty disimpan dalam dokumen berasingan (kawalan/duty) dan diselaraskan oleh setiap pelayar versi baru.
@@ -2364,12 +2406,24 @@ R.kawalan=el=>{
  const dl=`<datalist id="nm">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><datalist id="area">${KW_AREA.map(a=>`<option value="${a}">`).join('')}</datalist>`;
  const fld=(id,label,val)=>`<div class="field"><label for="${id}">${label}</label><input type="text" id="${id}" list="nm" value="${esc(val||'')}"></div>`;
  const shownPairs=(k.pairing||[]).length?k.pairing:['','',''];const shownBack=(k.backup||[]).filter(Boolean);
+ const dailyStart=ymdMs(myToday()),dailyEnd=dailyStart+864e5,dailyNow=now(),dailyRows={};
+ for(const x of allSessions()){
+  const a=Math.max(x.start,dailyStart),b=Math.min(x.end,dailyEnd,dailyNow);
+  if(b<=a)continue;
+  const st=x.staffId&&staffById(x.staffId),rid=st?x.staffId:'raw:'+x.norm;
+  if(!dailyRows[rid])dailyRows[rid]={name:st?st.name:x.name,base:0,live:[]};
+  if(x.live)dailyRows[rid].live.push(a);else dailyRows[rid].base+=b-a;
+ }
+ const dailyList=Object.values(dailyRows).sort((a,b)=>(b.base+b.live.reduce((t,v)=>t+Math.max(0,dailyNow-v),0))-(a.base+a.live.reduce((t,v)=>t+Math.max(0,dailyNow-v),0)));
+ const dailyTotal=dailyList.reduce((t,r)=>t+r.base+r.live.reduce((z,v)=>z+Math.max(0,dailyNow-v),0),0);
+ const dailyLive=dailyList.filter(r=>r.live.length).length;
+
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>Bilik Kawalan ${whChip('kawalan')}</h2><p class="muted">${L('Siapa yang pegang bilik kawalan dan pairing sekarang. Satu pairing boleh seorang atau berdua, dengan kawasan.','Siapa yang pegang ruang kendali dan pairing sekarang. Satu pairing bisa sendiri atau berdua, dengan wilayah.')}</p></div></div>${dl}
  <div class="board"><div class="monitor"><h3>● LIVE · BILIK KAWALAN</h3><div class="big">${esc(k.kawalan||'—')}</div>
  <div class="k">PAIRING</div><div class="stack" style="gap:4px;margin:4px 0 12px">${shownPairs.map((p,i)=>`<div class="v">${i+1}. ${esc(p||'·')}</div>`).join('')}</div>
  <div class="k">BACKUP</div><div class="stack" style="gap:4px;margin:4px 0 12px">${(shownBack.length?shownBack:['','']).map((p,i)=>`<div class="v">${i+1}. ${esc(p||'·')}</div>`).join('')}</div>
  <div class="slots">${['register','diagnosis','treatment','pharmacy'].map(x=>`<div><div class="k">${x.toUpperCase()}</div><div class="v">${esc(k[x]||'·')}</div></div>`).join('')}</div>
- ${Object.keys(S.duty.map||{}).length?`<div class="k" style="margin-top:14px">${L('SEDANG BERTUGAS','SEDANG BERTUGAS')}</div><div class="duty">${Object.values(S.duty.map).map(o=>`<span>${esc(o.raw)} · ${liveSpan(0,[o.start])}</span>`).join('')}</div>`:''}
+ ${Object.keys(S.duty.map||{}).length?`<div class="k" style="margin-top:14px">${L('SEDANG BERTUGAS','SEDANG BERTUGAS')}</div><div class="duty">${sortedDutyEntries().map(o=>dutyRankTag(o)).join('')}</div>`:''}
  <div class="k" style="margin-top:16px">UPDATE: ${fmtDT(k.at)} · ${esc(k.by?nameOf(k.by):'-')}</div>
  <svg viewBox="0 0 400 40" style="width:100%;margin-top:10px" aria-hidden="true"><path d="M0 20h120l10-16 10 32 10-24 8 8h232" stroke="#7CF5C4" stroke-width="2" fill="none" style="stroke-dasharray:500;animation:ecg 2s linear infinite"/></svg></div>
  <form class="card stack" id="kf"><div class="card-h"><h3 class="grow">${L('Kemas kini','Perbarui')}</h3><button type="button" class="btn sm butter" id="takeK">${L('Saya ambil kawalan','Saya ambil kendali')}</button></div>
@@ -2381,6 +2435,16 @@ R.kawalan=el=>{
  <div class="row"><button class="btn red" type="submit">${L('Simpan','Simpan')}</button><button class="btn ghost" type="button" id="cpK">${L('Salin format Discord','Salin format Discord')}</button><button class="btn ghost" type="button" id="clrK">${L('Kosongkan','Kosongkan')}</button></div>
  <div class="endbox"><div class="grow"><b>🔚 ${L('Habis kerja?','Selesai kerja?')}</b><div class="muted" style="font-size:12px">${L('Wajib kosongkan bilik kawalan selepas tamat tugas supaya jam kerja dikira betul.','Wajib kosongkan ruang kendali setelah selesai tugas supaya jam kerja dihitung dengan benar.')}</div></div>
  <button type="button" class="btn sm" id="endMe">${L('Tamat tugas saya','Saya selesai tugas')}</button><button type="button" class="btn sm red" id="endAll">${L('Tamat tugas semua','Selesai tugas semua')}</button></div></form></div>
+ <div class="card" style="margin-top:16px">
+ <div class="card-h"><div class="grow"><h3>⏱️ Kiraan Masa Harian</h3><p class="muted" style="font-size:12px">Kiraan automatik berdasarkan masa mula dan tamat tugas di Bilik Kawalan · ${new Date(dailyStart+8*36e5).toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</p></div><span class="chip mint">● LIVE</span></div>
+ <div class="grid g3" style="margin-bottom:12px">
+  <div class="card red" style="padding:13px"><div class="mono" style="opacity:.8">JUMLAH HARI INI</div><div style="font:800 25px var(--display)" class="num">${liveSpan(dailyList.reduce((t,r)=>t+r.base,0),dailyList.flatMap(r=>r.live),dailyEnd)}</div></div>
+  <div class="card mint" style="padding:13px"><div class="mono">STAFF BERTUGAS</div><div style="font:800 25px var(--display)" class="num">${dailyLive}</div></div>
+  <div class="card butter" style="padding:13px"><div class="mono">JUMLAH STAFF HARI INI</div><div style="font:800 25px var(--display)" class="num">${dailyList.length}</div></div>
+ </div>
+ ${dailyList.length?`<div class="list">${dailyList.map(r=>`<div class="li"><div class="grow"><b>${esc(r.name)}</b><div class="muted" style="font-size:12px">${r.live.length?'● Sedang bertugas':'Sesi tamat'}</div></div><b class="mono">${liveSpan(r.base,r.live,dailyEnd)}</b></div>`).join('')}</div>`:`<div class="empty">Belum ada rekod bertugas untuk hari ini.</div>`}
+ <p class="muted" style="font-size:11px;margin-top:10px">Masa dikira semula setiap saat. Rekod harian bermula 00:00 dan berakhir 23:59 mengikut waktu Malaysia.</p>
+ </div>
  <div class="grid g2" style="margin-top:16px"><div class="card"><div class="card-h"><h3 class="grow">${L('Sejarah kemas kini','Riwayat pembaruan')}</h3></div>${S.kawalanLog.length?`<div class="list">${S.kawalanLog.slice(0,8).map(l=>`<div class="li">${av(staffById(l.by),'sm')}<div class="grow"><b>${esc(l.kawalan||'-')}</b><div class="muted" style="font-size:12px">${L('oleh','oleh')} ${esc(nameOf(l.by))} · ${fmtDT(l.at)}</div></div></div>`).join('')}</div>`:`<div class="empty">${L('Belum ada sejarah','Belum ada riwayat')}</div>`}</div>
  <div class="card flat"><div class="card-h"><h3 class="grow">${L('Sambungan Discord','Koneksi Discord')}</h3>${whOn('kawalan')?`<span class="chip mint">${L('Tersambung','Terhubung')}</span>`:`<span class="chip butter">${L('Belum tersambung','Belum terhubung')}</span>`}</div><p class="muted">${whOn('kawalan')?L('Setiap kali anda tekan Simpan, format bilik kawalan dihantar automatik ke #bilik-kawalan.','Setiap kali kamu tekan Simpan, format ruang kendali otomatis terkirim ke #bilik-kawalan.'):L('Webhook #bilik-kawalan belum diisi. Developer boleh isi di Panel Pembangun.','Webhook #bilik-kawalan belum diisi. Developer bisa mengisinya di Panel Pembangun.')}</p></div></div>`;
  const keep=()=>{S.ui.kwPairs=pairs;S.ui.kwBack=backups};
@@ -2748,8 +2812,8 @@ R.kos=el=>{
 
 R.chart=el=>{
  const by=r=>S.staff.filter(s=>s.role===r&&s.active!==false);
- const names=r=>{const l=by(r);return l.length?`<div class="row" style="margin-top:10px">${l.map(s=>`<span class="chip">${av(s,'sm')} ${esc(s.name)}</span>`).join('')}</div>`:'<div class="muted" style="font-size:12px;margin-top:8px">Belum diisi</div>'};
- const node=(cls,t,desc,r)=>`<div class="node ${cls} tilt"><h4>${t}</h4>${desc?`<ul>${desc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}${r?names(r):''}</div>`;
+ const names=r=>{const l=by(r);return l.length?`<div class="row" style="margin-top:10px">${l.map(s=>`<span class="chip" style="background:color-mix(in srgb,${rankColor(s.role)} 16%,transparent);color:${rankColor(s.role)};border:1px solid ${rankColor(s.role)}66">${av(s,'sm')} ${esc(s.name)}</span>`).join('')}</div>`:'<div class="muted" style="font-size:12px;margin-top:8px">Belum diisi</div>'};
+ const node=(cls,t,desc,r)=>`<div class="node ${cls} tilt" style="border-top-color:${rankColor(r||t)}"><h4>${t}</h4>${desc?`<ul>${desc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}${r?names(r):''}</div>`;
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>Chart Organisasi KKB Family</h2><p class="muted">Struktur jawatan dan tugas. Nama ahli dikemas kini terus dari senarai staff.</p></div></div>
  <div class="org">
  <div class="lvl">${node('over','BA BL',['Brand ambassador dan admin server','Jawatan tertinggi, di atas semua jabatan','Mengurus permohonan resign','Memantau prestasi KP dan TKP'],'BA BL')}</div>
@@ -2771,7 +2835,7 @@ R.chart=el=>{
  <div class="sep" style="width:100%;max-width:760px;margin:28px 0 8px"></div>
  <div style="width:100%;max-width:760px;text-align:center;margin-bottom:4px"><h3>UNIT KHAS BLOODWINGS</h3><p class="muted" style="font-size:13px;margin-top:5px">Bahagian berasingan daripada susunan pangkat biasa KKB · Unit Heli KKB</p></div>
  <div class="lvl" style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%">${(()=>{const unitNames=[['KETUA BLOODWINGS','Ketua Bloodwings'],['TIMBALAN KETUA BLOODWINGS','Timbalan Ketua Bloodwings'],['BLOODWINGS','Bloodwings']];return unitNames.map(([key,label],i)=>{const members=S.staff.filter(s=>s.active!==false&&(s.unit||[]).some(u=>String(u).toUpperCase()===key));return (i?'<div class="arrow"></div>':'')+`<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:8px">`+node('hd',label,['Unit Heli KKB'],null)+ (members.length?`<div class="node hd tilt" style="width:min(100%,760px)"><div class="row" style="margin-top:8px;justify-content:center">${members.map(s=>`<span class="chip">${av(s,'sm')} ${esc(s.name)}</span>`).join('')}</div></div>`:'')+'</div>'}).join('')})()}</div></div>`;
-};
+ };
 
 R.akkb=el=>{
  const canEditAKKB=()=>isDev()||['BA BL','PENASIHAT','KETUA PENGARAH','TIMBALAN PENGARAH I','TIMBALAN PENGARAH II'].includes(S.me?.role);
@@ -2974,6 +3038,49 @@ R.permohonan=el=>{
  $$('[data-pt]').forEach(b=>b.onclick=()=>{S.ui.perm=b.dataset.pt;Snd.play('nav');rerender(true)});bindReview(el);
 };
 
+
+/* ---------- Soalan staff: tugasan peribadi ---------- */
+const bolehUrusSoalan=()=>((RANK[role()]||0)>=6)||(isDev()&&!S.viewAs);
+R.soalan=el=>{
+ const mine=S.soalan.filter(q=>q.to===S.me.id).sort((a,b)=>(b.at||0)-(a.at||0));
+ const renderQuestion=q=>{
+  const objective=q.type==='objective'&&Array.isArray(q.questions);
+  const oldAnswers=Array.isArray(q.answer?.answers)?q.answer.answers:[];
+  return `<article class="card stack" style="gap:10px"><div class="row"><b class="grow">${esc(q.title||'Soalan KKB')}</b><span class="chip ${q.status==='dijawab'?'mint':'butter'}">${q.status==='dijawab'?'Dijawab':'Belum dijawab'}</span></div>
+  <div class="muted" style="font-size:12px">${objective?'Soalan objektif · '+q.questions.length+' soalan':'Soalan subjektif'} · Daripada ${esc(nameOf(q.by))} · ${fmtDT(q.at)}${q.due?' · Tarikh akhir: '+esc(q.due):''}</div>
+  ${objective?`<form class="stack" data-objective-answer="${esc(q.id)}">${q.questions.map((item,i)=>`<div class="field"><label><b>${i+1}. ${esc(item.text)}</b></label><div class="stack" style="gap:6px">${(item.options||[]).map((op,j)=>`<label class="row" style="gap:8px;font-weight:400"><input type="radio" name="ans${i}" value="${'ABCD'[j]}" ${oldAnswers[i]==='ABCD'[j]?'checked':''} required> <span>${'ABCD'[j]}. ${esc(op)}</span></label>`).join('')}</div></div>`).join('')}<button class="btn red">${q.status==='dijawab'?'Kemaskini jawapan':'Hantar jawapan'}</button></form>`:
+  `<p style="white-space:pre-wrap">${esc(q.body||'')}</p><form class="stack" data-answer="${esc(q.id)}"><div class="field"><label>Jawapan anda</label><textarea name="answer" required placeholder="Tulis jawapan di sini...">${esc(typeof q.answer==='string'?q.answer:'')}</textarea></div><button class="btn red">${q.status==='dijawab'?'Kemaskini jawapan':'Hantar jawapan'}</button></form>`}</article>`;
+ };
+ el.innerHTML=`<div class="page-h"><div class="grow"><h2>📝 Soalan Saya</h2><p class="muted">Hanya soalan yang dihantar khas kepada akaun anda akan dipaparkan di sini.</p></div><span class="chip mint">${mine.length} soalan</span></div>
+ ${mine.length?`<div class="stack">${mine.map(renderQuestion).join('')}</div>`:'<div class="empty">Tiada soalan diberikan kepada anda buat masa ini.</div>'}`;
+ $$('[data-answer]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const q=S.soalan.find(x=>x.id===f.dataset.answer);if(!q||q.to!==S.me.id){toast('Akses soalan ditolak.','err');return}const answer=f.elements.answer.value.trim();if(!answer)return;if(await safe(Store.update('soalan/'+q.id,{answer,status:'dijawab',answeredAt:now()}),'Jawapan berjaya dihantar'))logAct('jawab soalan',q.title||q.id)});
+ $$('[data-objective-answer]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const q=S.soalan.find(x=>x.id===f.dataset.objectiveAnswer);if(!q||q.to!==S.me.id||!Array.isArray(q.questions)){toast('Akses soalan ditolak.','err');return}const answers=q.questions.map((_,i)=>f.querySelector(`[name="ans${i}"]:checked`)?.value||'');if(answers.some(x=>!x)){toast('Sila jawab semua soalan.','err');return}const score=answers.reduce((n,a,i)=>n+(a===q.questions[i].correct?1:0),0);if(await safe(Store.update('soalan/'+q.id,{answer:{answers,score,total:q.questions.length},status:'dijawab',answeredAt:now()}),`Jawapan dihantar · Markah ${score}/${q.questions.length}`))logAct('jawab soalan objektif',`${q.title} · ${score}/${q.questions.length}`)});
+};
+
+/* ---------- Pengurusan soalan: TKP II dan ke atas ---------- */
+
+R['soalan-mgmt']=el=>{
+ if(!bolehUrusSoalan()){el.innerHTML='<div class="card flat"><h3>Akses terhad</h3><p class="muted">Hanya Timbalan Pengarah II dan pangkat lebih tinggi boleh membuat dan mengurus soalan.</p></div>';return}
+ const list=[...S.soalan].sort((a,b)=>(b.at||0)-(a.at||0));
+ const staff=S.staff.filter(x=>x.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
+ el.innerHTML=`<style>.q-create summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:700}.q-create summary::-webkit-details-marker{display:none}.q-create summary:after{content:'＋';font-size:18px;color:var(--muted)}.q-create[open] summary:after{content:'−'}.q-create-body{padding-top:12px;margin-top:10px;border-top:1px solid var(--line);display:grid;gap:10px}.q-create-body .field{margin:0}.q-create-body input,.q-create-body select,.q-create-body textarea{padding:9px 10px}.q-item{padding:0!important;border-radius:8px;overflow:hidden}.q-item-head{display:flex;align-items:center;gap:8px;padding:7px 9px;cursor:pointer;list-style:none;min-height:38px}.q-item-head::-webkit-details-marker{display:none}.q-item-head:before{content:'＋';font-size:12px;color:var(--muted)}.q-item[open] .q-item-head:before{content:'−'}.q-item-title{font-size:12px;font-weight:700}.q-item-hint{font-size:11px;color:var(--muted);flex:1}.q-item-body{padding:0 8px 8px;display:grid;gap:6px}.q-item textarea{min-height:38px;height:38px;padding:6px 8px;resize:vertical}.q-item input,.q-item select{padding:5px 7px;min-height:30px;font-size:12px}.q-item .btn{padding:4px 8px;font-size:11px}.q-item label{font-size:11px}.q-objective-options{display:grid;grid-template-columns:1fr 1fr;gap:5px}.q-objective-bottom{display:flex;align-items:center;gap:7px}.q-objective-bottom label{white-space:nowrap}.q-objective-bottom select{max-width:80px}#objectiveQuestions{gap:5px!important}</style><div class="page-h"><div class="grow"><h2>📋 Pengurusan Soalan</h2><p class="muted">Bina soalan subjektif atau objektif dengan banyak soalan dalam satu tugasan.</p></div><span class="chip mint">Akses TKP II ke atas</span></div>
+ <form class="card" id="questionForm" style="margin-bottom:12px;padding:12px"><details class="q-create"><summary><span>＋ Buat soalan objektif</span><small class="muted">Tambah soalan & pilihan jawapan</small></summary><div class="q-create-body">
+ <div class="grid g2"><div class="field"><label for="qTitle">Tajuk tugasan</label><input id="qTitle" type="text" maxlength="100" placeholder="Contoh: Ujian SOP rawatan" required></div><div class="field"><label for="qType">Jenis soalan</label><select id="qType"><option value="objective" selected>Objektif</option><option value="subjective">Subjektif</option></select></div></div>
+ <div id="subjectiveBox" class="field" style="display:none"><label for="qBody">Soalan / arahan</label><textarea id="qBody" rows="2" placeholder="Tulis soalan..."></textarea></div>
+ <div id="objectiveBox" class="stack"><div class="row"><b class="grow">Soalan objektif</b><button type="button" class="btn sm ghost" id="addObjectiveQ">＋ Tambah</button></div><div id="objectiveQuestions" class="stack"></div></div>
+ <div class="grid g2"><div class="field"><label for="qStaff">Penerima</label><select id="qStaff" required><option value="">Pilih staff</option>${staff.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} · ${esc(SHORT[x.role]||x.role)}</option>`).join('')}</select></div><div class="field"><label for="qDue">Tarikh akhir (pilihan)</label><input id="qDue" type="date"></div></div>
+ <button class="btn red" ${staff.length?'':'disabled'}>Hantar tugasan</button></div></details></form>
+ <div class="card"><div class="card-h"><h3 class="grow">Senarai tugasan dihantar</h3><span class="chip">${list.length}</span></div>
+ ${list.length?`<div class="list">${list.map(q=>{const obj=q.type==='objective'&&Array.isArray(q.questions);const a=q.answer&&typeof q.answer==='object'?q.answer:null;return `<article class="li" style="align-items:flex-start"><div class="grow"><div class="row"><b>${esc(q.title||'Soalan KKB')}</b><span class="chip ${q.status==='dijawab'?'mint':'butter'}">${q.status==='dijawab'?'Dijawab':'Menunggu jawapan'}</span></div><div class="muted" style="font-size:12px;margin:5px 0">${obj?'Objektif · '+q.questions.length+' soalan':'Subjektif'} · Kepada: ${esc(nameOf(q.to))} · Oleh: ${esc(nameOf(q.by))} · ${fmtDT(q.at)}</div>${obj?`<ol>${q.questions.map(x=>`<li>${esc(x.text)} <span class="muted">(Jawapan: ${esc(x.correct)})</span></li>`).join('')}</ol>${a?`<b>Markah: ${a.score}/${a.total}</b>`:''}`:`<p style="white-space:pre-wrap;margin:6px 0">${esc(q.body||'')}</p>`}${a&&obj?`<div class="card flat" style="margin-top:8px"><b>Jawapan staff</b><p>${a.answers.map((v,i)=>`${i+1}. ${esc(v)}`).join(' · ')}</p></div>`:q.answer&&!obj?`<div class="card flat" style="margin-top:8px"><b>Jawapan ${esc(nameOf(q.to))}</b><p style="white-space:pre-wrap;margin-top:5px">${esc(q.answer)}</p></div>`:''}</div><button class="btn sm ghost" type="button" data-qdel="${esc(q.id)}">Padam</button></article>`}).join('')}</div>`:'<div class="empty">Belum ada tugasan dihantar.</div>'}</div>`;
+ const type=$('#qType'),sub=$('#subjectiveBox'),obj=$('#objectiveBox'),objList=$('#objectiveQuestions');let objCount=0;
+ const addObjectiveQuestion=()=>{const n=objCount++;const node=document.createElement('details');node.className='q-item card flat';node.dataset.objectiveItem='1';node.innerHTML=`<summary class="q-item-head"><span class="q-item-title">Soalan ${n+1}</span><span class="q-item-hint">Klik untuk isi soalan</span><button type="button" class="btn sm ghost" data-remove-objective>Buang</button></summary><div class="q-item-body"><textarea data-oq-text required placeholder="Tulis soalan..."></textarea><div class="q-objective-options">${['A','B','C','D'].map((v,i)=>`<input data-oq-option="${i}" required placeholder="${v}. Pilihan jawapan">`).join('')}</div><div class="q-objective-bottom"><label>Jawapan betul</label><select data-oq-correct><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div></div>`;node.querySelector('[data-remove-objective]').onclick=e=>{e.preventDefault();e.stopPropagation();node.remove()};objList.appendChild(node)};
+ type.onchange=()=>{const isObj=type.value==='objective';sub.style.display=isObj?'none':'block';obj.style.display=isObj?'block':'none';$('#qBody').required=!isObj};$('#addObjectiveQ').onclick=addObjectiveQuestion;addObjectiveQuestion();
+ $('#questionForm').onsubmit=async e=>{e.preventDefault();const to=$('#qStaff').value,title=$('#qTitle').value.trim(),isObj=type.value==='objective';if(!to||!staffById(to)||!title)return;let payload={title,to,by:S.me.id,due:$('#qDue').value||'',answer:'',status:'menunggu',at:now()};if(isObj){const nodes=[...objList.querySelectorAll('[data-objective-item]')];const questions=nodes.map(n=>({text:n.querySelector('[data-oq-text]').value.trim(),options:[0,1,2,3].map(i=>n.querySelector(`[data-oq-option="${i}"]`).value.trim()),correct:n.querySelector('[data-oq-correct]').value}));if(!questions.length||questions.some(x=>!x.text||x.options.some(o=>!o))){toast('Lengkapkan semua soalan dan pilihan jawapan.','err');return}payload.type='objective';payload.questions=questions}else{const body=$('#qBody').value.trim();if(!body){toast('Masukkan soalan.','err');return}payload.type='subjective';payload.body=body}
+ const id=uid();if(await safe(Store.set('soalan/'+id,payload),'Tugasan berjaya dihantar kepada '+nameOf(to))){logAct('hantar tugasan',nameOf(to)+' · '+title);rerender(true)}
+ };
+ $$('[data-qdel]').forEach(b=>b.onclick=async()=>{const q=S.soalan.find(x=>x.id===b.dataset.qdel);if(!q||!bolehUrusSoalan())return;if(confirm('Padam tugasan ini?')){if(await safe(Store.del('soalan/'+q.id),'Tugasan dipadam'))logAct('padam soalan',q.title)}});
+};
+
 R.staff=el=>{
  const q=(S.ui.sq||'').toLowerCase();const list=S.staff.filter(s=>!q||(s.name+s.username).toLowerCase().includes(q)).sort((a,b)=>(b.active!==false)-(a.active!==false)||(RANK[b.role]||0)-(RANK[a.role]||0));
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>Urus Staff</h2><p class="muted">Tambah staff baru, naikkan atau turunkan jabatan, dan nyahaktifkan akaun. Semua perubahan direkod dalam log.</p></div><button class="btn red" id="addS">+ Tambah staff</button></div>
@@ -3029,6 +3136,7 @@ R.dev=el=>{
  <form id="roleAddForm" class="grid g3" style="align-items:end"><div class="field"><label for="newRoleName">Nama role</label><input id="newRoleName" maxlength="40" required placeholder="Contoh: SUPERVISOR"></div><div class="field"><label for="newRoleShort">Singkatan</label><input id="newRoleShort" maxlength="12" placeholder="Contoh: SUP"></div><div class="field"><label for="newRoleRank">Tahap akses (0–9)</label><input id="newRoleRank" type="number" min="0" max="9" value="0" required></div><div><button class="btn red" type="submit">＋ Tambah role</button></div></form>
  <div class="sep"></div><div class="list" id="customRoleList">${(S.customRoles||[]).length?(S.customRoles||[]).map((r,i)=>`<div class="li" style="align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:160px"><b>${esc(r.name)}</b><div class="muted" style="font-size:12px">Singkatan: ${esc(r.short||r.name)} · Tahap akses: ${Number(r.rank)||0} · Susunan: ${i+1}</div></div><button type="button" class="btn sm ghost" data-role-up="${i}" ${i===0?'disabled':''} title="Naikkan">↑</button><button type="button" class="btn sm ghost" data-role-down="${i}" ${i===(S.customRoles||[]).length-1?'disabled':''} title="Turunkan">↓</button><button type="button" class="btn sm ghost" data-role-edit="${i}">Edit nama / jabatan</button><button type="button" class="btn sm ghost" data-role-del="${i}">Padam</button></div>`).join(''):'<div class="empty">Belum ada role tambahan.</div>'}</div>
  <p class="muted" style="font-size:12px;margin-top:10px">Tahap 0 = staff biasa. Tahap lebih tinggi membuka fungsi pengurusan mengikut sistem akses sedia ada. Role asal sistem tidak boleh dipadam dari sini.</p></div>
+ <div class="card" id="rankColorManager" style="margin-bottom:16px"><div class="card-h"><div class="grow"><h3>🎨 Tetapan Warna Pangkat</h3><p class="muted" style="font-size:13px">Tetapkan warna untuk semua pangkat. Warna yang sama akan digunakan secara automatik pada tag SEDANG BERTUGAS dan Carta Organisasi.</p></div><span class="chip mint">Global rank colors</span></div><div class="rank-color-settings">${allRankColorKeys().map(r=>`<label class="rank-color-item"><span>${esc(r)}</span><input type="color" value="${rankColor(r)}" data-rank-color="${esc(r)}" aria-label="Warna ${esc(r)}"></label>`).join('')}</div><p class="muted" style="font-size:12px;margin-top:8px">Apabila role baharu ditambah melalui Urus Role / Jawatan, ia akan muncul dalam senarai warna ini secara automatik.</p></div>
  <form class="card" id="whf" style="margin-bottom:16px"><div class="card-h"><h3 class="grow">Webhook Discord</h3><span class="chip ${WH_KEYS.every(([k])=>whOn(k))?'mint':'butter'}">${WH_KEYS.filter(([k])=>whOn(k)).length}/${WH_KEYS.length} ${L('aktif','aktif')}</span></div>
  <p class="muted" style="margin-bottom:12px">${L('Tampal URL webhook setiap channel. Pengumuman baharu juga boleh dihantar automatik ke #announcement. Jangan kongsi URL ini dengan sesiapa.','Tempel URL webhook tiap channel. Pengumuman baru juga dapat dikirim otomatis ke #announcement. Jangan bagikan URL ini ke siapa pun.')}</p>
  <div class="stack">${WH_KEYS.map(([k,ch])=>`<div class="row" style="flex-wrap:nowrap"><span class="chip ${whOn(k)?'mint':''}" style="min-width:150px">${ch}</span><input type="password" data-wh="${k}" value="${esc((S.webhooks||{})[k]||'')}" placeholder="https://discord.com/api/webhooks/..." autocomplete="off" style="flex:1"><button type="button" class="btn sm ghost" data-whshow="${k}" aria-label="Tunjuk">👁</button><button type="button" class="btn sm" data-whtest="${k}">${L('Uji','Tes')}</button></div>`).join('')}</div>
@@ -3038,6 +3146,7 @@ R.dev=el=>{
  <div class="row" style="margin-top:12px"><button class="btn red">${L('Simpan webhook','Simpan webhook')}</button>${Store.mode==='remote'?`<span class="chip butter" style="white-space:normal">${L('Versi Claude tidak boleh hantar ke Discord. Guna versi Netlify.','Versi Claude tidak bisa kirim ke Discord. Pakai versi Netlify.')}</span>`:''}</div></form>
  <div class="grid g2" style="align-items:start"><div class="card"><div class="card-h"><h3 class="grow">Laporan bug</h3><span class="chip red">${bugs.filter(b=>b.status!=='selesai').length} ${L('terbuka','terbuka')}</span></div>${bugs.length?`<div class="list">${bugs.map(b=>`<div class="li" style="align-items:flex-start;${b.status==='selesai'?'opacity:.55':''}"><span style="font-size:20px">🐞</span><div class="grow"><b>${esc(b.page)}</b><div style="font-size:13px">${esc(b.text)}</div><div class="muted" style="font-size:12px">${esc(nameOf(b.by))} · ${fmtDT(b.at)}</div></div><button class="btn sm ${b.status==='selesai'?'ghost':'mint'}" data-bug="${esc(b.id)}">${b.status==='selesai'?L('Buka semula','Buka lagi'):L('Selesai','Selesai')}</button></div>`).join('')}</div>`:'<div class="empty">Tiada bug dilaporkan 🎉</div>'}</div>
  <div class="card"><h3 style="margin-bottom:10px">Log aktiviti</h3><div class="list" style="max-height:520px;overflow:auto">${S.log.slice(0,80).map(l=>`<div style="font-size:13px;padding:6px 0;border-bottom:1.5px dashed var(--line)"><span class="muted">${fmtDT(l.at)}</span> · <b>${esc(nameOf(l.actor))}</b> <span class="chip" style="font-size:10px;padding:1px 6px">${esc(SHORT[l.role]||l.role)}</span> ${esc(l.action)} ${l.target?`<b>${esc(l.target)}</b>`:''}</div>`).join('')||'<div class="empty">Log kosong</div>'}</div></div></div>`;
+ $$('[data-rank-color]').forEach(input=>input.onchange=async()=>{const key=input.dataset.rankColor;const colors={...DEFAULT_RANK_COLORS,...S.rankColors,[key]:input.value};if(await safe(Store.set('content/rankColors',{colors,updatedAt:now(),updatedBy:S.me?.id||''}),'Warna pangkat dikemas kini')){S.rankColors=colors;rerender(true)}});
  const refreshRoleOptions=()=>{ROLES=[...new Set(['BA BL','PENASIHAT','KETUA PENGARAH','TIMBALAN PENGARAH I','TIMBALAN PENGARAH II','HEAD DOCTOR','SENIOR DOCTOR','DOCTOR','NURSE','BLOODWINGS','INTERN',...(S.customRoles||[]).map(r=>r.name)])];for(const r of (S.customRoles||[])){SHORT[r.name]=r.short||r.name;RANK[r.name]=Number(r.rank)||0}}
  $$('[data-role-up],[data-role-down]').forEach(b=>b.onclick=async()=>{const i=Number(b.dataset.roleUp??b.dataset.roleDown),step=b.hasAttribute('data-role-up')?-1:1,j=i+step,items=[...(S.customRoles||[])];if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];if(await safe(Store.set('content/roles',{items}),'Susunan jabatan dikemas kini')){S.customRoles=items;refreshRoleOptions();logAct('susun semula role '+items[j].name);rerender(true)}});
  $('#roleAddForm').onsubmit=async e=>{e.preventDefault();const name=$('#newRoleName').value.trim().toUpperCase().replace(/\s+/g,' '),short=$('#newRoleShort').value.trim().toUpperCase(),rank=Number($('#newRoleRank').value);if(!name||ROLES.includes(name)||!Number.isInteger(rank)||rank<0||rank>9){toast('Nama role sudah digunakan atau tahap akses tidak sah.','err');return}const items=[...(S.customRoles||[]),{name,short:short||name,rank}];if(await safe(Store.set('content/roles',{items}),'Role berjaya ditambah')){S.customRoles=items;refreshRoleOptions();logAct('tambah role '+name);rerender(true)}};
@@ -3060,9 +3169,9 @@ function bugModal(){modal(`<h3>Lapor bug 🐞</h3><p class="muted" style="margin
 
 setInterval(()=>{const c=document.getElementById('myClock');if(c)c.textContent='🕒 '+hm(new Date())+' MYT'},15000);
 /* Halaman hanya dilukis semula bila data yang ia guna berubah, supaya form yang sedang diisi tidak hilang */
-const DEPS={game:[],sim:[],rekap:['shifts','kawalan','staff','jamkerja','iban','gaji'],dashboard:['kawalan','cuti','announce','suara','staff'],kawalan:['kawalan','kawalanLog','staff','webhooks'],pukat:['pukat','staff','webhooks'],storage:['storage','pukat','staff','webhooks'],chat:['staff'],diskusi:['staff'],suara:['suara'],
- sop:[],uniform:['uniform'],kos:[],chart:['staff'],akkb:[],cuti:['cuti','webhooks'],resign:['resign','webhooks'],iban:['iban','staff'],profil:['staff','cuti','kawalanLog','evals'],
- bimbingan:['bimbingan','staff'],evaluasi:['evals','staff'],permohonan:['cuti','resign','staff'],staff:['staff','roles'],pantau:['log','pimpinan','staff'],dev:['bugs','log','webhooks','staff','roles']};
+const DEPS={game:[],sim:[],rekap:['shifts','kawalan','staff','jamkerja','iban','gaji'],dashboard:['kawalan','cuti','announce','suara','staff'],kawalan:['kawalan','kawalanLog','staff','webhooks'],pukat:['pukat','staff','webhooks'],storage:['storage','pukat','staff','webhooks'],soalan:['soalan'], 'soalan-mgmt':['soalan','staff'],chat:['staff'],diskusi:['staff'],suara:['suara'],
+ sop:[],uniform:['uniform'],kos:[],chart:['staff','rankColors','roles'],akkb:[],cuti:['cuti','webhooks'],resign:['resign','webhooks'],iban:['iban','staff'],profil:['staff','cuti','kawalanLog','evals'],
+ bimbingan:['bimbingan','staff'],evaluasi:['evals','staff'],permohonan:['cuti','resign','staff'],staff:['staff','roles'],pantau:['log','pimpinan','staff'],dev:['bugs','log','webhooks','staff','roles','rankColors']};
 function onData(col){if(!S.loaded||!S.me)return;const d=DEPS[current()];if(!d||d.includes(col))rerender();else{const nb=$('.nav');if(nb&&['cuti','resign','bugs'].includes(col)){$$('.nav a').forEach(a=>{const id=a.getAttribute('href').slice(1);const n=badgeFor(id);let b=$('.badge',a);if(n){if(!b){b=document.createElement('span');b.className='badge';a.append(b)}b.textContent=n}else if(b)b.remove()})}}}
 /* ---------------- boot ---------------- */
 /* RESET SEKALI SAHAJA: buang rekod lama dan cipta akaun OWNER Zachry. */
@@ -3072,7 +3181,7 @@ const OWNER_RECORD={name:'Zachry',username:'zachry',role:'BA BL',active:true,dev
  emojis:['👑','🩺','⚡'],unit:[]};
 const RESET_COLLECTIONS=['staff','iban','pukat','storage','cuti','resign','rekom','bugs',
  'bimbingan','evals','pimpinan','kawalanLog','log','leadchat','shifts','avatar','simscore',
- 'snake','suara','announce','chat','jamkerja'];
+ 'snake','suara','announce','chat','jamkerja','soalan'];
 const RESET_DOCS=['kawalan/current','kawalan/duty','content/uniform','content/gaji',
  'content/webhooks','content/game','content/app'];
 async function resetToNewOwner(){
@@ -3113,6 +3222,7 @@ async function resetToNewOwner(){
  Store.watchCol('cuti',{},d=>{S.cuti=d;onData('cuti')});
  Store.watchCol('resign',{},d=>{S.resign=d;onData('resign')});
  Store.watchCol('rekom',{},d=>{S.rekom=d;onData('rekom')});
+ Store.watchCol('soalan',{orderBy:'at',dir:'desc',limit:500},d=>{S.soalan=d;onData('soalan')});
  Store.watchCol('bugs',{},d=>{S.bugs=d;onData('bugs')});
  Store.watchCol('bimbingan',{},d=>{S.bimbingan=Object.fromEntries(d.map(x=>[x.id,x]));onData('bimbingan')});
  Store.watchCol('evals',{},d=>{S.evals=Object.fromEntries(d.map(x=>[x.id,x]));onData('evals')});
@@ -3132,6 +3242,7 @@ async function resetToNewOwner(){
  Store.watchCol('jamkerja',{},d=>{S.jamkerja=d;onData('jamkerja')});Store.watchDoc('content/gaji',d=>{S.gajiCfg=d||{};onData('gaji')});
  Store.watchDoc('content/webhooks',d=>{const {id,...rest}=d||{};S.webhooks=rest;onData('webhooks')});
  Store.watchDoc('content/roles',d=>{S.customRoles=(d&&d.items)||[];ROLES=[...new Set(['BA BL','PENASIHAT','KETUA PENGARAH','TIMBALAN PENGARAH I','TIMBALAN PENGARAH II','HEAD DOCTOR','SENIOR DOCTOR','DOCTOR','NURSE','BLOODWINGS','INTERN',...S.customRoles.map(r=>r.name)])];for(const r of S.customRoles){SHORT[r.name]=r.short||r.name;RANK[r.name]=Number(r.rank)||0}onData('roles')});
+ Store.watchDoc('content/rankColors',d=>{S.rankColors={...DEFAULT_RANK_COLORS,...((d&&d.colors)||{})};onData('rankColors')});
 })();
 </script>
 </body>
