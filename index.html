@@ -1226,6 +1226,27 @@ img.dashboard-crest{display:block!important;visibility:visible!important;positio
  .monitor,.kw-live-metric{transition:none!important}
 }
 
+
+/* KKB MEDICAL EQUIPMENT LIVE FX */
+.kw-medical-equipment{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(170px,.65fr);gap:12px;margin-top:14px}
+.kw-ecg-screen{position:relative;overflow:hidden;min-height:100px;padding:10px 12px;border:1px solid rgba(91,255,194,.35);border-radius:13px;background:linear-gradient(135deg,rgba(0,15,22,.96),rgba(4,35,37,.82));box-shadow:inset 0 0 22px rgba(40,255,190,.08),0 0 18px rgba(40,255,190,.08)}
+.kw-ecg-top{display:flex;justify-content:space-between;align-items:center;color:#9fffe0;font:800 9px var(--mono);letter-spacing:.14em;margin-bottom:4px}
+.kw-ecg-wave{width:100%;height:48px;display:block;overflow:visible}
+.kw-ecg-wave path{fill:none;stroke:#58ffc0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:360;stroke-dashoffset:360;filter:drop-shadow(0 0 5px #39ffc0);animation:kwEcgDraw 2.1s linear infinite}
+@keyframes kwEcgDraw{0%{stroke-dashoffset:360}100%{stroke-dashoffset:0}}
+.kw-device-rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.kw-device{display:flex;align-items:center;gap:7px;min-height:43px;padding:7px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.025));color:#f7f9ff;font:700 9px var(--mono);letter-spacing:.04em;animation:kwDeviceFloat 3.2s ease-in-out infinite}
+.kw-device:nth-child(2){animation-delay:.35s}.kw-device:nth-child(3){animation-delay:.7s}.kw-device:nth-child(4){animation-delay:1.05s}
+.kw-device .ico{font-size:19px;filter:drop-shadow(0 0 6px rgba(95,255,204,.6))}
+.kw-device small{display:block;color:#8dffd1;font-size:8px;margin-top:3px}
+@keyframes kwDeviceFloat{0%,100%{transform:translateY(0);border-color:rgba(255,255,255,.1)}50%{transform:translateY(-3px);border-color:rgba(88,255,192,.35)}}
+.kw-beep-control{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(2,8,18,.65);border:1px solid rgba(255,255,255,.1);color:#c9d9e7;font:700 9px var(--mono)}
+.kw-beep-btn{border:1px solid rgba(88,255,192,.45);border-radius:999px;padding:7px 12px;background:rgba(30,255,180,.1);color:#9fffe0;font:800 9px var(--mono);cursor:pointer;transition:.2s}
+.kw-beep-btn:hover{box-shadow:0 0 15px rgba(88,255,192,.25);transform:translateY(-1px)}
+.kw-beep-btn[aria-pressed="true"]{background:rgba(255,60,80,.18);border-color:#ff6478;color:#ffb3bc}
+@media(max-width:600px){.kw-medical-equipment{grid-template-columns:1fr}.kw-device-rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.kw-ecg-wave path,.kw-device{animation:none!important}}
+
 </style>
 
 <style id="kkb-black-red-white-neon-theme">
@@ -3715,8 +3736,9 @@ async function resetToNewOwner(){
   const fullName=String(rawName||'').trim();
   // Paparkan dan sebut gelaran sahaja; nama anggota tidak digunakan.
   const firstWord=fullName.replace(/\s+/g,' ').split(' ')[0]||'';
-  const titleMatch=/^(nurse|sir|madam)$/i.test(firstWord);
-  const greetingTitle=titleMatch?firstWord.replace(/^nurse$/i,'Nurse').replace(/^sir$/i,'Sir').replace(/^madam$/i,'Madam'):'Anggota KKB';
+  const titleMatch=/^(nurse|sir|madam|dr|sd|hd)$/i.test(firstWord);
+  const titleMap={nurse:'Nurse',sir:'Sir',madam:'Madam',dr:'Dr',sd:'SD',hd:'HD'};
+  const greetingTitle=titleMatch?(titleMap[firstWord.toLowerCase()]||'Anggota KKB'):'Anggota KKB';
   let el=document.getElementById('kkb-welcome');
   if(!el){el=document.createElement('div');el.id='kkb-welcome';el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.innerHTML='<div class="kw-card"><div class="kw-mark">KKB</div><div class="kw-kicker">KEMENTERIAN KESIHATAN BLOODLINE</div><h2></h2><p>SEDANG MENYEDIAKAN DASHBOARD ANDA</p><div class="kw-line"><span></span></div></div>';document.body.append(el)}
   el.querySelector('h2').textContent='Selamat datang, '+greetingTitle+'!';
@@ -3870,6 +3892,127 @@ button.primary:hover,.btn-primary:hover,.button-primary:hover,[class*="btn-prima
   .card,.panel,.stat-card,.section-card,.content-card{transition:none!important}
 }
 </style>
+
+
+<script id="kkb-medical-equipment-live-fx">
+(()=>{
+  const install=()=>{
+    document.querySelectorAll('.monitor').forEach((monitor)=>{
+      if(monitor.querySelector('.kw-medical-equipment')) return;
+      const rack=document.createElement('section');
+      rack.className='kw-medical-equipment';
+      rack.setAttribute('aria-label','Live medical equipment effects');
+      rack.innerHTML=`
+        <div class="kw-ecg-screen">
+          <div class="kw-ecg-top"><span>ECG / PATIENT MONITOR</span><span>● LIVE SIGNAL</span></div>
+          <svg class="kw-ecg-wave" viewBox="0 0 360 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 L34 28 L43 25 L51 31 L60 28 L83 28 L91 28 L101 7 L111 47 L122 17 L132 28 L168 28 L178 25 L187 31 L196 28 L220 28 L230 28 L240 7 L250 47 L261 17 L271 28 L306 28 L316 25 L325 31 L334 28 L360 28"/></svg>
+        </div>
+        <div class="kw-device-rack">
+          <div class="kw-device"><span class="ico">🫀</span><span>ECG<small>MONITORING</small></span></div>
+          <div class="kw-device"><span class="ico">⚡</span><span>DEFIB<small>STANDBY</small></span></div>
+          <div class="kw-device"><span class="ico">🫁</span><span>VENTILATOR<small>ONLINE</small></span></div>
+          <div class="kw-device"><span class="ico">💧</span><span>IV PUMP<small>ACTIVE</small></span></div>
+        </div>`;
+      monitor.appendChild(rack);
+    });
+  };
+  install();
+  const observer=new MutationObserver(install);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  setTimeout(()=>observer.disconnect(),120000);
+})();
+</script>
+
+
+<style id="kkb-medical-command-centre-background">
+html,body{background:#050711!important}
+body::before{
+  opacity:1!important;
+  background:
+    radial-gradient(ellipse at 8% 16%,rgba(255,24,65,.62) 0,transparent 28%),
+    radial-gradient(ellipse at 92% 18%,rgba(0,190,255,.24) 0,transparent 25%),
+    radial-gradient(ellipse at 78% 82%,rgba(180,20,100,.38) 0,transparent 30%),
+    radial-gradient(ellipse at 18% 88%,rgba(0,105,170,.26) 0,transparent 29%),
+    linear-gradient(125deg,#050711 0%,#190817 38%,#071626 72%,#080711 100%)!important;
+  background-size:180% 180%!important;
+  animation:kkbCommandAurora 18s ease-in-out infinite alternate!important;
+}
+body::after{
+  opacity:.72!important;
+  background:
+    linear-gradient(rgba(255,55,85,.20) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(70,190,255,.13) 1px,transparent 1px),
+    repeating-linear-gradient(180deg,transparent 0 5px,rgba(255,255,255,.025) 6px 7px),
+    radial-gradient(ellipse at center,transparent 0 38%,rgba(0,0,0,.52) 100%)!important;
+  background-size:44px 44px,44px 44px,100% 8px,100% 100%!important;
+  animation:kkbGridDrift 28s linear infinite!important;
+}
+.kkb-medical-atmosphere{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+    linear-gradient(115deg,transparent 0 46%,rgba(255,40,75,.07) 49%,transparent 52%),
+    radial-gradient(circle at 50% 50%,transparent 0 46%,rgba(0,0,0,.22) 100%);
+}
+.kkb-medical-atmosphere .orb{
+  position:absolute;width:34vw;height:34vw;min-width:180px;min-height:180px;
+  border-radius:50%;filter:blur(42px);opacity:.17;will-change:transform;
+  animation:kkbOrbFloat 19s ease-in-out infinite alternate;
+}
+.kkb-medical-atmosphere .orb.one{left:-10vw;top:8vh;background:#ff174d}
+.kkb-medical-atmosphere .orb.two{right:-12vw;top:38vh;background:#00b8ff;animation-delay:-7s}
+.kkb-medical-atmosphere .orb.three{left:36vw;bottom:-25vw;background:#a51b82;animation-delay:-12s}
+.kkb-medical-atmosphere .scan{
+  position:absolute;left:0;right:0;top:-15%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,70,100,.7),rgba(80,210,255,.6),transparent);
+  box-shadow:0 0 18px rgba(255,40,80,.65);
+  animation:kkbScanPass 11s linear infinite;opacity:.45;
+}
+.kkb-medical-atmosphere .cross{
+  position:absolute;color:rgba(255,75,105,.15);font-weight:900;
+  text-shadow:0 0 22px rgba(255,45,85,.24);
+  animation:kkbCrossDrift 14s ease-in-out infinite;
+}
+.kkb-medical-atmosphere .cross.a{left:8%;top:26%;font-size:54px}
+.kkb-medical-atmosphere .cross.b{right:9%;top:67%;font-size:76px;animation-delay:-5s;color:rgba(80,205,255,.13)}
+.kkb-medical-atmosphere .cross.c{left:68%;top:12%;font-size:34px;animation-delay:-9s}
+.page,.main,.shell{position:relative;z-index:0}
+.page{background:linear-gradient(145deg,rgba(8,13,27,.70),rgba(17,7,22,.58))!important}
+.card,.panel,.stat-card,.section-card,.content-card{
+  background:linear-gradient(145deg,rgba(18,22,38,.88),rgba(11,13,27,.82))!important;
+  backdrop-filter:blur(10px);
+}
+.kw-medical-equipment{
+  border:1px solid rgba(70,205,230,.35)!important;
+  background:linear-gradient(135deg,rgba(5,20,32,.96),rgba(20,9,24,.94))!important;
+  box-shadow:0 0 28px rgba(0,185,230,.12),inset 0 0 24px rgba(255,35,75,.08)!important;
+}
+.kw-ecg-screen{position:relative;overflow:hidden}
+.kw-ecg-screen::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(90,230,255,.12) 48%,transparent 66%);
+  transform:translateX(-110%);animation:kkbMonitorSweep 4.5s linear infinite;
+}
+.kw-device{transition:transform .25s ease,box-shadow .25s ease}
+.kw-device:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 0 20px rgba(70,210,240,.22)}
+@keyframes kkbCommandAurora{0%{transform:translate3d(-2%,0,0) scale(1);filter:hue-rotate(-8deg) brightness(.9)}100%{transform:translate3d(2%,1%,0) scale(1.08);filter:hue-rotate(12deg) brightness(1.22)}}
+@keyframes kkbGridDrift{from{background-position:0 0,0 0,0 0,center}to{background-position:44px 44px,-44px 44px,0 8px,center}}
+@keyframes kkbOrbFloat{0%{transform:translate3d(-5vw,-3vh,0) scale(.9)}100%{transform:translate3d(8vw,7vh,0) scale(1.18)}}
+@keyframes kkbScanPass{0%{transform:translateY(0)}100%{transform:translateY(120vh)}}
+@keyframes kkbCrossDrift{0%,100%{transform:translate3d(0,0,0) rotate(-8deg);opacity:.45}50%{transform:translate3d(14px,-22px,0) rotate(8deg);opacity:1}}
+@keyframes kkbMonitorSweep{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after,.kkb-medical-atmosphere *{animation:none!important}
+}
+</style>
+<script id="kkb-medical-atmosphere-layer">
+(()=>{
+ if(document.getElementById('kkb-medical-atmosphere'))return;
+ const layer=document.createElement('div');layer.id='kkb-medical-atmosphere';layer.className='kkb-medical-atmosphere';
+ layer.setAttribute('aria-hidden','true');
+ layer.innerHTML='<i class="orb one"></i><i class="orb two"></i><i class="orb three"></i><i class="scan"></i><b class="cross a">✚</b><b class="cross b">✚</b><b class="cross c">✚</b>';
+ document.body.prepend(layer);
+})();
+</script>
 
 </body>
 </html>
