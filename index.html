@@ -186,6 +186,29 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .monitor .slots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px}
 .monitor .v{color:#fff;font-size:14px;min-height:20px}
 
+
+/* ---------- KKB control room live medical operations animation ---------- */
+.monitor{background:radial-gradient(ellipse at 82% 18%,rgba(255,35,55,.24),transparent 38%),linear-gradient(135deg,#090d19 0%,#180b18 55%,#26080d 100%)!important;border:1px solid rgba(255,70,85,.42);box-shadow:0 0 24px rgba(255,20,45,.16),inset 0 0 34px rgba(255,20,45,.08)}
+.monitor:before{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.07) 50%,transparent 58%);animation:controlSweep 7s linear infinite}
+.monitor:after{background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),linear-gradient(90deg,transparent 49.8%,rgba(255,55,75,.08) 50%,transparent 50.2%)!important}
+@keyframes controlSweep{0%{transform:translateX(-35%) rotate(12deg)}100%{transform:translateX(35%) rotate(12deg)}}
+.kw-live-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1;margin-bottom:13px}
+.kw-live-state{display:inline-flex;align-items:center;gap:8px;color:#8dffd1;font-size:11px;font-weight:900;letter-spacing:.16em}
+.kw-live-led{width:9px;height:9px;border-radius:50%;background:#56ffae;box-shadow:0 0 0 0 rgba(86,255,174,.7);animation:kwLed 1.5s infinite}
+@keyframes kwLed{70%{box-shadow:0 0 0 9px rgba(86,255,174,0)}100%{box-shadow:0 0 0 0 rgba(86,255,174,0)}}
+.kw-live-grid{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;position:relative;z-index:1;margin:5px 0 17px;padding:12px;border:1px solid rgba(255,75,90,.22);border-radius:14px;background:rgba(2,7,16,.38)}
+.kw-radar{width:104px;height:104px;border-radius:50%;position:relative;overflow:hidden;border:1px solid rgba(92,255,194,.48);background:repeating-radial-gradient(circle,transparent 0 16px,rgba(92,255,194,.2) 17px 18px),linear-gradient(90deg,transparent 49.5%,rgba(92,255,194,.2) 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,rgba(92,255,194,.2) 50%,transparent 50.5%);box-shadow:0 0 18px rgba(92,255,194,.12)}
+.kw-radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 76%,rgba(92,255,194,.48) 95%,transparent 100%);animation:kwRadar 3.2s linear infinite}
+.kw-radar:after{content:"✚";position:absolute;inset:0;display:grid;place-items:center;color:#8dffd1;font-size:20px;text-shadow:0 0 12px #48ffc0}
+@keyframes kwRadar{to{transform:rotate(360deg)}}
+.kw-live-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kw-live-metric{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.kw-live-metric small{display:block;color:#ff9da7;font-size:9px;letter-spacing:.12em;font-weight:800}.kw-live-metric b{display:block;color:white;font:800 20px var(--display);margin-top:2px}
+.kw-signal{display:flex;align-items:end;gap:3px;height:20px;margin-top:6px}.kw-signal i{display:block;width:5px;border-radius:4px;background:#ff5366;animation:kwSignal .9s ease-in-out infinite alternate}.kw-signal i:nth-child(2n){animation-delay:.2s}.kw-signal i:nth-child(3n){animation-delay:.4s}
+@keyframes kwSignal{from{height:4px;opacity:.45}to{height:19px;opacity:1}}
+@media(max-width:520px){.kw-live-grid{grid-template-columns:1fr}.kw-radar{margin:auto}.kw-live-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.monitor:before,.kw-live-led,.kw-radar:before,.kw-signal i{animation:none!important}}
+
 /* ---------- chat ---------- */
 .chat{display:grid;grid-template-rows:1fr auto auto;height:calc(100vh - 170px);min-height:440px;background:#FFF8EE;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);
   background-image:linear-gradient(rgba(255,211,114,.16) 2px, transparent 2px),linear-gradient(90deg, rgba(255,211,114,.16) 2px, transparent 2px);background-size:46px 46px}
@@ -1155,6 +1178,54 @@ img.dashboard-crest{display:block!important;visibility:visible!important;positio
   height: auto !important;
 }
 #icDrop img { max-height: 220px !important; object-fit: contain !important; }
+
+/* ---------- KKB LIVE MOTION BOOST: emergency command center ---------- */
+.board{position:relative;isolation:isolate}
+.board:before{
+ content:"";position:absolute;z-index:-1;inset:-22px -18px;border-radius:28px;
+ background:
+ radial-gradient(circle at 8% 18%,rgba(255,45,75,.22),transparent 24%),
+ radial-gradient(circle at 92% 76%,rgba(30,190,255,.14),transparent 26%);
+ filter:blur(18px);animation:kkbRoomAura 8s ease-in-out infinite alternate;pointer-events:none
+}
+.board:after{
+ content:"✚";position:absolute;z-index:3;right:18px;top:12px;
+ color:rgba(255,75,95,.18);font-size:30px;pointer-events:none;
+ text-shadow:0 0 18px rgba(255,45,75,.45);
+ animation:kkbFloatingCross 6s ease-in-out infinite
+}
+.monitor{transform:translateZ(0);transition:transform .35s ease,box-shadow .35s ease}
+.monitor:hover{transform:perspective(900px) rotateX(1deg) translateY(-4px);box-shadow:0 0 38px rgba(255,25,55,.3),inset 0 0 40px rgba(255,20,45,.12)}
+.monitor .kw-live-grid{overflow:hidden}
+.kw-live-grid:after{
+ content:"";position:absolute;left:-35%;top:0;width:24%;height:100%;
+ background:linear-gradient(90deg,transparent,rgba(90,255,210,.13),transparent);
+ transform:skewX(-20deg);animation:kkbDataPass 4.2s ease-in-out infinite;pointer-events:none
+}
+.kw-radar{animation:kkbRadarBreathe 3s ease-in-out infinite}
+.kw-radar:before{animation:kwRadar 2.1s linear infinite}
+.kw-radar:after{animation:kkbCrossBeat 1.8s ease-in-out infinite}
+.kw-live-metric{position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.kw-live-metric:hover{transform:translateY(-3px) scale(1.015);border-color:rgba(92,255,194,.42);background:rgba(92,255,194,.08)}
+.kw-live-metric:after{content:"";position:absolute;left:-100%;bottom:0;width:70%;height:2px;background:linear-gradient(90deg,transparent,#5cffc2,transparent);animation:kkbMetricSweep 4s linear infinite}
+.kw-live-metric:nth-child(2):after{animation-delay:1s}
+.kw-live-metric:nth-child(3):after{animation-delay:2s}
+.kw-live-metric:nth-child(4):after{animation-delay:3s}
+.monitor .slots>*,.monitor h3,.monitor .big,.monitor .k{position:relative;z-index:1}
+.monitor .big{text-shadow:0 0 18px rgba(255,255,255,.22);animation:kkbNumberGlow 3.2s ease-in-out infinite}
+@keyframes kkbRoomAura{from{opacity:.55;transform:scale(.985)}to{opacity:1;transform:scale(1.015)}}
+@keyframes kkbFloatingCross{0%,100%{transform:translateY(0) rotate(0);opacity:.35}50%{transform:translateY(-16px) rotate(22deg);opacity:.8}}
+@keyframes kkbDataPass{0%,20%{left:-35%;opacity:0}35%{opacity:1}75%,100%{left:125%;opacity:0}}
+@keyframes kkbRadarBreathe{0%,100%{box-shadow:0 0 18px rgba(92,255,194,.12)}50%{box-shadow:0 0 30px rgba(92,255,194,.3)}}
+@keyframes kkbCrossBeat{0%,100%{transform:scale(.88);text-shadow:0 0 7px #48ffc0}50%{transform:scale(1.16);text-shadow:0 0 18px #48ffc0}}
+@keyframes kkbMetricSweep{0%{left:-100%}65%,100%{left:140%}}
+@keyframes kkbNumberGlow{0%,100%{text-shadow:0 0 8px rgba(255,255,255,.12)}50%{text-shadow:0 0 22px rgba(255,90,110,.42)}}
+@media(prefers-reduced-motion:reduce){
+ .board:before,.board:after,.kw-live-grid:after,.kw-radar,.kw-radar:after,
+ .kw-live-metric:after,.monitor .big{animation:none!important}
+ .monitor,.kw-live-metric{transition:none!important}
+}
+
 </style>
 
 <style id="kkb-black-red-white-neon-theme">
@@ -1409,8 +1480,189 @@ html{scrollbar-color:#344d63 #0b1420}
 }
 </style>
 
+
+<style id="kkb-motion-refresh">
+/* KKB-HUB: animasi tambahan yang ringan dan tidak mengganggu fungsi */
+:root{--kkb-motion-ease:cubic-bezier(.2,.75,.25,1)}
+@keyframes kkbRiseIn{from{opacity:0;transform:translate3d(0,16px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes kkbSoftGlow{0%,100%{box-shadow:0 0 0 rgba(220,35,55,0)}50%{box-shadow:0 8px 28px rgba(220,35,55,.12)}}
+@keyframes kkbShimmer{0%{background-position:180% 0}100%{background-position:-180% 0}}
+@keyframes kkbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes kkbRing{0%{box-shadow:0 0 0 0 rgba(220,35,55,.24)}100%{box-shadow:0 0 0 10px rgba(220,35,55,0)}}
+.page{animation:pageIn .42s var(--kkb-motion-ease),kkbRiseIn .42s var(--kkb-motion-ease)}
+.main .card,.main .panel,.main .stat,.main .tile,.main .widget{animation:kkbRiseIn .48s var(--kkb-motion-ease) both}
+.main .card:nth-child(2),.main .panel:nth-child(2),.main .stat:nth-child(2),.main .tile:nth-child(2){animation-delay:.045s}
+.main .card:nth-child(3),.main .panel:nth-child(3),.main .stat:nth-child(3),.main .tile:nth-child(3){animation-delay:.09s}
+.main .card:nth-child(4),.main .panel:nth-child(4),.main .stat:nth-child(4),.main .tile:nth-child(4){animation-delay:.135s}
+.btn,.iconbtn,.nav button,.rail button,.tab,.chip,.clickable{transition:transform .2s var(--kkb-motion-ease),box-shadow .2s ease,filter .2s ease,background-color .2s ease}
+.btn:hover,.iconbtn:hover,.nav button:hover,.rail button:hover,.tab:hover{transform:translateY(-2px);filter:brightness(1.035)}
+.btn:active,.iconbtn:active,.nav button:active,.rail button:active,.tab:active{transform:translateY(1px) scale(.98)}
+.card:hover,.panel:hover,.tile:hover{box-shadow:0 12px 30px rgba(0,0,0,.09)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(220,35,55,.32);outline-offset:2px}
+.pulse-dot{animation:pulse 1.8s infinite,kkbRing 2s infinite}
+.topbar .brand-logo,.topbar .logo{transition:transform .3s var(--kkb-motion-ease)}
+.topbar .brand-logo:hover,.topbar .logo:hover{transform:scale(1.035) rotate(-1deg)}
+.toast{animation:kkbRiseIn .24s var(--kkb-motion-ease)}
+.modal,.modal-card,.dialog{animation:kkbRiseIn .25s var(--kkb-motion-ease)}
+/* Hormati tetapan accessibility pengguna */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="kkb-ultimate-visuals">
+:root{--kkb-red:#ff1735;--kkb-red2:#a90020;--kkb-glass:rgba(18,8,12,.82);--kkb-line:rgba(255,48,72,.34);--kkb-ease:cubic-bezier(.2,.8,.2,1)}
+html,body{background:#050307!important;background-image:radial-gradient(ellipse at 14% 12%,rgba(255,15,48,.23),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(126,0,32,.22),transparent 42%),linear-gradient(135deg,#050307,#13050a 52%,#050307)!important;background-attachment:fixed!important}
+body{overflow-x:hidden!important}
+#app{position:relative;z-index:2;min-height:100vh}
+#kkbFX{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;display:block!important;visibility:visible!important;pointer-events:none!important;z-index:1!important;opacity:.8!important}
+#kkbScan{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.16;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,rgba(255,40,65,.10) 4px,transparent 5px);mix-blend-mode:screen;animation:kkbScanMove 12s linear infinite}
+#kkbVignette{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.48) 100%)}
+#kkbFxTag{position:fixed;right:16px;bottom:14px;z-index:9997;padding:7px 11px;border:1px solid rgba(255,48,72,.5);border-radius:999px;background:rgba(8,4,7,.84);backdrop-filter:blur(12px);color:#ffb8c1;font:700 9px/1.2 ui-monospace,monospace;letter-spacing:.16em;pointer-events:none;box-shadow:0 0 20px rgba(255,0,40,.15)!important}
+.rail{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:linear-gradient(160deg,#16040a 0%,#080609 56%,#26050e 100%)!important;border:1px solid rgba(255,40,65,.42)!important;box-shadow:0 0 0 1px rgba(255,255,255,.035),0 18px 55px rgba(0,0,0,.55),0 0 34px rgba(255,0,45,.12)!important}
+.rail:before{content:"";position:absolute;inset:-60% -80%;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,35,65,.12) 49%,transparent 56%);transform:translateX(-35%);animation:kkbSweep 9s ease-in-out infinite!important}
+.brand-logo{filter:drop-shadow(0 0 9px rgba(255,25,55,.55))!important;animation:kkbLogoPulse 4s ease-in-out infinite!important}
+.brand-name,.dashboard-brand-title{letter-spacing:.04em!important;text-shadow:0 0 10px rgba(255,30,60,.42),0 0 28px rgba(255,0,45,.18)!important}
+.main{position:relative!important;isolation:isolate!important}
+.topbar{border-bottom:1px solid rgba(255,45,68,.18)!important;position:relative!important}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,35,60,.75),transparent);background-size:200% 100%;animation:kkbLineFlow 5s linear infinite!important}
+.card,.panel,.modal,.li,.list,.tbl-wrap,.login-card,.login-box{position:relative!important;overflow:hidden!important;border:1px solid rgba(255,52,75,.28)!important;background:linear-gradient(145deg,rgba(27,13,18,.96),rgba(12,9,13,.96))!important;box-shadow:0 10px 32px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important;transition:transform .32s var(--kkb-ease),border-color .32s,box-shadow .32s!important}
+.card:before,.panel:before,.login-card:before,.login-box:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.035) 48%,transparent 72%);transform:translateX(-120%);transition:transform .8s var(--kkb-ease)!important}
+.card:hover,.panel:hover{transform:translateY(-4px)!important;border-color:rgba(255,55,80,.65)!important;box-shadow:0 16px 38px rgba(0,0,0,.42),0 0 24px rgba(255,0,45,.12),inset 0 1px rgba(255,255,255,.05)!important}
+.card:hover:before,.panel:hover:before{transform:translateX(120%)!important}
+button,.btn,.iconbtn,.nav a,.tab{transition:transform .22s var(--kkb-ease),filter .22s,border-color .22s,box-shadow .22s!important}
+button:hover,.btn:hover,.iconbtn:hover{transform:translateY(-2px)!important;filter:brightness(1.15)!important;box-shadow:0 7px 22px rgba(255,0,40,.22)!important}
+button:active,.btn:active,.iconbtn:active{transform:scale(.97)!important}
+.nav a{border:1px solid transparent!important}
+.nav a:hover{transform:translateX(5px)!important;background:rgba(255,30,55,.12)!important;border-color:rgba(255,45,70,.25)!important}
+.nav a.on{background:linear-gradient(100deg,rgba(255,20,48,.25),rgba(255,20,48,.07))!important;border-color:rgba(255,50,75,.42)!important;box-shadow:inset 3px 0 #ff2947,0 0 18px rgba(255,0,40,.10)!important}
+input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s!important}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(255,25,55,.13),0 0 18px rgba(255,0,40,.12)!important}
+.page{animation:kkbPageEnter .48s var(--kkb-ease) both!important}
+.ecg path{animation:ecg 2.4s linear infinite!important}
+#toasts .toast,.toast{animation:kkbToastIn .35s var(--kkb-ease) both!important}
+#kkbFxToggle{position:fixed;right:14px;top:14px;z-index:9999;border:1px solid rgba(255,55,80,.55)!important;border-radius:999px!important;padding:8px 12px!important;background:rgba(10,4,8,.9)!important;color:#ffd9df!important;font:800 10px/1 ui-monospace,monospace!important;letter-spacing:.12em;backdrop-filter:blur(12px);box-shadow:0 0 20px rgba(255,0,40,.2)!important;cursor:pointer}
+#kkbFxToggle:hover{box-shadow:0 0 28px rgba(255,0,50,.45)!important}
+.kkb-ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:rgba(255,255,255,.32);animation:kkbRipple .55s ease-out forwards!important}
+@keyframes kkbSweep{0%,100%{transform:translateX(-38%)}50%{transform:translateX(38%)}}
+@keyframes kkbLogoPulse{0%,100%{filter:drop-shadow(0 0 5px rgba(255,25,55,.35))}50%{filter:drop-shadow(0 0 15px rgba(255,25,55,.8))}}
+@keyframes kkbLineFlow{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes kkbScanMove{from{transform:translateY(-12px)}to{transform:translateY(12px)}}
+@keyframes kkbPageEnter{from{opacity:0;transform:translateY(13px) scale(.992);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes kkbToastIn{from{opacity:0;transform:translateX(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes kkbRipple{to{transform:scale(4);opacity:0}}
+@media(max-width:700px){#kkbFxToggle{top:auto;bottom:52px;right:10px}#kkbFxTag{display:none}.rail{box-shadow:0 8px 30px rgba(0,0,0,.5)!important}}
+@media(prefers-reduced-motion:reduce){#kkbFX,#kkbScan,.brand-logo,.rail:before,.topbar:after{animation:none!important}.page{animation:none!important}button,.btn,.card,.panel,.nav a{transition:none!important}}
+</style>
+
+
+<style id="kkb-smooth-upgrade">
+:root{scroll-behavior:smooth}*{scrollbar-width:thin;scrollbar-color:#9f2434 #10141c}
+#kkb-boot{position:fixed;inset:0;z-index:999999;background:radial-gradient(ellipse at 50% 42%,rgba(145,20,39,.22),transparent 42%),linear-gradient(145deg,#07090e,#11141d 55%,#080a10);display:grid;place-items:center;color:#fff;font-family:inherit;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#kkb-boot.done{opacity:0;visibility:hidden;pointer-events:none}
+#kkb-boot .boot-card{width:min(420px,calc(100vw - 42px));text-align:center;padding:34px 28px;border:1px solid rgba(255,90,110,.22);border-radius:24px;background:rgba(18,20,29,.72);box-shadow:0 25px 90px #0009,0 0 55px #a3133022;backdrop-filter:blur(18px)}
+#kkb-boot .boot-mark{width:76px;height:76px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;font-weight:900;font-size:25px;letter-spacing:1px;color:#fff;background:linear-gradient(145deg,#ed334b,#761023);box-shadow:0 0 0 7px #e72c4314,0 0 36px #e72c4370;animation:kkbPulse 2s ease-in-out infinite}
+#kkb-boot h2{font-size:19px;letter-spacing:2px;margin:0 0 7px}#kkb-boot p{font-size:11px;letter-spacing:2px;color:#b7bac5;margin:0 0 24px}
+#kkb-boot .boot-track{height:5px;border-radius:9px;background:#ffffff16;overflow:hidden}#kkb-boot .boot-fill{height:100%;width:8%;border-radius:9px;background:linear-gradient(90deg,#9f142b,#ff6477,#fff);box-shadow:0 0 16px #ff405b;animation:kkbLoad 2.2s cubic-bezier(.22,.75,.25,1) forwards}
+#kkb-boot .boot-status{margin-top:13px;font-size:10px;color:#aeb2c0;letter-spacing:1px}
+@keyframes kkbLoad{to{width:96%}}@keyframes kkbPulse{50%{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 12px #e72c430b,0 0 48px #e72c4390}}
+#kkb-scrollline{position:fixed;z-index:99990;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#a8122b,#ff6578);box-shadow:0 0 12px #ff405b;pointer-events:none}
+#kkb-topbtn{position:fixed;z-index:99980;right:22px;bottom:22px;width:42px;height:42px;border:1px solid #ff536355;border-radius:14px;background:rgba(22,18,25,.82);color:#fff;font-size:18px;box-shadow:0 8px 28px #0006;backdrop-filter:blur(12px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;cursor:pointer}
+#kkb-topbtn.show{opacity:1;transform:translateY(0);pointer-events:auto}#kkb-topbtn:hover{box-shadow:0 0 22px #f33a5a66;transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}#kkb-boot .boot-mark,#kkb-boot .boot-fill{animation:none}#kkb-boot .boot-fill{width:96%}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="kkb-performance-optimization">
+html{scroll-behavior:auto}
+html,body{background-attachment:scroll!important}
+#kkbFX{opacity:.34!important}
+#kkbScan{opacity:.055!important;animation:none!important}
+#kkbVignette{background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.24) 100%)!important}
+#kkb-boot .boot-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(18,20,29,.97)!important}
+.card,.panel,.modal,.li,.list,.tbl-wrap,.login-card,.login-box,
+#kkbFxToggle,#kkbFxTag,#kkb-topbtn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card,.panel,.tile{transition:box-shadow .18s ease,border-color .18s ease!important}
+.card:hover,.panel:hover,.tile:hover{transform:none!important}
+.card:before,.panel:before,.login-card:before,.login-box:before{display:none!important}
+.brand-logo{animation:none!important;filter:drop-shadow(0 0 4px rgba(255,25,55,.28))!important}
+.rail:before,.topbar:after{animation:none!important}
+.page{animation:kkbPageEnter .18s ease-out both!important}
+@media(prefers-reduced-motion:reduce){
+ #kkbFX,#kkbScan,#kkbVignette{display:none!important}
+ .page{animation:none!important}
+}
+</style>
+
+
+<style id="kkb-cinematic-background-logo">
+/* KKB CINEMATIC RED BACKGROUND */
+body{
+  background:#080b13!important;
+  background-image:none!important;
+  position:relative;
+  isolation:isolate;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:-25%;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(210,25,55,.34),transparent 34%),
+    radial-gradient(ellipse at 82% 18%,rgba(105,15,42,.32),transparent 32%),
+    radial-gradient(ellipse at 72% 82%,rgba(220,35,55,.22),transparent 34%),
+    radial-gradient(ellipse at 12% 86%,rgba(80,20,48,.28),transparent 30%),
+    linear-gradient(135deg,#070910 0%,#15101b 45%,#090b13 100%);
+  background-size:140% 140%;
+  animation:kkbNebulaDrift 24s ease-in-out infinite alternate;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.18;
+  background-image:
+    linear-gradient(rgba(255,70,95,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,70,95,.12) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 80%,transparent 100%);
+}
+@keyframes kkbNebulaDrift{
+  0%{transform:translate3d(-2%,0,0) scale(1);filter:hue-rotate(-8deg)}
+  50%{transform:translate3d(1.5%,-1%,0) scale(1.04);filter:hue-rotate(8deg)}
+  100%{transform:translate3d(2%,1.5%,0) scale(1.07);filter:hue-rotate(-3deg)}
+}
+/* Logo berpusing berterusan dengan efek cahaya */
+.brand-logo,.login-brand-logo{
+  transform-style:preserve-3d;
+  transform-origin:center;
+  backface-visibility:visible;
+  animation:kkbLogoSpin 8s linear infinite,kkbLogoGlow 3.2s ease-in-out infinite alternate!important;
+}
+.brand-logo{filter:drop-shadow(0 0 7px rgba(255,45,75,.65))!important}
+.login-brand-logo{filter:drop-shadow(0 0 12px rgba(255,45,75,.75))!important}
+@keyframes kkbLogoSpin{
+  0%{transform:perspective(650px) rotateY(0deg) rotateZ(0deg)}
+  50%{transform:perspective(650px) rotateY(180deg) rotateZ(2deg)}
+  100%{transform:perspective(650px) rotateY(360deg) rotateZ(0deg)}
+}
+@keyframes kkbLogoGlow{
+  from{filter:drop-shadow(0 0 5px rgba(255,35,70,.38))}
+  to{filter:drop-shadow(0 0 16px rgba(255,35,70,.88))}
+}
+.brand:hover .brand-logo{animation-duration:3s,1.4s!important}
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none!important}
+  .brand-logo,.login-brand-logo{animation:none!important}
+}
+</style>
+
 </head>
 <body>
+<div id="kkb-boot" role="status" aria-label="Memuatkan KKB-HUB-SYSTEM"><div class="boot-card"><div class="boot-mark">KKB</div><h2>KKB-HUB-SYSTEM</h2><p>ULTIMATE CYBER RED EDITION</p><div class="boot-track"><div class="boot-fill"></div></div><div class="boot-status" id="kkb-boot-status">Menyediakan sistem...</div></div></div><div id="kkb-scrollline"></div><button id="kkb-topbtn" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <div id="app"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
@@ -1632,16 +1884,89 @@ const EN_UI={
  "Borang Letak Jawatan":"Resignation Form",
  "Papan skor":"Leaderboard"
 };
+
+/* Extra English coverage for remaining interface labels */
+Object.assign(EN_UI,{
+ "Pengurusan":"Management","Kakitangan":"Staff","Profil":"Profile","Simpan":"Save",
+ "Batal":"Cancel","Padam":"Delete","Cari staff":"Search staff","Cari kakitangan":"Search staff",
+ "Log keluar":"Log out","Tetapan":"Settings","Bilik Kawalan":"Control Room",
+ "Rekap Jam Kerja":"Working Hours Record","Permohonan Cuti":"Leave Application",
+ "Borang Resign":"Resignation Form","Soalan Saya":"My Questions",
+ "Pengurusan Soalan":"Question Management","Urus Kakitangan":"Manage Staff",
+ "Carta Organisasi":"Organization Chart","SOP Kerja":"Work SOP","Kos Rawatan":"Treatment Costs",
+ "Storan":"Storage","Maklum Balas":"Feedback","Sembang Kakitangan":"Staff Chat",
+ "Pembelian Pukat":"Bulk Purchase","Kod Pakaian":"Dress Code","Info KKB":"KKB Information",
+ "Wad Utama":"Main Ward","Saya":"My Account","Permohonan":"Applications",
+ "Bimbingan Kakitangan":"Staff Guidance","Perbincangan Pengurusan":"Management Discussion",
+ "Penilaian Kakitangan":"Staff Evaluation","Pantau KP & TKP":"Monitor Director & Deputy Directors",
+ "Panel Pembangun":"Developer Panel","Nama":"Name","Nama penuh":"Full name",
+ "Umur":"Age","Jawatan":"Position","Pangkat":"Rank","Jabatan":"Department",
+ "Tarikh":"Date","Masa":"Time","Status":"Status","Tindakan":"Actions",
+ "Butiran":"Details","Keterangan":"Description","Catatan":"Notes","Sebab":"Reason",
+ "Jumlah":"Total","Harga":"Price","Simpan perubahan":"Save changes",
+ "Tambah staff":"Add staff","Tambah kakitangan":"Add staff member",
+ "Kemaskini":"Update","Kemas kini":"Update","Hantar":"Submit","Hantar tugasan":"Send task",
+ "Hantar soalan":"Send question","Jawapan":"Answer","Soalan":"Question",
+ "Tugasan":"Task","Penerima":"Recipients","Semua staff":"All staff",
+ "Pilih staff":"Select staff","Pilih pangkat":"Select rank","Pilih jabatan":"Select department",
+ "Belum dijawab":"Not answered","Sudah dijawab":"Answered","Dihantar":"Submitted",
+ "Belum dihantar":"Not submitted","Selesai":"Completed","Dalam proses":"In progress",
+ "Tiada data":"No data","Tiada rekod":"No records","Tiada maklumat":"No information",
+ "Tiada staff":"No staff","Tiada kakitangan":"No staff members",
+ "Sila pilih":"Please select","Sila isi":"Please fill in","Sila masukkan":"Please enter",
+ "Wajib diisi":"Required","Pilihan":"Optional","Muat naik":"Upload","Muat turun":"Download",
+ "Lihat":"View","Lihat semua":"View all","Kembali":"Back","Tutup":"Close",
+ "Tambah":"Add","Edit":"Edit","Sunting":"Edit","Buka":"Open","Padam rekod":"Delete record",
+ "Aktif":"Active","Tidak aktif":"Inactive","Diluluskan":"Approved","Ditolak":"Rejected",
+ "Menunggu":"Pending","Disimpan":"Saved","Berjaya":"Successful","Gagal":"Failed",
+ "Hari ini":"Today","Semalam":"Yesterday","Minggu ini":"This week","Bulan ini":"This month",
+ "Semua":"All","Sebelum":"Previous","Seterusnya":"Next","Mingguan":"Weekly","Bulanan":"Monthly",
+ "Kata laluan":"Password","Nama pengguna":"Username","Log masuk":"Sign in",
+ "Selamat kembali":"Welcome back","Selamat bertugas":"Have a good shift",
+ "Sedang memuatkan":"Loading","Sila tunggu":"Please wait",
+ "Pengesahan":"Confirmation","Amaran":"Warning","Maklumat":"Information",
+ "Pengumuman":"Announcements","Notifikasi":"Notifications","Mesej":"Message",
+ "Tulis mesej…":"Write a message…","Hantar mesej":"Send message",
+ "Permohonan berjaya dihantar":"Application submitted successfully",
+ "Tiada permohonan":"No applications","Tiada aktiviti":"No activity",
+ "Rekod berjaya disimpan":"Record saved successfully",
+ "Perubahan berjaya disimpan":"Changes saved successfully",
+ "Anda pasti?":"Are you sure?","Adakah anda pasti?":"Are you sure?",
+ "Pilih tarikh":"Select date","Pilih masa":"Select time",
+ "Nama anggota":"Staff member name","Maklumat anggota":"Staff information",
+ "Maklumat kakitangan":"Staff information","Senarai kakitangan":"Staff list",
+ "Senarai staff":"Staff list","Pengurusan kakitangan":"Staff management"
+});
+
+
 const L=(ms,id,en)=>LANG==='id'?(id??ms):(LANG==='en'?(en??EN_UI[ms]??ms):ms);
 const LOC=()=>LANG==='id'?'id-ID':LANG==='en'?'en-US':'ms-MY';
 const LS={get(k,d){try{const v=localStoran.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStoran.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------------- jabatan & akses ---------------- */
 let ROLES=['BA BL','PENASIHAT','KETUA PENGARAH','TIMBALAN PENGARAH I','TIMBALAN PENGARAH II','HEAD DOCTOR','SENIOR DOCTOR','DOCTOR','NURSE','BLOODWINGS','INTERN'];
-const SHORT={'BA BL':'BA BL','KETUA PENGARAH':'KP','TIMBALAN PENGARAH I':'TP I','TIMBALAN PENGARAH II':'TP II','BA':'BA','BL':'BL','PENASIHAT':'PENASIHAT','HEAD DOCTOR':'HD','SENIOR DOCTOR':'SD','DOCTOR':'DR','NURSE':'NURSE','BLOODWINGS':'BW','INTERN':'INTERN'};
+const SHORT={'BA BL':'BA BL','KETUA PENGARAH':'KP','TIMBALAN PENGARAH I':'TKP I','TIMBALAN PENGARAH II':'TKP II','BA':'BA','BL':'BL','PENASIHAT':'PENASIHAT','HEAD DOCTOR':'HD','SENIOR DOCTOR':'SD','DOCTOR':'DR','NURSE':'NURSE','BLOODWINGS':'BW','INTERN':'INTERN'};
+const ROLE_LABEL={'TIMBALAN PENGARAH I':'TIMBALAN KETUA PENGARAH I (TKP I)','TIMBALAN PENGARAH II':'TIMBALAN KETUA PENGARAH II (TKP II)'};
+const roleLabel=r=>ROLE_LABEL[r]||r;
 const RANK={'INTERN':1,'BLOODWINGS':1.5,'NURSE':2,'DOCTOR':3,'SENIOR DOCTOR':4,'HEAD DOCTOR':5,'TIMBALAN PENGARAH I':6,'TIMBALAN PENGARAH II':6,'KETUA PENGARAH':7,'BA':8,'BL':8,'PENASIHAT':8,'BA BL':9};
 const LEAD_GROUP=['BA BL','PENASIHAT','KETUA PENGARAH','TIMBALAN PENGARAH I','TIMBALAN PENGARAH II','HEAD DOCTOR'];
-const isLeadGroup=r=>LEAD_GROUP.includes(r);
+// Alias jawatan: kekalkan ID lama supaya akaun/rekod Firebase terdahulu terus dikenali.
+const normalizeRole=r=>{
+ const k=String(r||'').trim().toUpperCase().replace(/[().]/g,' ').replace(/\s+/g,' ').trim();
+ // Kenal pasti TKP II dahulu supaya tidak tersalah dianggap sebagai TKP I.
+ if(/\bTKP\s*II\b/.test(k)||/\bTIMBALAN (?:KETUA )?PENGARAH\s*II\b/.test(k))return 'TIMBALAN PENGARAH II';
+ if(/\bTKP(?:\s*I)?\b/.test(k)||/\bTIMBALAN (?:KETUA )?PENGARAH(?:\s*I)?\b/.test(k))return 'TIMBALAN PENGARAH I';
+ const aliases={
+  'TIMBALAN PENGARAH':'TIMBALAN PENGARAH I',
+  'TIMBALAN PENGARAH I':'TIMBALAN PENGARAH I',
+  'TIMBALAN PENGARAH II':'TIMBALAN PENGARAH II',
+  'TKP':'TIMBALAN PENGARAH I',
+  'TKP I':'TIMBALAN PENGARAH I',
+  'TKP II':'TIMBALAN PENGARAH II'
+ };
+ return aliases[k]||r;
+};
+const isLeadGroup=r=>LEAD_GROUP.includes(normalizeRole(r));
 const staffStatus=s=>s.active===false?'nonaktif':s.cd?'cd':'aktif';
 const cdChip=s=>s&&s.cd&&s.active!==false?`<span class="chip butter" title="Cooldown">⏸️ CD</span>`:'';
 const isLead=r=>r==='KETUA PENGARAH'||r==='TIMBALAN PENGARAH I'||r==='TIMBALAN PENGARAH II';
@@ -1798,7 +2123,7 @@ async function safe(p,okMsg){try{await p;if(okMsg){toast(okMsg,'ok');Snd.play('o
 const S={rankColors:{NURSE:'#42D8C8',INTERN:'#579BFF',DOCTOR:'#43C982',DEV:'#FF4D6D'},customRoles:[],duty:{map:{},at:0,loaded:false},shifts:[],suara:[],leadchat:[],announce:[],webhooks:{},pukat:[],storage:[],staff:[],iban:{},cuti:[],resign:[],rekom:[],kawalan:null,kawalanLog:[],chat:[],log:[],bugs:[],bimbingan:{},uniform:null,evals:{},pimpinan:{},soalan:[],me:null,viewAs:null,loaded:false,ui:{}};
 const staffById=id=>S.staff.find(s=>s.id===id);
 const nameOf=id=>staffById(id)?.name||'(staff dipadam)';
-const role=()=>{const r=S.viewAs||S.me?.role;return r==='TIMBALAN PENGARAH'?'TIMBALAN PENGARAH I':r};
+const role=()=>normalizeRole(S.viewAs||S.me?.role);
 const isDev=()=>!!S.me?.dev;
 function can(page){
  const r=role();if(!S.me)return false;
@@ -1818,39 +2143,40 @@ function can(page){
 }
 function logAct(action,target=''){if(!S.me)return;Store.add('log',{actor:S.me.id,role:S.me.role,action,target,at:now()})}
 
-/* ---------------- bunyi ---------------- */
+/* ---------------- bunyi: KKB medical command interface ---------------- */
 const Snd={on:LS.get('kkb_snd',true),ctx:null,
  play(type){if(!this.on)return;try{
   this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();
   const c=this.ctx;if(c.state==='suspended')c.resume();
   const t=c.currentTime;
-  const note=(freq,delay,duration,shape='sine',gain=.025,slide=null)=>{
+  const tone=(freq,delay,duration,shape='sine',gain=.018,slide=null)=>{
    const o=c.createOscillator(),g=c.createGain();o.type=shape;
    o.frequency.setValueAtTime(freq,t+delay);
    if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+delay+duration);
    g.gain.setValueAtTime(.0001,t+delay);
-   g.gain.linearRampToValueAtTime(gain,t+delay+.012);
+   g.gain.exponentialRampToValueAtTime(gain,t+delay+.018);
    g.gain.exponentialRampToValueAtTime(.0001,t+delay+duration);
-   o.connect(g);g.connect(c.destination);o.start(t+delay);o.stop(t+delay+duration+.03);
+   o.connect(g);g.connect(c.destination);o.start(t+delay);o.stop(t+delay+0.035);
   };
-  // Bunyi baharu: cyber interface — ringkas, lembut dan bernada digital.
-  if(type==='nav'){note(520,0,.045,'sine',.018,410)}
-  else if(type==='pop'){note(480,0,.045,'triangle',.022,720);note(960,.035,.055,'sine',.014,1180)}
-  else if(type==='msg'){note(740,0,.07,'sine',.022,880);note(1100,.075,.09,'triangle',.018,1320)}
-  else if(type==='ok'){note(520,0,.07,'triangle',.022,660);note(660,.065,.08,'sine',.02,990);note(990,.14,.10,'sine',.015,1180)}
-  else if(type==='star'){note(1040,0,.045,'sine',.018,1560);note(1560,.045,.06,'sine',.012,1760)}
-  else if(type==='err'){note(390,0,.09,'triangle',.025,260);note(260,.095,.11,'sawtooth',.012,180)}
-  else if(type==='beat'){note(680,0,.035,'sine',.018,820);note(820,.11,.045,'sine',.014,980)}
+  // Bunyi baharu: lembut, moden dan bertema pusat kawalan perubatan.
+  if(type==='nav'){tone(620,0,.055,'sine',.014,470);tone(880,.035,.045,'sine',.008,700)}
+  else if(type==='pop'){tone(540,0,.07,'triangle',.018,760);tone(1080,.045,.065,'sine',.009,1320)}
+  else if(type==='msg'){tone(660,0,.09,'sine',.018,880);tone(990,.09,.12,'sine',.014,1180);tone(1320,.18,.08,'triangle',.008,1480)}
+  else if(type==='ok'){tone(523.25,0,.11,'sine',.018,659.25);tone(659.25,.10,.12,'sine',.018,783.99);tone(783.99,.21,.18,'sine',.015,1046.5)}
+  else if(type==='star'){tone(880,0,.07,'sine',.014,1174.66);tone(1174.66,.07,.09,'sine',.012,1568);tone(1568,.16,.13,'sine',.009,1760)}
+  else if(type==='err'){tone(440,0,.12,'triangle',.018,330);tone(330,.13,.16,'triangle',.014,220)}
+  else if(type==='beat'){tone(700,0,.045,'sine',.012,840);tone(840,.12,.06,'sine',.01,1000)}
+  else if(type==='login'){tone(392,0,.10,'sine',.014,523.25);tone(523.25,.10,.12,'sine',.014,659.25);tone(659.25,.22,.16,'sine',.012,783.99)}
  }catch(e){}}};
 
 /* ---------------- dwibahasa ---------------- */
 const DICT={"(untuk angkat pesakit)":["(untuk angkat pesakit)","(untuk mengangkat pasien)"],"(untuk revive)":["(untuk revive)","(untuk revive)"],"(wajib, untuk check health status)":["(wajib, untuk check health status)","(wajib, untuk cek status kesehatan)"],"+ Tambah staff":["+ Tambah staff","+ Tambah staff"],"Akses developer":["Akses developer","Akses developer"],"Akses melihat semua fitur KKB-HUB-SYSTEM":["Akses melihat semua fitur KKB-HUB-SYSTEM","Akses melihat semua fitur KKB-HUB-SYSTEM"],"Aktif":["Aktif","Aktif","Active"],"Tidak aktif":["Tidak aktif","Nonaktif","Inactive"],"Alat":["Alat","Alat"],"Ambil IC / kad kuasa, SS, masukkan ke #pembelian-pukat.":["Ambil IC / kad kuasa, SS, masukkan ke #pembelian-pukat.","Ambil IC / kartu kuasa, SS, masukkan ke #pembelian-pukat."],"Ambil gambar IC dan SS, masukkan ke #pembelian-pukat.":["Ambil gambar IC dan SS, masukkan ke #pembelian-pukat.","Foto IC dan SS, masukkan ke #pembelian-pukat."],"Angkat semua polis dahulu, walaupun polis kalah atau menang.":["Angkat semua polis dahulu, walaupun polis kalah atau menang.","Angkat semua polisi dulu, baik polisi kalah maupun menang."],"Apa yang tak kena?":["Apa yang tak kena?","Apa yang bermasalah?"],"Permohonan Cuti":["Permohonan Cuti","Ajukan Cuti","Leave Application"],"Apply cuti":["Apply cuti","Ajukan cuti"],"BS / Polis (high table)":["BS / Polis (high table)","BS / Polisi (high table)"],"Baca SOP":["Baca SOP","Baca SOP"],"Baca SOP Pekerja/Staff":["Baca SOP Pekerja/Staff","Baca SOP Pekerja/Staff"],"Badside / Rakyat":["Badside / Rakyat","Badside / Warga"],"Bahasa":["Bahasa","Bahasa"],"Bandage: 10 tiada free, 20–90 setiap 10 dapat 1 percuma. Pakej: 100 (+20), 200 (+40), 300 (+60), 400 (+80), 500 (+120). Medkit: setiap 10 dapat 1 percuma, maksimum 50 medkit (5 free) satu IC.":["Bandage: 10 tiada free, 20–90 setiap 10 dapat 1 percuma. Pakej: 100 (+20), 200 (+40), 300 (+60), 400 (+80), 500 (+120). Medkit: setiap 10 dapat 1 percuma, maksimum 50 medkit (5 free) satu IC.","Bandage: 10 tanpa free, 20–90 tiap 10 dapat 1 gratis. Paket: 100 (+20), 200 (+40), 300 (+60), 400 (+80), 500 (+120). Medkit: tiap 10 dapat 1 gratis, maksimal 50 medkit (5 free) per IC."],"Batal":["Batal","Batal","Cancel"],"Bawa kenderaan kerajaan untuk tujuan peribadi.":["Bawa kenderaan kerajaan untuk tujuan peribadi.","Membawa kendaraan dinas untuk keperluan pribadi."],"Belum ada catatan":["Belum ada catatan","Belum ada catatan"],"Belum ada rekomendasi":["Belum ada rekomendasi","Belum ada rekomendasi"],"Belum ada sejarah":["Belum ada sejarah","Belum ada riwayat"],"Belum diisi":["Belum diisi","Belum diisi","Not set"],"Belum ada ahli":["Belum ada ahli","Belum ada anggota"],"Belum pernah apply cuti":["Belum pernah apply cuti","Belum pernah mengajukan cuti","No previous leave applications"],"Belum tersambung":["Belum tersambung","Belum terhubung","Not connected"],"Beri barangan medic percuma ke rakyat / keluarga dalam jumlah banyak.":["Beri barangan medic percuma ke rakyat / keluarga dalam jumlah banyak.","Memberi barang medis gratis ke warga / keluarga dalam jumlah banyak."],"Beri percuma lebih dari 10 barangan medic (ihsan KKB untuk rakyat baru / perlukan pertolongan).":["Beri percuma lebih dari 10 barangan medic (ihsan KKB untuk rakyat baru / perlukan pertolongan).","Memberi gratis lebih dari 10 barang medis (kebijakan KKB untuk warga baru / yang butuh bantuan)."],"Bilik Kawalan":["Bilik Kawalan","Ruang Kendali","Control Room"],"Bilik kawalan":["Bilik kawalan","Ruang kendali"],"Bilik healing hanya digunakan ketika ON DUTY sahaja.":["Bilik healing hanya digunakan ketika ON DUTY sahaja.","Ruang healing hanya dipakai saat ON DUTY saja."],"Billing pada wakil sahaja.":["Billing pada wakil sahaja.","Billing ke perwakilan saja."],"Bimbingan Staff":["Bimbingan Staff","Bimbingan Staff"],"Bind keyboard (clipboard, revivep, escort)":["Bind keyboard (clipboard, revivep, escort)","Bind keyboard (clipboard, revivep, escort)"],"Bind wajib KKB":["Bind wajib KKB","Bind wajib KKB"],"Boleh tukar nombor ke butang lain yang korang suka.":["Boleh tukar nombor ke butang lain yang korang suka.","Nomor bisa diganti ke tombol lain sesuai selera."],"Bonus kuantiti":["Bonus kuantiti","Bonus jumlah"],"Borang Resign":["Borang Resign","Formulir Resign","Resignation Form"],"Borang resign dihantar":["Borang resign dihantar","Formulir resign terkirim"],"Brand ambassador dan admin server":["Brand ambassador dan admin server","Brand ambassador dan admin server"],"Buang gambar":["Buang gambar","Hapus foto"],"Buang PIN":["Buang PIN","Hapus PIN"],"Buat kelompok untuk memburukkan staff lain / toxic circle (dibuang serta-merta).":["Buat kelompok untuk memburukkan staff lain / toxic circle (dibuang serta-merta).","Membuat kelompok untuk menjelekkan staff lain / toxic circle (langsung dipecat)."],"Buat laporan kepada KP tentang info terkini / whitelist & BS":["Buat laporan kepada KP tentang info terkini / whitelist & BS","Membuat laporan ke KP tentang info terbaru / whitelist & BS"],"Buat shortcut (bind)":["Buat shortcut (bind)","Buat shortcut (bind)"],"Buka phone → apps Billing → selesaikan pembayaran di \"DUE\". Semua rawatan guna billing termasuk tambah darah, kecuali jualan bandage/medkit.":["Buka phone → apps Billing → selesaikan pembayaran di \"DUE\". Semua rawatan guna billing termasuk tambah darah, kecuali jualan bandage/medkit.","Buka HP → aplikasi Billing → selesaikan pembayaran di \"DUE\". Semua perawatan pakai billing termasuk tambah darah, kecuali penjualan bandage/medkit."],"Bulan ini":["Bulan ini","Bulan ini","This month"],"Bunyi":["Bunyi","Suara","Sound"],"Cara guna billing":["Cara guna billing","Cara pakai billing"],"Cara guna dalam FiveM":["Cara guna dalam FiveM","Cara pakai di FiveM"],"Cari SOP":["Cari SOP","Cari SOP"],"Cari dalam SOP… (cth: bandage)":["Cari dalam SOP… (cth: bandage)","Cari di SOP… (cth: bandage)"],"Cari nama atau username":["Cari nama atau username","Cari nama atau username","Search name or username"],"Cari staff":["Cari staff","Cari staff","Search staff"],"Catatan (pilihan)":["Catatan (pilihan)","Catatan (opsional)","Notes (optional)"],"Catatan bimbingan":["Catatan bimbingan","Catatan bimbingan"],"Catatan ditambah":["Catatan ditambah","Catatan ditambahkan"],"Catatan prestasi…":["Catatan prestasi…","Catatan kinerja…"],"Cepat · Profesional · Amanah":["Cepat · Profesional · Amanah","Cepat · Profesional · Amanah","Fast · Professional · Trusted"],"Chart Organisasi":["Chart Organisasi","Bagan Organisasi"],"Chart Organisasi KKB Family":["Chart Organisasi KKB Family","Bagan Organisasi KKB Family"],"Clock in & clock out betul":["Clock in & clock out betul","Clock in & clock out dengan benar"],"Contoh jenayah kecil: lari dari polis kerana kesalahan jalan raya, tarik ATM dan lain-lain.":["Contoh jenayah kecil: lari dari polis kerana kesalahan jalan raya, tarik ATM dan lain-lain.","Contoh kejahatan kecil: kabur dari polisi karena pelanggaran lalu lintas, bobol ATM, dan lain-lain."],"Cuti lulus":["Cuti lulus","Cuti disetujui"],"Dahulukan semua polis walaupun pihak polis kalah.":["Dahulukan semua polis walaupun pihak polis kalah.","Dahulukan semua polisi meskipun pihak polisi kalah."],"Dalam game tekan":["Dalam game tekan","Di dalam game tekan"],"Dalam game, tekan":["Dalam game, tekan","Di dalam game, tekan"],"Demo (browser ini)":["Demo (browser ini)","Demo (browser ini)"],"Dikongsi (claude db)":["Dikongsi (claude db)","Dibagikan (claude db)"],"Diambil dari forum #sop-kerja. Wajib baca dan fahami.":["Diambil dari forum #sop-kerja. Wajib baca dan fahami.","Diambil dari forum #sop-kerja. Wajib dibaca dan dipahami."],"Dikendalikan oleh Head Doctor / KP / TKP, kongsi dengan sekurang-kurangnya 5 staff.":["Dikendalikan oleh Head Doctor / KP / TKP, kongsi dengan sekurang-kurangnya 5 staff.","Ditangani oleh Head Doctor / KP / TKP, dibagi dengan minimal 5 staff."],"EMOJI FAVORIT":["EMOJI FAVORIT","EMOJI FAVORIT"],"Emoji favorit (pisahkan dengan ruang)":["Emoji favorit (pisahkan dengan ruang)","Emoji favorit (pisahkan dengan spasi)"],"Etika dengan pesakit":["Etika dengan pesakit","Etika dengan pasien"],"Evaluasi":["Evaluasi","Evaluasi"],"Evaluasi Staff":["Evaluasi Staff","Evaluasi Staff"],"Free belum diambil":["Free belum diambil","Free belum diambil"],"Gambar profil":["Gambar profil","Foto profil","Profile picture"],"Guna arahan di atas untuk buang bind.":["Guna arahan di atas untuk buang bind.","Pakai perintah di atas untuk menghapus bind."],"Guna username yang diberi oleh pihak atasan.":["Guna username yang diberi oleh pihak atasan.","Pakai username yang diberikan atasan."],"HD 1: Disiplin & SOP staff":["HD 1: Disiplin & SOP staff","HD 1: Disiplin & SOP staff"],"HD 2: Ketua event & perlengkapan baju medic":["HD 2: Ketua event & perlengkapan baju medic","HD 2: Ketua event & perlengkapan baju medis"],"HD 3: Penolong event & kendali pelatih baru":["HD 3: Penolong event & kendali pelatih baru","HD 3: Wakil event & membina trainee baru"],"HD 4: Audit & pembantu KP/TKP":["HD 4: Audit & pembantu KP/TKP","HD 4: Audit & asisten KP/TKP"],"Hantar":["Hantar","Kirim","Submit"],"Hantar kepada KP & TKP":["Hantar kepada KP & TKP","Kirim ke KP & TKP"],"Hantar permohonan":["Hantar permohonan","Kirim permohonan","Submit application"],"Hantar rekomendasi":["Hantar rekomendasi","Kirim rekomendasi"],"Hantar resign":["Hantar resign","Kirim resign"],"Hantar sticker 💊":["Hantar sticker 💊","Kirim stiker 💊"],"Hantar sticker 🚑":["Hantar sticker 🚑","Kirim stiker 🚑"],"Hantar sticker 🩹":["Hantar sticker 🩹","Kirim stiker 🩹"],"Hantar sticker 🩺":["Hantar sticker 🩺","Kirim stiker 🩺"],"Hanya atasan orga / polis boleh beli secara pukat. Orang bawahan dianggap rakyat biasa.":["Hanya atasan orga / polis boleh beli secara pukat. Orang bawahan dianggap rakyat biasa.","Hanya atasan orga / polisi yang boleh beli secara pukat. Bawahan dianggap warga biasa."],"Harga":["Harga","Harga","Price"],"Harga rasmi KKB. Semua rawatan guna billing termasuk tambah darah, kecuali jualan bandage/medkit.":["Harga rasmi KKB. Semua rawatan guna billing termasuk tambah darah, kecuali jualan bandage/medkit.","Harga resmi KKB. Semua perawatan pakai billing termasuk tambah darah, kecuali penjualan bandage/medkit."],"Head Doctor laporkan staff yang bagus minggu ini atau bulan ini terus kepada KP dan TKP.":["Head Doctor laporkan staff yang bagus minggu ini atau bulan ini terus kepada KP dan TKP.","Head Doctor melaporkan staff terbaik minggu ini atau bulan ini langsung ke KP dan TKP."],"Hormat antara satu sama lain. Tiada kekerasan atau bahasa kasar semasa on duty, dengan rakan sekerja mahupun pesakit.":["Hormat antara satu sama lain. Tiada kekerasan atau bahasa kasar semasa on duty, dengan rakan sekerja mahupun pesakit.","Saling menghormati. Tidak ada kekerasan atau kata kasar saat on duty, baik ke rekan kerja maupun pasien."],"Ikut arahan announcement polis.":["Ikut arahan announcement polis.","Ikuti arahan announcement polisi."],"Ikut arahan daripada bilik kawalan.":["Ikut arahan daripada bilik kawalan.","Ikuti arahan dari ruang kendali."],"Info KKB":["Info KKB","Info KKB","KKB Information"],"Interview walk-in dibuka":["Interview walk-in dibuka","Interview walk-in dibuka"],"Isi bilik kawalan / pairing":["Isi bilik kawalan / pairing","Isi ruang kendali / pairing"],"Isnin & Jumaat: District · Rabu: Turf War · Sabtu: Tribute":["Isnin & Jumaat: District · Rabu: Turf War · Sabtu: Tribute","Senin & Jumat: District · Rabu: Turf War · Sabtu: Tribute"],"Jabatan":["Jabatan","Jabatan","Department"],"Jabatan / jenis":["Jabatan / jenis","Jabatan / jenis"],"Jadual kegiatan badside":["Jadual kegiatan badside","Jadwal kegiatan badside"],"Jangan jual bandage ketika memberi rawatan. Selesaikan rawatan dahulu, baru buat penjualan.":["Jangan jual bandage ketika memberi rawatan. Selesaikan rawatan dahulu, baru buat penjualan.","Jangan jual bandage saat memberi perawatan. Selesaikan perawatan dulu, baru berjualan."],"Jangan jual barang jika masih ada rakyat yang pengsan.":["Jangan jual barang jika masih ada rakyat yang pengsan.","Jangan jual barang jika masih ada warga yang pingsan."],"Jawatan tertinggi, di atas semua jabatan":["Jawatan tertinggi, di atas semua jabatan","Jabatan tertinggi, di atas semua jabatan"],"Jika kes luar melebihi 4 staff, buat pairing: setiap team 2 orang.":["Jika kes luar melebihi 4 staff, buat pairing: setiap team 2 orang.","Jika kasus luar lebih dari 4 staff, buat pairing: setiap tim 2 orang."],"Jika melibatkan 2 BS, tanya pihak menang dahulu untuk angkat siapa.":["Jika melibatkan 2 BS, tanya pihak menang dahulu untuk angkat siapa.","Jika melibatkan 2 BS, tanya pihak pemenang dulu siapa yang diangkat."],"Jika pekerja meletak jawatan, atasan KKB berhak check setiap bonet kereta dan storage untuk elak penyelewengan barangan kerajaan.":["Jika pekerja meletak jawatan, atasan KKB berhak check setiap bonet kereta dan storage untuk elak penyelewengan barangan kerajaan.","Jika pekerja mengundurkan diri, atasan KKB berhak mengecek bagasi mobil dan storage untuk mencegah penyelewengan barang dinas."],"Jualan pukat":["Jualan pukat","Penjualan pukat"],"Jumlah billing":["Jumlah billing","Total billing"],"KKB Center":["KKB Center","KKB Center","KKB Center"],"KKB mesti mengutamakan nyawa rakyat dahulu dalam apa jua situasi.":["KKB mesti mengutamakan nyawa rakyat dahulu dalam apa jua situasi.","KKB wajib mengutamakan nyawa warga dalam situasi apa pun."],"Kalkulator":["Kalkulator","Kalkulator"],"Kalkulator kos":["Kalkulator kos","Kalkulator biaya"],"Kawalan":["Kawalan","Kendali","Control"],"Kawasan revive":["Kawasan revive","Wilayah revive"],"Kegiatan setiap Rabu.":["Kegiatan setiap Rabu.","Kegiatan setiap Rabu."],"Kegiatan setiap Sabtu.":["Kegiatan setiap Sabtu.","Kegiatan setiap Sabtu."],"Kemas kini":["Kemas kini","Perbarui","Update"],"Kementerian Kesihatan Bloodline":["Kementerian Kesihatan Bloodline","Kementerian Kesihatan Bloodline"],"Kenapa dia bagus?":["Kenapa dia bagus?","Kenapa dia bagus?"],"Kes besar seperti rompakan dan peperangan antara orga perlu sekurang-kurangnya 2 staff.":["Kes besar seperti rompakan dan peperangan antara orga perlu sekurang-kurangnya 2 staff.","Kasus besar seperti perampokan dan perang antar orga butuh minimal 2 staff."],"Keterangan KP":["Keterangan KP","Keterangan KP"],"Keterangan TKP":["Keterangan TKP","Keterangan TKP"],"Keterangan…":["Keterangan…","Keterangan…"],"Ketika OFF DUTY staff dibenarkan buat jenayah kecil, tetapi tiada kaitan dengan BS atau orang BS.":["Ketika OFF DUTY staff dibenarkan buat jenayah kecil, tetapi tiada kaitan dengan BS atau orang BS.","Saat OFF DUTY staff boleh melakukan kejahatan kecil, asal tidak terkait BS atau orang BS."],"Ketua":["Ketua","Ketua"],"Ketua Pengarah":["Ketua Pengarah","Ketua Pengarah"],"Kira bil pesakit":["Kira bil pesakit","Hitung tagihan pasien"],"Kos Rawatan":["Kos Rawatan","Biaya Perawatan","Treatment Costs"],"Kosongkan":["Kosongkan","Kosongkan"],"Kosongkan chat":["Kosongkan chat","Kosongkan chat","Clear chat"],"Kosongkan kalau tak mahu PIN":["Kosongkan kalau tak mahu PIN","Kosongkan kalau tidak mau pakai PIN"],"Kosongkan log":["Kosongkan log","Kosongkan log","Clear log"],"Kosongkan log?":["Kosongkan log?","Kosongkan log?"],"Kosongkan semua chat?":["Kosongkan semua chat?","Kosongkan semua chat?"],"Kurang ajar dengan pesakit jika pesakit tidak melampau.":["Kurang ajar dengan pesakit jika pesakit tidak melampau.","Bersikap kurang ajar ke pasien padahal pasien tidak keterlaluan."],"Lapor bug":["Lapor bug","Laporkan bug","Report a bug"],"Lapor bug ke developer":["Lapor bug ke developer","Laporkan bug ke developer"],"Lapor bug 🐞":["Lapor bug 🐞","Laporkan bug 🐞"],"Laporan bug":["Laporan bug","Laporan bug","Bug report"],"Laporan terus ke developer KKB-HUB-SYSTEM.":["Laporan terus ke developer KKB-HUB-SYSTEM.","Laporan langsung ke developer KKB-HUB-SYSTEM.","Reports are sent directly to the KKB-HUB-SYSTEM developer."],"Lepak Chat":["Lepak Chat","Lepak Chat"],"Lepak chat":["Lepak chat","Lepak chat"],"Lihat bilik kawalan":["Lihat bilik kawalan","Lihat ruang kendali"],"Lihat profil staff":["Lihat profil staff","Lihat profil staff"],"Lihat sebagai":["Lihat sebagai","Lihat sebagai"],"Limit 1 minggu: 500 bandage sahaja secara pukat.":["Limit 1 minggu: 500 bandage sahaja secara pukat.","Batas 1 minggu: 500 bandage saja secara pukat."],"Limit 100 bandage setiap 2 hari.":["Limit 100 bandage setiap 2 hari.","Batas 100 bandage per 2 hari."],"Limit dalam poket: 300 bandage, 50 medkit, 50 first aid sahaja.":["Limit dalam poket: 300 bandage, 50 medkit, 50 first aid sahaja.","Batas di kantong: 300 bandage, 50 medkit, 50 first aid saja."],"Log aktiviti":["Log aktiviti","Log aktivitas"],"Log keluar":["Log keluar","Keluar","Log out"],"Log kosong":["Log kosong","Log kosong"],"Log masuk kakitangan":["Log masuk kakitangan","Login staff"],"Luluskan":["Luluskan","Setujui"],"Luluskan cuti staff":["Luluskan cuti staff","Menyetujui cuti staff"],"Luluskan pelantikan, kenaikan pangkat dan penamatan staf":["Luluskan pelantikan, kenaikan pangkat dan penamatan staf","Menyetujui pengangkatan, kenaikan pangkat, dan pemberhentian staf"],"Luluskan permohonan":["Luluskan permohonan","Setujui permohonan"],"Tolak permohonan":["Tolak permohonan","Tolak permohonan"],"Masuk ke wad":["Masuk ke wad","Masuk ke bangsal"],"Masuk radio channel 7":["Masuk radio channel 7","Masuk radio channel 7"],"Masuk ➜":["Masuk ➜","Masuk ➜"],"Medkit maksimum 50, 5 free untuk 1 IC.":["Medkit maksimum 50, 5 free untuk 1 IC.","Medkit maksimal 50, 5 free untuk 1 IC."],"Memantau prestasi KP dan TKP":["Memantau prestasi KP dan TKP","Memantau kinerja KP dan TKP"],"Mengajar dan bantu kawal nurse / intern":["Mengajar dan bantu kawal nurse / intern","Mengajar dan membantu mengontrol nurse / intern"],"Mengurus permohonan resign":["Mengurus permohonan resign","Mengurus permohonan resign"],"Menu":["Menu","Menu"],"Mesej":["Mesej","Pesan","Message"],"Minggu ini":["Minggu ini","Minggu ini"],"Minggu sebelum":["Minggu sebelum","Minggu sebelumnya"],"Minggu seterusnya":["Minggu seterusnya","Minggu berikutnya"],"Mod demo: data cuma tersimpan di browser ini":["Mod demo: data cuma tersimpan di browser ini","Mode demo: data hanya tersimpan di browser ini"],"● Mod demo":["● Mod demo","● Mode demo"],"● Data dikongsi":["● Data dikongsi","● Data dibagikan"],"Data dikongsi bersama semua staff":["Data dikongsi bersama semua staff","Data dibagikan ke semua staff"],"Mod:":["Mod:","Mode:"],"Nama":["Nama","Nama","Name"],"Nama paparan":["Nama paparan","Nama tampilan"],"Nyahaktif":["Nyahaktif","Nonaktifkan"],"Aktifkan":["Aktifkan","Aktifkan"],"On Duty / Off Duty: semua medic mesti clock in sebelum operasi dan clock out selepas tamat duty. Untuk buka hospital, perlu sekurang-kurangnya 2 doctor.":["On Duty / Off Duty: semua medic mesti clock in sebelum operasi dan clock out selepas tamat duty. Untuk buka hospital, perlu sekurang-kurangnya 2 doctor.","On Duty / Off Duty: semua medic wajib clock in sebelum bertugas dan clock out setelah selesai. Untuk membuka rumah sakit, minimal ada 2 doctor."],"PIN (kalau kamu sudah set)":["PIN (jika anda sudah set)","PIN (kalau kamu sudah pasang)"],"PIN log masuk (pilihan, 4-6 digit)":["PIN log masuk (pilihan, 4-6 digit)","PIN login (opsional, 4-6 digit)"],"PIN sudah diset. Isi untuk tukar":["PIN sudah diset. Isi untuk tukar","PIN sudah dipasang. Isi untuk mengganti"],"Padam semua":["Padam semua","Hapus semua"],"Padam log":["Padam log","Hapus log"],"Pakej pukat HT badside / goodside":["Pakej pukat HT badside / goodside","Paket pukat HT badside / goodside"],"Panel Pembangun":["Panel Pembangun","Panel Pembangun","Developer Panel"],"Pangku tugas KP ketika ketiadaan beliau":["Pangku tugas KP ketika ketiadaan beliau","Menggantikan tugas KP saat beliau tidak ada"],"Pantau KP & TKP":["Pantau KP & TKP","Pantau KP & TKP","Monitor Director & Deputy Directors"],"Pantau prestasi staf dan ketua bahagian":["Pantau prestasi staf dan ketua bahagian","Memantau kinerja staf dan kepala bagian"],"Pastikan SOP dipatuhi":["Pastikan SOP dipatuhi","Memastikan SOP dipatuhi"],"Pastikan semua peralatan lengkap sebelum keluar ambil kes / on scene.":["Pastikan semua peralatan lengkap sebelum keluar ambil kes / on scene.","Pastikan semua peralatan lengkap sebelum berangkat ambil kasus / on scene."],"Pekerja / Staff":["Pekerja / Staff","Pekerja / Staff"],"Pelanggaran":["Pelanggaran","Pelanggaran"],"Pembelian lebih 200 perlu dealing dengan atasan KKB.":["Pembelian lebih 200 perlu dealing dengan atasan KKB.","Pembelian lebih dari 200 harus deal dengan atasan KKB."],"Pembuat keputusan muktamad":["Pembuat keputusan muktamad","Pengambil keputusan final"],"Penasihat":["Penasihat","Penasihat"],"Pengumuman":["Pengumuman","Pengumuman","Announcements"],"Pengumuman KKB untuk chat server FiveM. Isi ruang kosong, tekan Salin, lalu tampal dalam chat game.":["Pengumuman KKB untuk chat server FiveM. Isi ruang kosong, tekan Salin, lalu tampal dalam chat game.","Pengumuman KKB untuk chat server FiveM. Isi bagian kosong, tekan Salin, lalu tempel di chat game."],"Pengurusan":["Pengurusan","Manajemen","Management"],"Penilaian pemantau":["Penilaian pemantau","Penilaian pemantau"],"Penilaian disimpan":["Penilaian disimpan","Penilaian disimpan"],"Penyelewengan barangan kerajaan: hukuman penjara dan double compound.":["Penyelewengan barangan kerajaan: hukuman penjara dan double compound.","Penyelewengan barang dinas: hukuman penjara dan double compound."],"Peraturan jualan & pukat":["Peraturan jualan & pukat","Aturan penjualan & pukat"],"Perlu 1 unit heli untuk tinjau kawasan dari atas dan beri info.":["Perlu 1 unit heli untuk tinjau kawasan dari atas dan beri info.","Perlu 1 unit heli untuk memantau area dari atas dan memberi info."],"Perlu naikkan announcement.":["Perlu naikkan announcement.","Wajib menaikkan announcement."],"Perlu tindakan":["Perlu tindakan","Perlu ditindak"],"Permohonan":["Permohonan","Permohonan","Applications"],"Permohonan Staff":["Permohonan Staff","Permohonan Staff"],"Permohonan cuti dan resign untuk KP, TKP, BA BL dan Penasihat.":["Permohonan cuti dan resign untuk KP, TKP, BA BL dan Penasihat.","Permohonan cuti dan resign untuk KP, TKP, BA BL, dan Penasihat."],"Permohonan cuti dihantar":["Permohonan cuti dihantar","Permohonan cuti terkirim"],"Permohonan dihantar kepada KP, TKP, BA BL dan Penasihat untuk diluluskan.":["Permohonan dihantar kepada KP, TKP, BA BL dan Penasihat untuk diluluskan.","Permohonan dikirim ke KP, TKP, BA BL, dan Penasihat untuk disetujui."],"Permohonan saya":["Permohonan saya","Permohonan saya"],"Pihak":["Pihak","Pihak"],"Pintasan":["Pintasan","Pintasan"],"Polis":["Polis","Polisi"],"Profil Saya":["Profil Saya","Profil Saya","My Profile"],"Profil Staff":["Profil Staff","Profil Staff"],"Purata ★":["Purata ★","Rata-rata ★"],"Sertai":["Sertai","Bergabung"],"Pusat kerja Kementerian Kesihatan Bloodline. Klik salib merah untuk dengar degupan.":["Pusat kerja Kementerian Kesihatan Bloodline. Klik salib merah untuk dengar degupan.","Pusat kerja Kementerian Kesihatan Bloodline. Klik salib merah untuk mendengar detaknya."],"RM15K untuk 100 bandage (+20 free).":["RM15K untuk 100 bandage (+20 free).","RM15K untuk 100 bandage (+20 free)."],"Rakyat / Badside":["Rakyat / Badside","Warga / Badside"],"Rakyat yang mahu sertai KKB boleh datang berpakaian kemas.":["Rakyat yang mahu sertai KKB boleh datang berpakaian kemas.","Warga yang ingin bergabung dengan KKB bisa datang berpakaian rapi."],"Rekomendasi HD":["Rekomendasi HD","Rekomendasi HD"],"Rekomendasi Staff":["Rekomendasi Staff","Rekomendasi Staff"],"Rekomendasi dihantar":["Rekomendasi dihantar","Rekomendasi terkirim"],"Reset demo":["Reset demo","Reset demo"],"Revive (semua kawasan)":["Revive (semua kawasan)","Revive (semua wilayah)"],"Rompakan":["Rompakan","Perampokan"],"Rompakan / Peperangan":["Rompakan / Peperangan","Perampokan / Perang"],"Peperangan":["Peperangan","Perang"],"Rondaan":["Rondaan","Patroli"],"Umum":["Umum","Umum"],"SOP / Resign":["SOP / Resign","SOP / Resign"],"SOP Kerja":["SOP Kerja","SOP Kerja","Work SOP"],"SOP Rompakan / Peperangan":["SOP Rompakan / Peperangan","SOP Perampokan / Perang"],"SOP Tribute":["SOP Tribute","SOP Tribute"],"SOP Turfwar":["SOP Turfwar","SOP Turfwar"],"Sahkan":["Sahkan","Konfirmasi"],"Salah Laku Staff":["Salah Laku Staff","Pelanggaran Etika Staff"],"Salah guna kuasa / penyelewengan barangan kerajaan dikenakan tindakan polis / dam double dari KKB.":["Salah guna kuasa / penyelewengan barangan kerajaan dikenakan tindakan polis / dam double dari KKB.","Penyalahgunaan wewenang / penyelewengan barang dinas dikenai tindakan polisi / denda double dari KKB."],"Salin":["Salin","Salin"],"Salin /announce":["Salin /announce","Salin /announce"],"Salin bind":["Salin bind","Salin bind"],"Salin semua data (JSON)":["Salin semua data (JSON)","Salin semua data (JSON)"],"Sambungan Discord":["Sambungan Discord","Koneksi Discord"],"Saya":["Saya","Saya","My Account"],"saya":["saya","saya"],"Saya ambil kawalan":["Saya ambil kawalan","Saya ambil kendali"],"Saya faham atasan KKB berhak check bonet kereta dan storage saya, dan saya akan pulangkan semua barangan kerajaan.":["Saya faham atasan KKB berhak check bonet kereta dan storage saya, dan saya akan pulangkan semua barangan kerajaan.","Saya paham atasan KKB berhak mengecek bagasi mobil dan storage saya, dan saya akan mengembalikan semua barang dinas."],"Saya sendiri (akses penuh)":["Saya sendiri (akses penuh)","Diri sendiri (akses penuh)"],"Sebab":["Sebab","Alasan","Reason"],"Sebab meletak jawatan":["Sebab meletak jawatan","Alasan mengundurkan diri"],"Sedang cuti hari ini":["Sedang cuti hari ini","Sedang cuti hari ini"],"Sediakan latihan dan penilaian staf":["Sediakan latihan dan penilaian staf","Menyiapkan pelatihan dan penilaian staf"],"Sedih tengok kamu pergi 🥲 Borang ini dihantar kepada BA BL yang mengurus resign.":["Sedih tengok anda pergi 🥲 Borang ini dihantar kepada BA BL yang mengurus resign.","Sedih lihat kamu pergi 🥲 Formulir ini dikirim ke BA BL yang mengurus resign."],"Sejarah kemas kini":["Sejarah kemas kini","Riwayat pembaruan"],"Sekarang bilik kawalan diisi dari web ini dan disalin ke Discord. Bila bot KKB siap, update di #bilik-kawalan akan masuk ke sini secara automatik dan sebaliknya.":["Sekarang bilik kawalan diisi dari web ini dan disalin ke Discord. Bila bot KKB siap, update di #bilik-kawalan akan masuk ke sini secara automatik dan sebaliknya.","Saat ini ruang kendali diisi dari web ini lalu disalin ke Discord. Setelah bot KKB jadi, update di #bilik-kawalan akan masuk ke sini otomatis, begitu juga sebaliknya."],"Selesai":["Selesai","Selesai"],"Selia keseluruhan operasi":["Selia keseluruhan operasi","Mengawasi seluruh operasi"],"Sembang santai antara staff KKB. Atasan ada gelembung khas.":["Sembang santai antara staff KKB. Atasan ada gelembung khas.","Ngobrol santai antar staff KKB. Atasan punya bubble khusus."],"Semua free sudah diambil":["Semua free sudah diambil","Semua free sudah diambil"],"Semua staff tersedia 💪":["Semua staff tersedia 💪","Semua staff siap 💪"],"Senarai harga":["Senarai harga","Daftar harga"],"Senarai rekomendasi":["Senarai rekomendasi","Daftar rekomendasi"],"Setiap staff kemas kini IBAN sendiri. Pihak pengurusan boleh betulkan kalau salah.":["Setiap staff kemas kini IBAN sendiri. Pihak pengurusan boleh betulkan kalau salah.","Setiap staff memperbarui IBAN sendiri. Manajemen bisa memperbaiki kalau salah."],"Siapa yang pegang bilik kawalan dan pairing sekarang. Kemas kini di sini, lalu tekan \"Salin format Discord\" untuk tampal ke #bilik-kawalan.":["Siapa yang pegang bilik kawalan dan pairing sekarang. Kemas kini di sini, lalu tekan \"Salin format Discord\" untuk tampal ke #bilik-kawalan.","Siapa yang pegang ruang kendali dan pairing sekarang. Perbarui di sini, lalu tekan \"Salin format Discord\" untuk ditempel ke #bilik-kawalan."],"Simpan":["Simpan","Simpan","Save"],"Simpan profil":["Simpan profil","Simpan profil","Save profile"],"Simpan bandage dalam kereta dalam jumlah banyak.":["Simpan bandage dalam kereta dalam jumlah banyak.","Menyimpan bandage di mobil dalam jumlah banyak."],"Staff KKB tidak boleh join mana-mana orga badside atau underground.":["Staff KKB tidak boleh join mana-mana orga badside atau underground.","Staff KKB tidak boleh bergabung dengan orga badside atau underground mana pun."],"Staff dibenarkan ada tattoo, tetapi di kulit yang tidak nampak ketika ON DUTY.":["Staff dibenarkan ada tattoo, tetapi di kulit yang tidak nampak ketika ON DUTY.","Staff boleh bertato, tapi di bagian kulit yang tidak terlihat saat ON DUTY."],"Staff tidak boleh bawa rakyat biasa naik kenderaan kerajaan, kecuali rakyat mahu rawatan di hospital atau tiada kenderaan ketika diselamatkan dan minta dihantar ke garaj berdekatan.":["Staff tidak boleh bawa rakyat biasa naik kenderaan kerajaan, kecuali rakyat mahu rawatan di hospital atau tiada kenderaan ketika diselamatkan dan minta dihantar ke garaj berdekatan.","Staff tidak boleh membawa warga biasa naik kendaraan dinas, kecuali warga ingin dirawat di rumah sakit atau tidak punya kendaraan saat diselamatkan dan minta diantar ke garasi terdekat."],"Staff yang buat jenayah besar atau terlibat dalam hal BS akan dibuang serta-merta dan dilaporkan pada polis.":["Staff yang buat jenayah besar atau terlibat dalam hal BS akan dibuang serta-merta dan dilaporkan pada polis.","Staff yang melakukan kejahatan besar atau terlibat urusan BS akan langsung dipecat dan dilaporkan ke polisi."],"Staff yang jual barangan medic ke rakyat / BS dalam jumlah banyak tanpa laporan di channel KKB akan dikenakan tindakan undang-undang.":["Staff yang jual barangan medic ke rakyat / BS dalam jumlah banyak tanpa laporan di channel KKB akan dikenakan tindakan undang-undang.","Staff yang menjual barang medis ke warga / BS dalam jumlah banyak tanpa laporan di channel KKB akan dikenai tindakan hukum."],"Status / quote":["Status / quote","Status / kutipan"],"Status data":["Status data","Status data"],"Struktur jawatan dan tugas. Nama ahli dikemas kini terus dari senarai staff.":["Struktur jawatan dan tugas. Nama ahli dikemas kini terus dari senarai staff.","Struktur jabatan dan tugas. Nama anggota diperbarui langsung dari daftar staff."],"Supaya satu butang terus hantar pengumuman tanpa taip:":["Supaya satu butang terus hantar pengumuman tanpa taip:","Supaya satu tombol langsung mengirim pengumuman tanpa mengetik:"],"Tambah":["Tambah","Tambah","Add"],"Tambah darah":["Tambah darah","Tambah darah"],"Tambah staff":["Tambah staff","Tambah staff"],"Edit staff":["Edit staff","Edit staff"],"Tambah staff baru, naikkan atau turunkan jabatan, dan nyahaktifkan akaun. Semua perubahan direkod dalam log.":["Tambah staff baru, naikkan atau turunkan jabatan, dan nyahaktifkan akaun. Semua perubahan direkod dalam log.","Tambah staff baru, naikkan atau turunkan jabatan, dan nonaktifkan akun. Semua perubahan tercatat di log."],"Tampal (Ctrl+V), tukar butang kalau mahu (cth F6), tekan Enter.":["Tampal (Ctrl+V), tukar butang kalau mahu (cth F6), tekan Enter.","Tempel (Ctrl+V), ganti tombol kalau mau (cth F6), tekan Enter."],"Tanya pihak yang menang dahulu.":["Tanya pihak yang menang dahulu.","Tanya pihak pemenang dulu."],"Tarikh efektif":["Tarikh efektif","Tanggal berlaku"],"Tarikh mula":["Tarikh mula","Tanggal mulai"],"Tarikh tamat":["Tarikh tamat","Tanggal selesai"],"Tekan":["Tekan","Tekan"],"Tempoh":["Tempoh","Periode"],"Tentukan hala tuju, dasar dan SOP":["Tentukan hala tuju, dasar dan SOP","Menentukan arah, kebijakan, dan SOP"],"Terima kasih! Bug dilaporkan":["Terima kasih! Bug dilaporkan","Terima kasih! Bug sudah dilaporkan"],"Tiada aktiviti minggu ini":["Tiada aktiviti minggu ini","Tidak ada aktivitas minggu ini","No activity this week"],"Tiada bug dilaporkan 🎉":["Tiada bug dilaporkan 🎉","Tidak ada bug dilaporkan 🎉"],"Tiada kegiatan badside berjadual hari ini.":["Tiada kegiatan badside berjadual hari ini.","Tidak ada kegiatan badside terjadwal hari ini."],"Tiada permohonan":["Tiada permohonan","Tidak ada permohonan","No applications"],"Tiada permohonan resign":["Tiada permohonan resign","Tidak ada permohonan resign","No resignation requests"],"Tiada revive":["Tiada revive","Tanpa revive"],"Tiada hasil":["Tiada hasil","Tidak ada hasil","No results"],"Tidak dibenarkan self revive ketika berkegiatan / jalan cerita / kejar-mengejar polis.":["Tidak dibenarkan self revive ketika berkegiatan / jalan cerita / kejar-mengejar polis.","Dilarang self revive saat berkegiatan / jalan cerita / kejar-kejaran dengan polisi."],"Tidak memakai baju medic ketika menjual barangan.":["Tidak memakai baju medic ketika menjual barangan.","Tidak memakai baju medis saat menjual barang."],"Tidak memakai pakaian medic mengikut SOP uniform.":["Tidak memakai pakaian medic mengikut SOP uniform.","Tidak memakai pakaian medis sesuai SOP seragam."],"Tidak membuat penjualan barangan ketika tidak memakai baju kerja / off duty.":["Tidak membuat penjualan barangan ketika tidak memakai baju kerja / off duty.","Tidak berjualan saat tidak memakai baju kerja / off duty."],"Timbalan Pengarah 1 (Operasi)":["Timbalan Pengarah 1 (Operasi)","Timbalan Pengarah 1 (Operasional)"],"Timbalan Ketua Pengarah II (Pentadbiran & Latihan)":["Timbalan Ketua Pengarah II (Pentadbiran & Latihan)","Timbalan Pengarah 2 (Administrasi & Pelatihan)"],"Tolak":["Tolak","Tolak","Reject"],"Tribute melibatkan 3 penjuru (2 badside dan polis). Jangan masuk kawasan selagi belum selesai.":["Tribute melibatkan 3 penjuru (2 badside dan polis). Jangan masuk kawasan selagi belum selesai.","Tribute melibatkan 3 pihak (2 badside dan polisi). Jangan masuk area sebelum selesai."],"Tulis mesej…":["Tulis mesej…","Tulis pesan…","Write a message…"],"Ubah profil":["Ubah profil","Ubah profil","Edit profile"],"Uji apa yang jabatan lain nampak.":["Uji apa yang jabatan lain nampak.","Uji apa yang dilihat jabatan lain."],"Uji butang tu sekali. Kalau tiada apa berlaku, server mungkin tak benarkan bind untuk /announce, guna cara salin-tampal biasa.":["Uji butang tu sekali. Kalau tiada apa berlaku, server mungkin tak benarkan bind untuk /announce, guna cara salin-tampal biasa.","Coba tombolnya sekali. Kalau tidak terjadi apa-apa, server mungkin tidak mengizinkan bind untuk /announce, pakai cara salin-tempel biasa."],"Uniform ikut kod jabatan":["Uniform ikut kod jabatan","Seragam sesuai kode jabatan"],"Uniform mesti lengkap, kemas dan profesional.":["Uniform mesti lengkap, kemas dan profesional.","Seragam wajib lengkap, rapi, dan profesional."],"Unit heli KKB":["Unit heli KKB","Unit heli KKB"],"Untuk BA BL dan Penasihat. Lihat apa yang KP dan TKP buat dalam KKB-HUB-SYSTEM, dan beri penilaian mingguan.":["Untuk BA BL dan Penasihat. Lihat apa yang KP dan TKP buat dalam KKB-HUB-SYSTEM, dan beri penilaian mingguan.","Untuk BA BL dan Penasihat. Lihat apa yang dilakukan KP dan TKP di KKB-HUB-SYSTEM, dan beri penilaian mingguan."],"Urus Staff":["Urus Staff","Kelola Staff"],"Urus staff":["Urus staff","Kelola staff"],"Urus meeting, speaker organisasi":["Urus meeting, speaker organisasi","Mengurus meeting, juru bicara organisasi"],"Urus operasi harian dan disiplin":["Urus operasi harian dan disiplin","Mengurus operasional harian dan disiplin"],"Urus pengambilan anggota baharu":["Urus pengambilan anggota baharu","Mengurus rekrutmen anggota baru"],"Username log masuk":["Username log masuk","Username login"],"Utama":["Utama","Beranda","Home"],"Utamakan keselamatan dan nyawa pesakit. Ikut prosedur rawatan asas dan advanced.":["Utamakan keselamatan dan nyawa pesakit. Ikut prosedur rawatan asas dan advanced.","Utamakan keselamatan dan nyawa pasien. Ikuti prosedur perawatan dasar dan lanjutan."],"Utamakan pihak yang menang dahulu.":["Utamakan pihak yang menang dahulu.","Utamakan pihak pemenang dulu."],"Wad Utama":["Wad Utama","Bangsal Utama","Main"],"Wajib 2 staff KKB yang ambil kes.":["Wajib 2 staff KKB yang ambil kes.","Wajib 2 staff KKB yang ambil kasus."],"Wajib baca dan fahami.":["Wajib baca dan fahami.","Wajib dibaca dan dipahami."],"Wajib masuk radio channel 7 semasa on duty. Update status pesakit dan situasi dengan jelas.":["Wajib masuk radio channel 7 semasa on duty. Update status pesakit dan situasi dengan jelas.","Wajib masuk radio channel 7 saat on duty. Update status pasien dan situasi dengan jelas."],"Wajib pakai mask dan tukar tekak ketika buat jenayah kecil.":["Wajib pakai mask dan tukar tekak ketika buat jenayah kecil.","Wajib pakai masker dan ganti suara saat melakukan kejahatan kecil."],"Wajib pergi 2 orang.":["Wajib pergi 2 orang.","Wajib berangkat 2 orang."],"Wakil tertinggi organisasi":["Wakil tertinggi organisasi","Perwakilan tertinggi organisasi"],"Warna kad":["Warna kad","Warna kartu"],"Warna rambut yang dibenarkan hanya hitam, coklat atau putih.":["Warna rambut yang dibenarkan hanya hitam, coklat atau putih.","Warna rambut yang diizinkan hanya hitam, cokelat, atau putih."],"Warning 3 kali sebelum tindakan seterusnya.":["Warning 3 kali sebelum tindakan seterusnya.","Peringatan 3 kali sebelum tindakan berikutnya."],"apply cuti":["apply cuti","ajukan cuti"],"contoh: ziell":["contoh: ziell","contoh: ziell"],"cth: Butang simpan di bilik kawalan tak berfungsi":["cth: Butang simpan di bilik kawalan tak berfungsi","cth: Tombol simpan di ruang kendali tidak berfungsi"],"cth: Cepat respon kes tribute, ikut SOP polis dahulu":["cth: Cepat respon kes tribute, ikut SOP polis dahulu","cth: Cepat respon kasus tribute, ikut SOP polisi dulu"],"cth: Dah faham SOP tribute, perlu latihan billing":["cth: Dah faham SOP tribute, perlu latihan billing","cth: Sudah paham SOP tribute, perlu latihan billing"],"cth: hal OOC, keluar bandar…":["cth: hal OOC, keluar bandar…","cth: urusan OOC, ke luar kota…"],"dinilai KP":["dinilai KP","dinilai KP"],"dinilai TKP":["dinilai TKP","dinilai TKP"],"hantar resign":["hantar resign","kirim resign"],"huruf kecil, tanpa ruang":["huruf kecil, tanpa ruang","huruf kecil, tanpa spasi"],"kosongkan kalau belum ada PIN":["kosongkan kalau belum ada PIN","kosongkan kalau belum ada PIN"],"pada pengumuman yang kamu mahu.":["pada pengumuman yang anda mahu.","pada pengumuman yang kamu mau."],"pada pengumuman.":["pada pengumuman.","pada pengumuman."],"permohonan cuti":["permohonan cuti","permohonan cuti"],"permohonan resign":["permohonan resign","permohonan resign"],"purata bintang minggu ini":["purata bintang minggu ini","rata-rata bintang minggu ini"],"tindakan":["tindakan","tindakan"],"untuk buka chat.":["untuk buka chat.","untuk membuka chat."],"untuk buka console.":["untuk buka console.","untuk membuka console."],"untuk tampal, lalu":["untuk tampal, lalu","untuk menempel, lalu"],"Bahasa Indonesia":["Bahasa Indonesia","Bahasa Indonesia","Indonesian"],"Bahasa Melayu":["Bahasa Melayu","Bahasa Melayu","Malay"],"Kegiatan badside hari ini:":["Kegiatan badside hari ini:","Kegiatan badside hari ini:"],"⚠ Lebih 200 bandage perlu dealing dengan atasan.":["⚠ Lebih 200 bandage perlu dealing dengan atasan.","⚠ Lebih dari 200 bandage harus deal dengan atasan."],"⚠ Medkit melebihi had 50 satu IC.":["⚠ Medkit melebihi had 50 satu IC.","⚠ Medkit melebihi batas 50 per IC."],"⚠ Rakyat biasa: had 100 bandage setiap 2 hari.":["⚠ Rakyat biasa: had 100 bandage setiap 2 hari.","⚠ Warga biasa: batas 100 bandage per 2 hari."],"1 bintang":["1 bintang","1 bintang"],"Isn":["Isn","Sen"],"Kha":["Kha","Kam"],"Aha":["Aha","Min"],"Jum":["Jum","Jum"],"Tutup":["Tutup","Tutup","Close"],"Salin manual":["Salin manual","Salin manual"],"Browser ini menyekat salin automatik. Pilih teks di bawah dan tekan Ctrl+C.":["Browser ini menyekat salin automatik. Pilih teks di bawah dan tekan Ctrl+C.","Browser ini memblokir salin otomatis. Pilih teks di bawah lalu tekan Ctrl+C."],"Kembali ke profil saya":["Kembali ke profil saya","Kembali ke profil saya"],"Hanya Head Doctor boleh hantar rekomendasi. Kamu boleh lihat semua di sini.":["Hanya Head Doctor boleh hantar rekomendasi. Anda boleh lihat semua di sini.","Hanya Head Doctor yang bisa mengirim rekomendasi. Kamu bisa melihat semuanya di sini."],"Tiada Nurse atau Intern aktif.":["Tiada Nurse atau Intern aktif.","Tidak ada Nurse atau Intern aktif."],"Belum ada KP atau TKP dalam senarai staff.":["Belum ada KP atau TKP dalam senarai staff.","Belum ada KP atau TKP di daftar staff."],"Reset PIN staff ini":["Reset PIN staff ini","Reset PIN staff ini"],"Username sudah dipakai.":["Username sudah dipakai.","Username sudah dipakai."],"Data belum siap, cuba sekejap lagi.":["Data belum siap, cuba sekejap lagi.","Data belum siap, coba sebentar lagi.","Data is not ready yet. Please try again shortly."],"Username tidak dijumpai atau akaun tidak aktif.":["Username tidak dijumpai atau akaun tidak aktif.","Username tidak ditemukan atau akun nonaktif.","Username not found or account is inactive."],"Belum ada staff dalam sistem. Minta developer isi senarai staff.":["Belum ada staff dalam sistem. Minta developer isi senarai staff.","Belum ada staff di sistem. Minta developer mengisi daftar staff.","No staff accounts are available. Please ask the developer to add staff."],"PIN salah.":["PIN salah.","PIN salah.","Incorrect PIN."],"Sedang sambung ke data…":["Sedang sambung ke data…","Sedang menghubungkan data…","Connecting to data…"],"Data belum dapat dicapai. Semak sambungan, kemudian cuba lagi.":["Data belum dapat dicapai. Semak sambungan, kemudian cuba lagi.","Data belum bisa dijangkau. Cek koneksi, lalu coba lagi.","Unable to reach the data. Check your connection and try again."],"Bilik kawalan dikemas kini":["Bilik kawalan dikemas kini","Ruang kendali diperbarui"],"Format Discord disalin":["Format Discord disalin","Format Discord disalin"],"Disalin":["Disalin","Disalin"],"Data disalin":["Data disalin","Data disalin"],"IBAN disimpan":["IBAN disimpan","IBAN disimpan"],"IBAN disalin":["IBAN disalin","IBAN disalin"],"Profil disimpan":["Profil disimpan","Profil disimpan"],"PIN dibuang":["PIN dibuang","PIN dihapus"],"PIN mesti 4 hingga 6 digit nombor":["PIN mesti 4 hingga 6 digit nombor","PIN harus 4 sampai 6 digit angka"],"Gambar sedia, tekan Simpan profil":["Gambar sedia, tekan Simpan profil","Foto siap, tekan Simpan profil"],"Gambar tidak boleh dibaca":["Gambar tidak boleh dibaca","Foto tidak bisa dibaca"],"Gambar akan dibuang bila simpan":["Gambar akan dibuang bila simpan","Foto akan dihapus saat disimpan"],"Staff dikemas kini":["Staff dikemas kini","Staff diperbarui","Staff updated"],"Staff baru ditambah":["Staff baru ditambah","Staff baru ditambahkan","New staff member added"],"Akaun diaktifkan":["Akaun diaktifkan","Akun diaktifkan","Account activated"],"Akaun dinyahaktifkan":["Akaun dinyahaktifkan","Akun dinonaktifkan","Account deactivated"],"Unit dikemas kini":["Unit dikemas kini","Unit diperbarui"],"Status bug dikemas kini":["Status bug dikemas kini","Status bug diperbarui"],"Chat dikosongkan":["Chat dikosongkan","Chat dikosongkan"],"Log dikosongkan":["Log dikosongkan","Log dikosongkan"],"Demo direset":["Demo direset","Demo direset"],"/announce disalin":["/announce disalin","/announce disalin"],"Arahan bind disalin":["Arahan bind disalin","Perintah bind disalin"],"Tarikh tamat sebelum tarikh mula.":["Tarikh tamat sebelum tarikh mula.","Tanggal selesai sebelum tanggal mulai."],"Terima kasih! Bug dilaporkan ✓":["Terima kasih! Bug dilaporkan ✓","Terima kasih! Bug dilaporkan ✓"],"Wajib isi nama di bilik kawalan (KKB-HUB-SYSTEM) sebaik sahaja mula bertugas.":["Wajib isi nama di bilik kawalan (KKB-HUB-SYSTEM) sebaik sahaja mula bertugas.","Wajib mengisi nama di ruang kendali (KKB-HUB-SYSTEM) begitu mulai bertugas."],"Wajib kosongkan bilik kawalan (tekan \"Tamat tugas\") selepas habis kerja. Jam kerja staff dikira daripada bilik kawalan.":["Wajib kosongkan bilik kawalan (tekan \"Tamat tugas\") selepas habis kerja. Jam kerja staff dikira daripada bilik kawalan.","Wajib mengosongkan ruang kendali (tekan \"Tamat tugas\") setelah selesai kerja. Jam kerja staff dihitung dari ruang kendali."],"Rekap Jam Kerja":["Rekap Jam Kerja","Rekap Jam Kerja"],"Pusat kerja Kementerian Kesihatan Bloodline.":["Pusat kerja Kementerian Kesihatan Bloodline.","Pusat kerja Kementerian Kesihatan Bloodline.","Kementerian Kesihatan Bloodline staff workspace."],"Pantas":["Pantas","Cepat","Efficient"],"Teratur":["Teratur","Teratur","Organised"],"Dipercayai":["Dipercayai","Terpercaya","Trusted"],"PORTAL RASMI":["PORTAL RASMI","PORTAL RESMI","OFFICIAL PORTAL"],"Selamat kembali":["Selamat kembali","Selamat datang kembali","Welcome back"],"Log masuk menggunakan akaun yang diberikan oleh pentadbir.":["Log masuk menggunakan akaun yang diberikan oleh pentadbir.","Masuk menggunakan akun yang diberikan administrator.","Sign in using the account provided by the administrator."],"Nama pengguna":["Nama pengguna","Nama pengguna","Username"],"Kata laluan":["Kata laluan","Kata sandi","Password"],"Masukkan kata laluan":["Masukkan kata laluan","Masukkan kata sandi","Enter your password"],"Log masuk":["Log masuk","Masuk","Sign in"],"Akses terhad kepada anggota yang dibenarkan.":["Akses terhad kepada anggota yang dibenarkan.","Akses hanya untuk anggota yang diizinkan.","Access is restricted to authorized members."],"Kata laluan salah.":["Kata laluan salah.","Kata sandi salah.","Incorrect password."],"Selamat bertugas, ":["Selamat bertugas, ","Selamat bertugas, ","Welcome, "],"Sembang Kakitangan":["Sembang Kakitangan","Sembang Kakitangan","Staff Chat"],"Maklum Balas":["Maklum Balas","Maklum Balas","Feedback"],"Pembelian Pukat":["Pembelian Pukat","Pembelian Pukat","Bulk Purchase"],"Storan":["Storan","Storan","Storage"],"Kod Pakaian":["Kod Pakaian","Kod Pakaian","Dress Code"],"Carta Organisasi":["Carta Organisasi","Carta Organisasi","Organization Chart"],"Announcement /announce":["Announcement /announce","Announcement /announce","/announce Commands"],"Letak Jawatan / CD":["Letak Jawatan / CD","Letak Jawatan / CD","Resignation / Cooldown"],"IBAN Kakitangan":["IBAN Kakitangan","IBAN Kakitangan","Staff IBAN"],"Rekod Jam Kerja":["Rekod Jam Kerja","Rekod Jam Kerja","Working Hours Record"],"Bimbingan Kakitangan":["Bimbingan Kakitangan","Bimbingan Kakitangan","Staff Guidance"],"Perbincangan Pengurusan":["Perbincangan Pengurusan","Perbincangan Pengurusan","Management Discussion"],"Penilaian Kakitangan":["Penilaian Kakitangan","Penilaian Kakitangan","Staff Evaluation"],"Urus Kakitangan":["Urus Kakitangan","Urus Kakitangan","Manage Staff"],"Developer":["Developer","Developer","Developer"],"Selamat pagi":["Selamat pagi","Selamat pagi","Good morning"],"Selamat tengah hari":["Selamat tengah hari","Selamat tengah hari","Good afternoon"],"Selamat petang":["Selamat petang","Selamat petang","Good afternoon"],"Selamat malam":["Selamat malam","Selamat malam","Good evening"],"Pilihan bahasa":["Pilihan bahasa","Pilihan bahasa","Language selection"],"Bahasa Inggeris":["Bahasa Inggeris","Bahasa Inggeris","English"],"Padam":["Padam","Padam","Delete"],"Edit":["Edit","Edit","Edit"],"Cari":["Cari","Cari","Search"],"Semua":["Semua","Semua","All"],"Belum ada hasil":["Belum ada hasil","Belum ada hasil","No results yet"],"Catatan":["Catatan","Catatan","Notes"],"Keterangan":["Keterangan","Keterangan","Description"],"Status":["Status","Status","Status"],"Tarikh":["Tarikh","Tarikh","Date"],"Masa":["Masa","Masa","Time"],"Jawatan":["Jawatan","Jawatan","Position"],"Tindakan":["Tindakan","Tindakan","Actions"],"Butiran":["Butiran","Butiran","Details"],"Jumlah":["Jumlah","Jumlah","Total"],"Muat naik":["Muat naik","Muat naik","Upload"],"Muat turun":["Muat turun","Muat turun","Download"],"Terima":["Terima","Terima","Approve"],"Lulus":["Lulus","Lulus","Approve"],"Disimpan":["Disimpan","Disimpan","Saved"],"Berjaya":["Berjaya","Berjaya","Successful"],"Gagal":["Gagal","Gagal","Failed"],"Sila isi":["Sila isi","Sila isi","Please fill in"],"Sila pilih":["Sila pilih","Sila pilih","Please select"],"Wajib":["Wajib","Wajib","Required"],"Pilihan":["Pilihan","Pilihan","Optional"],"Mingguan":["Mingguan","Mingguan","Weekly"],"Bulanan":["Bulanan","Bulanan","Monthly"],"Hari ini":["Hari ini","Hari ini","Today"],"Sebelum":["Sebelum","Sebelum","Previous"],"Seterusnya":["Seterusnya","Seterusnya","Next"],"Kembali":["Kembali","Kembali","Back"],"Lihat":["Lihat","Lihat","View"],"Lihat semua":["Lihat semua","Lihat semua","View all"],"Tetapan":["Tetapan","Tetapan","Settings"],"Tutorial":["Tutorial","Tutorial","Tutorial"],"Skrin penuh":["Skrin penuh","Skrin penuh","Fullscreen"],"Pengumuman diterbitkan":["Pengumuman diterbitkan","Pengumuman diterbitkan","Announcement published"],"Sila isi tarikh":["Sila isi tarikh","Sila isi tarikh","Please enter a date"],"Rekod terbaik anda":["Rekod terbaik anda","Rekod terbaik anda","Your best record"],"Papan markah KKB":["Papan markah KKB","Papan markah KKB","KKB Leaderboard"],"Cara bermain":["Cara bermain","Cara bermain","How to play"],"Kakitangan":["Kakitangan","Kakitangan","Staff"],"Staff":["Staff","Staff","Staff"],"Profil":["Profil","Profil","Profile"],"Dashboard":["Dashboard","Dashboard","Dashboard"],"Kata laluan baharu":["Kata laluan baharu","Kata laluan baharu","New password"],"Kata laluan lama":["Kata laluan lama","Kata laluan lama","Current password"],"Nama penuh":["Nama penuh","Nama penuh","Full name"],"Nombor telefon":["Nombor telefon","Nombor telefon","Phone number"],"Emel":["Emel","Emel","Email"],"Alamat":["Alamat","Alamat","Address"],"Hantar mesej":["Hantar mesej","Hantar mesej","Send message"],"Borang Letak Jawatan":["Borang Letak Jawatan","Borang Letak Jawatan","Resignation Form"],"Papan skor":["Papan skor","Papan skor","Leaderboard"]};
-function tx(s){if(s==null)return s;const k=String(s).trim();const v=DICT[k];if(!v)return s;const out=LANG==='id'?v[1]:(LANG==='en'?(v[2]||EN_UI[k]||v[0]):v[0]);return String(s).replace(k,out)}
+function tx(s){if(s==null)return s;const raw=String(s),k=raw.trim();const v=DICT[k];let out;if(LANG==='en')out=(EN_UI[k]||(v&&(v[2]||v[0])));else if(LANG==='id')out=v?v[1]:null;else out=v?v[0]:null;if(!out)return s;return raw.replace(k,String(out))}
 function trDom(root){if(!root||root.nodeType!==1)return;if(root.closest&&root.closest('[data-notr]'))return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('[data-notr],script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;
- while((n=w.nextNode())){const t=n.nodeValue;if(t&&DICT[t.trim()])n.nodeValue=tx(t)}
- root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(e=>{if(e.closest('[data-notr]'))return;for(const a of ['placeholder','title','aria-label']){const v=e.getAttribute(a);if(v&&DICT[v.trim()])e.setAttribute(a,tx(v))}})}
-new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)trDom(n);else if(n.nodeType===3&&n.parentElement&&!n.parentElement.closest('[data-notr]')&&DICT[n.nodeValue.trim()])n.nodeValue=tx(n.nodeValue)}}).observe(document.body,{childList:true,subtree:true});
+ while((n=w.nextNode())){const t=n.nodeValue;if(t&&(DICT[t.trim()]||(LANG==='en'&&EN_UI[t.trim()])))n.nodeValue=tx(t)}
+ root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(e=>{if(e.closest('[data-notr]'))return;for(const a of ['placeholder','title','aria-label']){const v=e.getAttribute(a);if(v&&(DICT[v.trim()]||(LANG==='en'&&EN_UI[v.trim()])))e.setAttribute(a,tx(v))}})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===1)trDom(n);else if(n.nodeType===3&&n.parentElement&&!n.parentElement.closest('[data-notr]')&&(DICT[n.nodeValue.trim()]||(LANG==='en'&&EN_UI[n.nodeValue.trim()])))n.nodeValue=tx(n.nodeValue)}}).observe(document.body,{childList:true,subtree:true});
 function langSwitch(){return `<div class="lang-switch" role="group" aria-label="Pilihan bahasa"><button type="button" class="${LANG==='ms'?'on':''}" data-lang="ms" title="Bahasa Melayu">BM</button><button type="button" class="${LANG==='id'?'on':''}" data-lang="id" title="Bahasa Indonesia">ID</button><button type="button" class="${LANG==='en'?'on':''}" data-lang="en" title="Bahasa Inggeris">EN</button></div>`}
 function bindLang(root){$$('[data-lang]',root).forEach(b=>b.onclick=()=>{if(LANG===b.dataset.lang)return;LANG=b.dataset.lang;try{localStoran.setItem('kkb_lang',LANG)}catch(e){}Snd.play('pop');S.me?rerender(true):renderLogin()})}
 
@@ -1976,6 +2302,10 @@ function renderShell(){
  $('#outBtn').onclick=()=>{LS.set('kkb_session',null);S.me=null;S.viewAs=null;Snd.play('nav');renderLogin()};
  $('#bugBtn').onclick=bugModal;$('[data-railbug]').onclick=()=>{document.body.classList.remove('nav-open');bugModal()};$('[data-railout]').onclick=()=>$('#outBtn').click();
  pasteHandler=null;const page=$('#page');if(lastPage===cur)page.style.animation='none';(R[cur]||R.dashboard)(page);
+ const pageInfo=PAGES.find(x=>x.id===cur)||{label:'KKB Hub',ico:'✦',g:'Kementerian Kesihatan Bloodline'};
+ const pageLabel=LANG==='en'?tx(pageInfo.label):pageInfo.label;
+ const pageGroup=LANG==='en'?tx(pageInfo.g):pageInfo.g;
+ page.insertAdjacentHTML('afterbegin',`<header class="page-title-banner"><div class="page-title-icon">${pageInfo.ico}</div><div class="page-title-copy"><small>${esc(pageGroup)} · KKB HUB</small><h1>${esc(pageLabel)}</h1><p>Kementerian Kesihatan Bloodline</p></div></header>`);
  tickLive();$('.main').scrollTop=keep;$('.nav').scrollTop=navKeep;lastPage=cur;
 }
 
@@ -2015,7 +2345,7 @@ function renderLogin(){
   if(!S.loaded)return bad(L('Data belum siap, cuba sekejap lagi.','Data belum siap, coba sebentar lagi.','The data is not ready yet. Please try again.'));
   if(!s)return bad(S.staff.length?L('Username tidak dijumpai atau akaun tidak aktif.','Username tidak ditemukan atau akun tidak aktif.','Username not found or account is inactive.'):L('Belum ada staff dalam sistem. Minta developer isi senarai staff.','Belum ada staff di sistem.','No staff account exists yet.'));
   if(s.pinHash){if(!p)return bad(L('Akaun ini mempunyai password. Sila masukkan password.','Akun ini mempunyai password. Silakan masukkan password.','This account has a password. Please enter it.'));if((await sha(p))!==s.pinHash)return bad(L('Kata laluan salah.','Kata sandi salah.','Incorrect password.'));}
-  S.me=s;LS.set('kkb_session',s.id);Snd.play('ok');toast(L('Selamat bertugas, ','Selamat bertugas, ','Welcome, ')+s.name+'!','ok');location.hash='#dashboard';rerender(true);setTimeout(()=>startTour(false),500)
+  S.me=s;LS.set('kkb_session',s.id);Snd.play('ok');showKkbWelcome(s.name,()=>{toast(L('Selamat bertugas!','Selamat bertugas!','Have a good shift!'),'ok');location.hash='#dashboard';rerender(true);setTimeout(()=>startTour(false),500)})
  };
 }
 /* ---------------- PAGES ---------------- */
@@ -2063,17 +2393,21 @@ function rekapAuto(el){const mode=S.ui.rkMode||'minggu';const key=mode==='hari'?
  for(const x of allSessions()){const a=Math.max(x.start,A),b=Math.min(x.end,B);if(b<=a)continue;let mins=(b-a)/6e4;const full=(x.end-x.start)/6e4;const over=full>SHIFT_CAP;
   const st0=x.staffId&&staffById(x.staffId);if(st0&&!inRekap(st0))continue;const key2=st0?x.staffId:'raw:'+x.norm;rows[key2]=rows[key2]||{s:staffById(x.staffId)||{name:x.name,role:'',raw:true},mins:0,n:0,last:0,sess:[],over:0};
   const r=rows[key2];if(mode==='bulan'){r.weeks=r.weeks||WK.map(()=>0);WK.forEach(([ws,we],wi)=>{const o=Math.min(b,we)-Math.max(a,ws);if(o>0)r.weeks[wi]+=o/6e4})}r.mins+=mins;r.n++;r.last=Math.max(r.last,x.end);r.sess.push({...x,mins,over,a});if(over)r.over++;if(x.live&&now()<B){r.liveSince=(r.liveSince||[]).concat(a)}else{r.baseMs=(r.baseMs||0)+mins*6e4}}
- const list=Object.entries(rows).map(([id,r])=>({id,...r})).sort((a,b)=>b.mins-a.mins||(RANK[b.s.role]||0)-(RANK[a.s.role]||0));
- const max=Math.max(60,...list.map(r=>r.mins));const total=list.reduce((t,r)=>t+r.mins,0);const worked=list.filter(r=>r.mins>0).length;const liveN=Object.keys(S.duty.map||{}).length;const allLive=list.flatMap(r=>r.liveSince||[]);const baseTotal=list.reduce((t,r)=>t+(r.baseMs||0),0);
+ const allList=Object.entries(rows).map(([id,r])=>({id,...r})).sort((a,b)=>b.mins-a.mins||(RANK[b.s.role]||0)-(RANK[a.s.role]||0));
+ // Senarai nama dan rekod jam kerja kekal memaparkan semua staff seperti biasa.
+ // Hanya kad "sedang bertugas" mengira staff sah yang benar-benar masih ON DUTY.
+ const activeDuty=sortedDutyEntries().filter(o=>{const st=matchStaff(o.raw);return !!st&&st.active!==false&&!st.cd;});
+ const list=allList;
+ const max=Math.max(60,...list.map(r=>r.mins));const total=allList.reduce((t,r)=>t+r.mins,0);const worked=list.filter(r=>r.mins>0).length;const liveN=activeDuty.length;const allLive=allList.flatMap(r=>r.liveSince||[]);const baseTotal=allList.reduce((t,r)=>t+(r.baseMs||0),0);
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>${L('Rekap Jam Kerja','Rekap Jam Kerja')}</h2><p class="muted">${L('Dikira automatik daripada bilik kawalan: mula bila nama diisi, tamat bila nama dikosongkan. Semua jam dikira penuh tanpa had. Sesi lebih 12 jam ditanda ⚠ supaya mudah disemak (mungkin lupa kosongkan).','Dihitung otomatis dari ruang kendali: mulai saat nama diisi, selesai saat nama dikosongkan. Semua jam dihitung penuh tanpa batas. Sesi lebih dari 12 jam ditandai ⚠ supaya mudah dicek (mungkin lupa dikosongkan).')}</p></div>
  <div class="tabs"><button class="${mode==='hari'?'on':''}" data-rkm="hari">${L('Harian','Harian')}</button><button class="${mode==='minggu'?'on':''}" data-rkm="minggu">${L('Mingguan','Mingguan')}</button><button class="${mode==='bulan'?'on':''}" data-rkm="bulan">${L('Bulanan','Bulanan')}</button></div></div>
  <div class="row" style="margin-bottom:14px"><button class="iconbtn" id="rkP" aria-label="${L('Sebelum','Sebelumnya')}">‹</button><span class="chip butter" style="font-size:14px">${esc(label)}</span><button class="iconbtn" id="rkN" aria-label="${L('Seterusnya','Berikutnya')}">›</button><button class="btn sm ghost" id="rkCopy" style="margin-left:auto">📋 ${L('Salin rekap','Salin rekap')}</button></div>
- <div class="grid g4" style="margin-bottom:16px">${[['red',allLive.length?liveSpan(baseTotal,allLive,B):fmtH(total),L('jumlah jam kerja','total jam kerja')+(allLive.length?' · LIVE':'')],['maroon',worked+' / '+list.filter(r=>!r.s.raw).length,L('staff yang bekerja','staff yang bekerja')],['mint',fmtH(worked?total/worked:0),L('purata setiap staff','rata-rata per staff')],['butter',liveN,L('sedang bertugas','sedang bertugas')]].map(([c,v,l])=>`<div class="card ${c} tilt" style="padding:14px"><div style="font-family:var(--display);font-size:28px;font-weight:800" class="num">${v}</div><div style="font-size:12px">${l}</div></div>`).join('')}</div>
+ <div class="grid g4" style="margin-bottom:16px">${[['red',allLive.length?liveSpan(baseTotal,allLive,B):fmtH(total),L('jumlah jam kerja','total jam kerja')+(allLive.length?' · LIVE':'')],['maroon',worked+' / '+S.staff.filter(s=>inRekap(s)&&s.active!==false).length,L('staff yang bekerja','staff yang bekerja')],['mint',fmtH(worked?total/worked:0),L('purata setiap staff','rata-rata per staff')],['butter',liveN,L('sedang bertugas','sedang bertugas')]].map(([c,v,l])=>`<div class="card ${c} tilt" style="padding:14px"><div style="font-family:var(--display);font-size:28px;font-weight:800" class="num">${v}</div><div style="font-size:12px">${l}</div></div>`).join('')}</div>
  ${mode==='bulan'&&list[0]&&list[0].mins>0?`<div class="card butter sotm"><span style="font-size:40px">🏆</span><div class="grow"><div style="font-size:12px;font-weight:800;letter-spacing:.1em">${L('CALON STAFF OF THE MONTH','KANDIDAT STAFF OF THE MONTH')} · ${esc(label.toUpperCase())}</div><h2>${esc(list[0].s.name)}</h2><div>${fmtH(list[0].mins)} · ${list[0].n} ${L('sesi','sesi')} · ${L('berdasarkan jam kerja','berdasarkan jam kerja')}</div></div>${list[0].s.raw?'':av(list[0].s,'lg')}</div>`:''}
- <div class="card" style="padding:8px"><div class="rk-list">${list.map((r,i)=>`<div class="rk-row ${S.ui.rkOpen===r.id?'open':''}"><button class="rk-head" data-rko="${esc(r.id)}"><span class="rk-rank">${i+1}</span>${r.s.raw?'<span class="av sm" style="background:#C9B6AD">?</span>':av(r.s,'sm')}
+ <div class="card" style="padding:8px">${list.length?`<div class="rk-list">${list.map((r,i)=>`<div class="rk-row ${S.ui.rkOpen===r.id?'open':''}"><button class="rk-head" data-rko="${esc(r.id)}"><span class="rk-rank">${i+1}</span>${r.s.raw?'<span class="av sm" style="background:#C9B6AD">?</span>':av(r.s,'sm')}
   <div class="rk-name"><b>${mode==='bulan'&&i===0&&r.mins>0?'🏆 ':''}${esc(r.s.name)}</b><div class="row" style="gap:4px">${r.s.role?roleChip(r.s.role,true):`<span class="chip">${L('bukan dalam senarai staff','tidak ada di daftar staff')}</span>`}${cdChip(r.s)}${r.sess.some(x=>x.live)?`<span class="chip red">● ${L('bertugas','bertugas')}</span>`:''}${r.over?`<span class="chip butter">⚠ ${r.over}</span>`:''}</div></div>
   <div class="rk-bar-wrap"><div class="rk-bar"><i style="width:${Math.round(r.mins/max*100)}%"></i></div>${mode==='bulan'&&r.mins>0?`<div class="rk-weeks">${WK.map((w,wi)=>`<span title="${L('Minggu','Minggu')} ${wi+1}: ${wkLbl(w)}">M${wi+1} <b>${fmtH((r.weeks||[])[wi]||0)}</b></span>`).join('')}</div>`:''}</div><div class="rk-val num"><b>${r.liveSince?liveSpan(r.baseMs||0,r.liveSince,B):fmtH(r.mins)}</b><span class="muted">${r.n} ${L('sesi','sesi')}</span></div></button>
-  ${S.ui.rkOpen===r.id?`<div class="rk-sess">${r.sess.length?r.sess.sort((a,b)=>b.start-a.start).map(x=>`<div class="row" style="justify-content:space-between;font-size:13px;padding:6px 4px;border-top:1.5px dashed var(--line)"><span>📅 ${esc(fmtDT(x.start))} → ${x.live?`<b>${L('sekarang','sekarang')}</b>`:esc(fmtDT(x.end))}</span><span class="row" style="gap:6px"><b>${x.live?liveSpan(0,[x.a],B):fmtH(x.mins)}</b>${x.over?'<span class="chip butter">⚠ >12j</span>':''}${lead&&!x.live?`<button class="linkbtn" data-shdel="${esc(x.id)}">${L('padam','hapus')}</button>`:''}${lead&&x.live?`<button class="linkbtn" data-shend="${esc(x.norm)}">${L('tamatkan sekarang','selesaikan sekarang')}</button>`:''}</span></div>`).join(''):`<div class="muted" style="font-size:13px;padding:6px">${L('Tiada sesi dalam tempoh ini.','Tidak ada sesi di periode ini.')}</div>`}</div>`:''}</div>`).join('')}</div></div>`;
+  ${S.ui.rkOpen===r.id?`<div class="rk-sess">${r.sess.length?r.sess.sort((a,b)=>b.start-a.start).map(x=>`<div class="row" style="justify-content:space-between;font-size:13px;padding:6px 4px;border-top:1.5px dashed var(--line)"><span>📅 ${esc(fmtDT(x.start))} → ${x.live?`<b>${L('sekarang','sekarang')}</b>`:esc(fmtDT(x.end))}</span><span class="row" style="gap:6px"><b>${x.live?liveSpan(0,[x.a],B):fmtH(x.mins)}</b>${x.over?'<span class="chip butter">⚠ >12j</span>':''}${lead&&!x.live?`<button class="linkbtn" data-shdel="${esc(x.id)}">${L('padam','hapus')}</button>`:''}${lead&&x.live?`<button class="linkbtn" data-shend="${esc(x.norm)}">${L('tamatkan sekarang','selesaikan sekarang')}</button>`:''}</span></div>`).join(''):`<div class="muted" style="font-size:13px;padding:6px">${L('Tiada sesi dalam tempoh ini.','Tidak ada sesi di periode ini.')}</div>`}</div>`:''}</div>`).join('')}</div>`:`<div class="empty">${L('Tiada staff yang sedang on duty.','Tidak ada staff yang sedang on duty.')}</div>`}</div>`;
  $$('[data-rkm]').forEach(b=>b.onclick=()=>{S.ui.rkMode=b.dataset.rkm;Snd.play('nav');rerender(true)});
  $('#rkP').onclick=()=>{if(mode==='hari')S.ui.rkDay=ymdAdd(key,-1);else if(mode==='bulan')S.ui.rkMonth=shiftMonth(key,-1);else S.ui.rkWeek=shiftWeek(key,-1);rerender(true)};
  $('#rkN').onclick=()=>{if(mode==='hari')S.ui.rkDay=ymdAdd(key,1);else if(mode==='bulan')S.ui.rkMonth=shiftMonth(key,1);else S.ui.rkWeek=shiftWeek(key,1);rerender(true)};
@@ -2101,7 +2435,7 @@ const ymdMs=ymd=>{const [y,m,d]=ymd.split('-').map(Number);return Date.UTC(y,m-1
 function parseJam(v){v=String(v||'').trim().replace(',','.');if(!v)return null;let m=v.match(/^(\d{1,3})\s*[:jh]\s*(\d{1,2})\s*m?$/i);if(m)return (+m[1])*60+Math.min(59,+m[2]);m=v.match(/^\d{1,3}(\.\d+)?$/);if(m)return Math.round(parseFloat(v)*60);return NaN}
 const jamTxt=mins=>mins==null?'':(mins%60?`${Math.floor(mins/60)}:${p2(mins%60)}`:String(mins/60));
 const bareName=n=>String(n||'').replace(/^\s*((DR|DOKTOR|NURSE|NRS|MADAM|MDM|MISS|MS|PUAN|PN|ENCIK|EN|HD|SD|INTERN|KP|TKP|TKP|BW|SR)\.?\s+)+/i,'').trim().toUpperCase();
-const rolePre=r=>({'HEAD DOCTOR':'HD','SENIOR DOCTOR':'DR','DOCTOR':'DR','NURSE':'NURSE','INTERN':'INTERN','BLOODWINGS':'BW','KETUA PENGARAH':'KP','TIMBALAN PENGARAH I':'TP I','TIMBALAN PENGARAH II':'TP II','BA BL':'BA BL','PENASIHAT':'PENASIHAT'})[r]||'';
+const rolePre=r=>({'HEAD DOCTOR':'HD','SENIOR DOCTOR':'DR','DOCTOR':'DR','NURSE':'NURSE','INTERN':'INTERN','BLOODWINGS':'BW','KETUA PENGARAH':'KP','TIMBALAN PENGARAH I':'TKP I','TIMBALAN PENGARAH II':'TKP II','BA BL':'BA BL','PENASIHAT':'PENASIHAT'})[r]||'';
 const payName=s=>`${rolePre(s.role)} ${bareName(s.name)}`.trim();
 /* auto dari bilik kawalan (rujukan sahaja) */
 function autoMins(mon){const A=ymdMs(mon),B=A+7*864e5;const out={};for(const x of allSessions()){const a=Math.max(x.start,A),b=Math.min(x.end,B);if(b<=a)continue;const sid=x.staffId&&staffById(x.staffId)?x.staffId:'';if(sid)out[sid]=(out[sid]||0)+Math.round((b-a)/6e4)}return out}
@@ -2370,7 +2704,7 @@ const DEFAULT_RANK_COLORS={
 const EXTRA_RANK_PALETTE=['#D18BFF','#6BC5E8','#E58D6A','#A3C96A','#D77BA8','#8CA3B8','#E0B45C','#70B7A5'];
 function allRankColorKeys(){return [...new Set([...(ROLES||[]),'DEV',...(S.customRoles||[]).map(r=>String(r.name||'').toUpperCase().trim())])].filter(Boolean)}
 function rankColor(rank){const key=String(rank||'').toUpperCase().trim();if(S.rankColors&&S.rankColors[key])return S.rankColors[key];if(DEFAULT_RANK_COLORS[key])return DEFAULT_RANK_COLORS[key];const i=Math.max(0,allRankColorKeys().indexOf(key));return EXTRA_RANK_PALETTE[i%EXTRA_RANK_PALETTE.length]||'#8CA3B8'}
-const DUTY_RANK_SHORT={'BA BL':'BA/BL','PENASIHAT':'ADV','KETUA PENGARAH':'KP','TIMBALAN PENGARAH I':'TP I','TIMBALAN PENGARAH II':'TP II','HEAD DOCTOR':'HD','SENIOR DOCTOR':'SD','DOCTOR':'DR','NURSE':'NUR','BLOODWINGS':'BW','INTERN':'INT','DEV':'DEV'};
+const DUTY_RANK_SHORT={'BA BL':'BA/BL','PENASIHAT':'ADV','KETUA PENGARAH':'KP','TIMBALAN PENGARAH I':'TKP I','TIMBALAN PENGARAH II':'TKP II','HEAD DOCTOR':'HD','SENIOR DOCTOR':'SD','DOCTOR':'DR','NURSE':'NUR','BLOODWINGS':'BW','INTERN':'INT','DEV':'DEV'};
 function dutyRankShort(rank){const key=String(rank||'').toUpperCase().trim();const custom=(S.customRoles||[]).find(r=>String(r.name||'').toUpperCase().trim()===key);return String(custom?.short||DUTY_RANK_SHORT[key]||SHORT[key]||key||'—').toUpperCase()}
 function dutyRankTag(o){const staff=matchStaff(o.raw);const rank=staff?.role||'';const color=rankColor(rank);const short=dutyRankShort(rank);return `<span class="rank-duty" style="--rank-color:${color}" title="${esc(rank||'Pangkat belum ditetapkan')}">${esc(o.raw)} <span class="rank-short">${esc(short)}</span> · ${liveSpan(0,[o.start])}</span>`}
 function sortedDutyEntries(){return Object.values(S.duty.map||{}).sort((a,b)=>(Number(a.start)||0)-(Number(b.start)||0)||String(a.raw||'').localeCompare(String(b.raw||'')))}
@@ -2419,7 +2753,9 @@ R.kawalan=el=>{
  const dailyLive=dailyList.filter(r=>r.live.length).length;
 
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>Bilik Kawalan ${whChip('kawalan')}</h2><p class="muted">${L('Siapa yang pegang bilik kawalan dan pairing sekarang. Satu pairing boleh seorang atau berdua, dengan kawasan.','Siapa yang pegang ruang kendali dan pairing sekarang. Satu pairing bisa sendiri atau berdua, dengan wilayah.')}</p></div></div>${dl}
- <div class="board"><div class="monitor"><h3>● LIVE · BILIK KAWALAN</h3><div class="big">${esc(k.kawalan||'—')}</div>
+ <div class="board"><div class="monitor"><div class="kw-live-head"><h3>● LIVE · KKB MEDICAL COMMAND</h3><span class="kw-live-state"><i class="kw-live-led"></i> SYSTEM ONLINE</span></div>
+ <div class="kw-live-grid"><div class="kw-radar" aria-label="Radar operasi perubatan"></div><div><div class="k">MEDICAL RESPONSE MONITOR</div><div class="kw-live-metrics"><div class="kw-live-metric"><small>ACTIVE DUTY</small><b>${Object.keys(S.duty.map||{}).length}</b></div><div class="kw-live-metric"><small>CONTROL STATUS</small><b style="font-size:13px;color:#8dffd1">${k.kawalan?'ACTIVE':'STANDBY'}</b></div></div><div class="kw-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+ <div class="big">${esc(k.kawalan||'—')}</div>
  <div class="k">PAIRING</div><div class="stack" style="gap:4px;margin:4px 0 12px">${shownPairs.map((p,i)=>`<div class="v">${i+1}. ${esc(p||'·')}</div>`).join('')}</div>
  <div class="k">BACKUP</div><div class="stack" style="gap:4px;margin:4px 0 12px">${(shownBack.length?shownBack:['','']).map((p,i)=>`<div class="v">${i+1}. ${esc(p||'·')}</div>`).join('')}</div>
  <div class="slots">${['register','diagnosis','treatment','pharmacy'].map(x=>`<div><div class="k">${x.toUpperCase()}</div><div class="v">${esc(k[x]||'·')}</div></div>`).join('')}</div>
@@ -2811,7 +3147,7 @@ R.kos=el=>{
 };
 
 R.chart=el=>{
- const by=r=>S.staff.filter(s=>s.role===r&&s.active!==false);
+ const by=r=>S.staff.filter(s=>normalizeRole(s.role)===normalizeRole(r)&&s.active!==false);
  const names=r=>{const l=by(r);return l.length?`<div class="row" style="margin-top:10px">${l.map(s=>`<span class="chip" style="background:color-mix(in srgb,${rankColor(s.role)} 16%,transparent);color:${rankColor(s.role)};border:1px solid ${rankColor(s.role)}66">${av(s,'sm')} ${esc(s.name)}</span>`).join('')}</div>`:'<div class="muted" style="font-size:12px;margin-top:8px">Belum diisi</div>'};
  const node=(cls,t,desc,r)=>`<div class="node ${cls} tilt" style="border-top-color:${rankColor(r||t)}"><h4>${t}</h4>${desc?`<ul>${desc.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}${r?names(r):''}</div>`;
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>Chart Organisasi KKB Family</h2><p class="muted">Struktur jawatan dan tugas. Nama ahli dikemas kini terus dari senarai staff.</p></div></div>
@@ -2823,8 +3159,8 @@ R.chart=el=>{
  <div class="lvl">${node('kp','Ketua Pengarah',['Pembuat keputusan muktamad','Tentukan hala tuju, dasar dan SOP','Luluskan pelantikan, kenaikan pangkat dan penamatan staf','Selia keseluruhan operasi','Wakil tertinggi organisasi'],'KETUA PENGARAH')}</div>
  <div class="arrow"></div>
  <div class="lvl" style="display:grid;grid-template-columns:repeat(2,minmax(0,290px));gap:8px;align-items:start;justify-content:center;width:100%;max-width:620px;margin:0 auto">
-  <div style="min-width:0;width:100%">${node('tp','Timbalan Pengarah I (Operasi)',['Pangku tugas KP ketika ketiadaan beliau','Urus operasi harian dan disiplin','Pantau prestasi staf dan ketua bahagian','Luluskan cuti staff','Pastikan SOP dipatuhi'],'TIMBALAN PENGARAH I')}</div>
-  <div style="min-width:0;width:100%">${node('tp','Timbalan Pengarah II (Pentadbiran & Latihan)',['Urus pengambilan anggota baharu','Sediakan latihan dan penilaian staf','Urus meeting, speaker organisasi','Buat laporan kepada KP tentang info terkini / whitelist & BS'],'TIMBALAN PENGARAH II')}</div>
+  <div style="min-width:0;width:100%">${node('tp','Timbalan Ketua Pengarah I (TKP I) (Operasi)',['Pangku tugas KP ketika ketiadaan beliau','Urus operasi harian dan disiplin','Pantau prestasi staf dan ketua bahagian','Luluskan cuti staff','Pastikan SOP dipatuhi'],'TIMBALAN KETUA PENGARAH I (TKP I)')}</div>
+  <div style="min-width:0;width:100%">${node('tp','Timbalan Ketua Pengarah II (TKP II) (Pentadbiran & Latihan)',['Urus pengambilan anggota baharu','Sediakan latihan dan penilaian staf','Urus meeting, speaker organisasi','Buat laporan kepada KP tentang info terkini / whitelist & BS'],'TIMBALAN KETUA PENGARAH II (TKP II)')}</div>
  </div>
  <div class="arrow"></div>
  <div class="lvl">${node('hd','Head Doctor',['HD 1: Disiplin & SOP staff','HD 2: Ketua event & perlengkapan baju medic','HD 3: Penolong event & kendali pelatih baru','HD 4: Audit & pembantu KP/TKP'],'HEAD DOCTOR')}</div>
@@ -2909,7 +3245,7 @@ R.resign=async el=>{
  ${isCd?`<div class="field"><label for="rsB">${L('Anggaran kembali','Perkiraan kembali')}</label><select id="rsB"><option value="">${L('Belum pasti','Belum pasti')}</option><option value="date">${L('Pilih tarikh…','Pilih tanggal…')}</option></select><input type="date" id="rsBd" class="hide" style="margin-top:6px"></div>`:''}</div>
  <div class="field"><label for="rs2">${isCd?L('Sebab CD','Alasan CD'):L('Sebab meletak jawatan','Alasan mengundurkan diri')}</label><textarea id="rs2" required placeholder="${isCd?L('cth: sibuk hal OOC, nak rehat sekejap…','cth: sibuk urusan OOC, mau istirahat sebentar…'):''}"></textarea></div>
  ${isCd?'':`<label class="row" style="font-size:13px;align-items:flex-start"><input type="checkbox" id="rs3" required style="margin-top:3px"> <span>Saya faham atasan KKB berhak check bonet kereta dan storage saya, dan saya akan pulangkan semua barangan kerajaan.</span></label>`}
- <div class="field"><label>${L('Pratonton surat (dihantar ke #resign)','Pratinjau surat (dikirim ke #resign)')}</label>${(isDev()||['TIMBALAN PENGARAH II','TIMBALAN PENGARAH I','KETUA PENGARAH','PENASIHAT','BA BL'].includes(S.me?.role))?`<textarea id="rsPrev" data-notr rows="13" style="white-space:pre-wrap;background:var(--cream);border-radius:14px;padding:14px;font:13px/1.55 var(--body);margin:0;min-height:300px" aria-label="Edit pratonton surat"></textarea><div class="row" style="margin-top:8px;flex-wrap:wrap"><button type="button" class="btn sm red" id="rsSaveTemplate">💾 Simpan Teks Surat</button><span class="muted" id="rsTemplateStatus" style="font-size:12px">${savedLetterTemplate?.text?'Teks tersimpan daripada Firebase.':'Edit ayat dan simpan sebagai templat bersama.'}</span></div><small class="muted">Role Timbalan Pengarah II hingga BA BL dan DEV boleh mengedit dan menyimpan templat surat. Templat boleh diubah semula pada bila-bila masa.</small>`:`<pre id="rsPrev" data-notr style="white-space:pre-wrap;background:var(--cream);border-radius:14px;padding:14px;font:13px/1.55 var(--body);margin:0;max-height:300px;overflow:auto"></pre><small class="muted">Pratonton ini untuk bacaan sahaja. Hanya role yang dibenarkan boleh mengedit kandungan surat.</small>`}</div>
+ <div class="field"><label>${L('Pratonton surat (dihantar ke #resign)','Pratinjau surat (dikirim ke #resign)')}</label>${(isDev()||['TIMBALAN PENGARAH II','TIMBALAN PENGARAH I','KETUA PENGARAH','PENASIHAT','BA BL'].includes(S.me?.role))?`<textarea id="rsPrev" data-notr rows="13" style="white-space:pre-wrap;background:var(--cream);border-radius:14px;padding:14px;font:13px/1.55 var(--body);margin:0;min-height:300px" aria-label="Edit pratonton surat"></textarea><div class="row" style="margin-top:8px;flex-wrap:wrap"><button type="button" class="btn sm red" id="rsSaveTemplate">💾 Simpan Teks Surat</button><span class="muted" id="rsTemplateStatus" style="font-size:12px">${savedLetterTemplate?.text?'Teks tersimpan daripada Firebase.':'Edit ayat dan simpan sebagai templat bersama.'}</span></div><small class="muted">Role Timbalan Ketua Pengarah I (TKP I)I hingga BA BL dan DEV boleh mengedit dan menyimpan templat surat. Templat boleh diubah semula pada bila-bila masa.</small>`:`<pre id="rsPrev" data-notr style="white-space:pre-wrap;background:var(--cream);border-radius:14px;padding:14px;font:13px/1.55 var(--body);margin:0;max-height:300px;overflow:auto"></pre><small class="muted">Pratonton ini untuk bacaan sahaja. Hanya role yang dibenarkan boleh mengedit kandungan surat.</small>`}</div>
  <button class="btn red">${isCd?'⏸️ '+L('Hantar permohonan CD','Kirim permohonan CD'):L('Hantar resign','Kirim resign')}</button></form>
  <div class="card"><h3 style="margin-bottom:12px">Status</h3>${mine.length?`<div class="list">${mine.map(c=>requestCard(c,'resign')).join('')}</div>`:`<div class="empty">${L('Tiada permohonan resign / CD','Belum ada permohonan resign / CD')}</div>`}</div></div>`;
  bindReview(el);
@@ -3014,19 +3350,20 @@ R.rekomendasi=el=>{
 
 R.evaluasi=el=>{
  const wk=S.ui.wk||weekKey();const doc=S.evals[wk]||{rows:{}};const r=role();const dev=isDev()&&!S.viewAs;
- const canKP=r==='KETUA PENGARAH'||dev,canTP=r==='TIMBALAN PENGARAH I'||r==='TIMBALAN PENGARAH II'||dev;
+ const canKP=r==='KETUA PENGARAH'||dev,canTP=r==='TIMBALAN PENGARAH I'||dev,canTP2=r==='TIMBALAN PENGARAH II'||dev;
  const list=S.staff.filter(s=>s.active!==false&&RANK[s.role]<=5).sort((a,b)=>(RANK[b.role]||0)-(RANK[a.role]||0));
- const all=list.flatMap(s=>{const x=doc.rows?.[s.id]||{};return [x.kpStar,x.tpStar]}).filter(Boolean);const avg=all.length?(all.reduce((a,b)=>a+b,0)/all.length).toFixed(2):'-';
- el.innerHTML=`<div class="page-h"><div class="grow"><h2>Evaluasi Staff</h2><p class="muted">${L('Jadual bersama KP dan TKP. Beri bintang 0 hingga 5 dan keterangan untuk setiap staff.','Tabel bersama KP dan TKP. Beri bintang 0 sampai 5 dan keterangan untuk setiap staff.')} ${canKP&&!dev?L('Anda isi lajur KP.','Kamu mengisi kolom KP.'):canTP&&!dev?L('Anda isi lajur TKP.','Kamu mengisi kolom TKP.'):dev?L('Mod developer: boleh edit kedua-dua lajur.','Mode developer: bisa edit kedua kolom.'):L('Anda boleh lihat sahaja.','Kamu hanya bisa melihat.')}</p></div>
+ const all=list.flatMap(s=>{const x=doc.rows?.[s.id]||{};return [x.kpStar,x.tpStar,x.tp2Star]}).filter(v=>v!==undefined&&v!==null&&v!=='');const avg=all.length?(all.reduce((a,b)=>a+Number(b),0)/all.length).toFixed(2):'-';
+ el.innerHTML=`<div class="page-h"><div class="grow"><h2>Evaluasi Staff</h2><p class="muted">${L('Jadual penilaian bersama KP, TKP I dan TKP II. Beri bintang 0 hingga 5 dan keterangan untuk setiap staff.','Tabel penilaian bersama KP, TKP I dan TKP II. Beri bintang 0 sampai 5 dan keterangan untuk setiap staff.')} ${canKP&&!dev?L('Anda isi lajur KP.','Kamu mengisi kolom KP.'):canTP&&!dev?L('Anda isi lajur TKP I.','Kamu mengisi kolom TKP I.'):canTP2&&!dev?L('Anda isi lajur TKP II.','Kamu mengisi kolom TKP II.'):dev?L('Mod developer: boleh edit semua lajur.','Mode developer: bisa edit semua kolom.'):L('Anda boleh lihat sahaja.','Kamu hanya bisa melihat.')}</p></div>
  <div class="row"><button class="iconbtn" id="wkP" aria-label="Minggu sebelum">‹</button><span class="chip butter" style="font-size:14px">Minggu ${esc(wk)}</span><button class="iconbtn" id="wkN" aria-label="Minggu seterusnya">›</button></div></div>
- <div class="grid g3" style="margin-bottom:16px"><div class="card red"><div style="font-family:var(--display);font-size:36px;font-weight:800" class="num">${avg}</div>purata bintang minggu ini</div><div class="card mint"><div style="font-family:var(--display);font-size:36px;font-weight:800" class="num">${list.filter(s=>doc.rows?.[s.id]?.kpStar).length}/${list.length}</div>dinilai KP</div><div class="card butter"><div style="font-family:var(--display);font-size:36px;font-weight:800" class="num">${list.filter(s=>doc.rows?.[s.id]?.tpStar).length}/${list.length}</div>dinilai TKP</div></div>
- <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Staff</th><th class="kp">★ KP</th><th class="kp">Keterangan KP</th><th class="tp">★ TKP</th><th class="tp">Keterangan TKP</th></tr></thead><tbody>
+ <div class="grid g4" style="margin-bottom:16px"><div class="card red"><div style="font-family:var(--display);font-size:36px;font-weight:800" class="num">${avg}</div>purata bintang minggu ini</div><div class="card mint"><div style="font-family:var(--display);font-size:36px;font-weight:800" class="num">${list.filter(s=>doc.rows?.[s.id]?.kpStar!==undefined&&doc.rows?.[s.id]?.kpStar!==null).length}/${list.length}</div>dinilai KP</div><div class="card butter"><div style="font-family:var(--display);font-size:36px;font-weight:800" class="num">${list.filter(s=>doc.rows?.[s.id]?.tpStar!==undefined&&doc.rows?.[s.id]?.tpStar!==null).length}/${list.length}</div>dinilai TKP I</div><div class="card"><div style="font-family:var(--display);font-size:36px;font-weight:800" class="num">${list.filter(s=>doc.rows?.[s.id]?.tp2Star!==undefined&&doc.rows?.[s.id]?.tp2Star!==null).length}/${list.length}</div>dinilai TKP II</div></div>
+ <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Staff</th><th class="kp">★ KP</th><th class="kp">Keterangan KP</th><th class="tp">★ TKP I</th><th class="tp">Keterangan TKP I</th><th>★ TKP II</th><th>Keterangan TKP II</th></tr></thead><tbody>
  ${list.map(s=>{const x=doc.rows?.[s.id]||{};return `<tr><td><div class="row" style="flex-wrap:nowrap">${av(s,'sm')}<div><b>${esc(s.name)}</b><div>${roleChip(s.role,true)}</div></div></div></td>
- <td>${stars(x.kpStar,canKP?s.id+'|kpStar':'',!canKP)}${canKP&&x.kpStar?`<button class="btn sm ghost" style="padding:0 8px;font-size:11px" data-z="${esc(s.id)}|kpStar">0</button>`:''}</td><td>${canKP?`<textarea data-n="${esc(s.id)}|kpNote" style="min-height:60px;min-width:180px" placeholder="Keterangan…">${esc(x.kpNote||'')}</textarea>`:esc(x.kpNote||'—')}</td>
- <td>${stars(x.tpStar,canTP?s.id+'|tpStar':'',!canTP)}${canTP&&x.tpStar?`<button class="btn sm ghost" style="padding:0 8px;font-size:11px" data-z="${esc(s.id)}|tpStar">0</button>`:''}</td><td>${canTP?`<textarea data-n="${esc(s.id)}|tpNote" style="min-height:60px;min-width:180px" placeholder="Keterangan…">${esc(x.tpNote||'')}</textarea>`:esc(x.tpNote||'—')}</td></tr>`}).join('')}</tbody></table></div>`;
+ <td>${stars(x.kpStar,canKP?s.id+'|kpStar':'',!canKP)}${canKP&&x.kpStar!==undefined&&x.kpStar!==null?`<button class="btn sm ghost" style="padding:0 8px;font-size:11px" data-z="${esc(s.id)}|kpStar">0</button>`:''}</td><td>${canKP?`<textarea data-n="${esc(s.id)}|kpNote" style="min-height:60px;min-width:180px" placeholder="Keterangan…">${esc(x.kpNote||'')}</textarea>`:esc(x.kpNote||'—')}</td>
+ <td>${stars(x.tpStar,canTP?s.id+'|tpStar':'',!canTP)}${canTP&&x.tpStar!==undefined&&x.tpStar!==null?`<button class="btn sm ghost" style="padding:0 8px;font-size:11px" data-z="${esc(s.id)}|tpStar">0</button>`:''}</td><td>${canTP?`<textarea data-n="${esc(s.id)}|tpNote" style="min-height:60px;min-width:180px" placeholder="Keterangan…">${esc(x.tpNote||'')}</textarea>`:esc(x.tpNote||'—')}</td>
+ <td>${stars(x.tp2Star,canTP2?s.id+'|tp2Star':'',!canTP2)}${canTP2&&x.tp2Star!==undefined&&x.tp2Star!==null?`<button class="btn sm ghost" style="padding:0 8px;font-size:11px" data-z="${esc(s.id)}|tp2Star">0</button>`:''}</td><td>${canTP2?`<textarea data-n="${esc(s.id)}|tp2Note" style="min-height:60px;min-width:180px" placeholder="Keterangan TKP II…">${esc(x.tp2Note||'')}</textarea>`:esc(x.tp2Note||'—')}</td></tr>`}).join('')}</tbody></table></div>`;
  $('#wkP').onclick=()=>{S.ui.wk=shiftWeek(wk,-1);rerender(true)};$('#wkN').onclick=()=>{S.ui.wk=shiftWeek(wk,1);rerender(true)};
- const put=(sid,field,val)=>safe(Store.update('evals/'+wk,{week:wk,rows:{[sid]:{[field]:val,[field.startsWith('kp')?'kpBy':'tpBy']:S.me.id}}}));
- $$('[data-stars] button').forEach(b=>b.onclick=async()=>{const [sid,f]=b.parentElement.dataset.stars.split('|');Snd.play('star');if(await put(sid,f,+b.dataset.v))logAct(`evaluasi ${f.startsWith('kp')?'KP':'TKP'} ${b.dataset.v}★`,nameOf(sid))});
+ const put=(sid,field,val)=>safe(Store.update('evals/'+wk,{week:wk,rows:{[sid]:{[field]:val,[field.startsWith('kp')?'kpBy':field.startsWith('tp2')?'tp2By':'tpBy']:S.me.id}}}));
+ $$('[data-stars] button').forEach(b=>b.onclick=async()=>{const [sid,f]=b.parentElement.dataset.stars.split('|');Snd.play('star');if(await put(sid,f,+b.dataset.v))logAct(`evaluasi ${f.startsWith('kp')?'KP':f.startsWith('tp2')?'TKP II':'TKP I'} ${b.dataset.v}★`,nameOf(sid))});
  $$('[data-z]').forEach(b=>b.onclick=()=>{const [sid,f]=b.dataset.z.split('|');put(sid,f,0)});
  $$('[data-n]').forEach(t=>t.onchange=()=>{const [sid,f]=t.dataset.n.split('|');put(sid,f,t.value.trim())});
 };
@@ -3039,45 +3376,70 @@ R.permohonan=el=>{
 };
 
 
+/* ---------- Kunci jawapan soalan: satu penghantaran sahaja ---------- */
+async function simpanJawapanMuktamad(q,answer){
+ const patch={answer,status:'dijawab',answeredAt:now()};
+ if(Store.mode==='firebase'){
+  return Store.fs.runTransaction(async tx=>{
+   const ref=Store.fs.doc('soalan/'+q.id),snap=await tx.get(ref);
+   if(!snap.exists)throw new Error('Tugasan tidak ditemui.');
+   const latest=snap.data();
+   if(latest.to!==S.me.id)throw new Error('Akses soalan ditolak.');
+   if(latest.status==='dijawab'||(latest.answer!==''&&latest.answer!=null))throw new Error('Jawapan sudah dihantar dan dikunci.');
+   tx.update(ref,patch);
+  });
+ }
+ const latest=await Store.get('soalan/'+q.id);
+ if(!latest||latest.to!==S.me.id)throw new Error('Akses soalan ditolak.');
+ if(latest.status==='dijawab'||(latest.answer!==''&&latest.answer!=null))throw new Error('Jawapan sudah dihantar dan dikunci.');
+ return Store.update('soalan/'+q.id,patch);
+}
 /* ---------- Soalan staff: tugasan peribadi ---------- */
 const bolehUrusSoalan=()=>((RANK[role()]||0)>=6)||(isDev()&&!S.viewAs);
 R.soalan=el=>{
- const mine=S.soalan.filter(q=>q.to===S.me.id).sort((a,b)=>(b.at||0)-(a.at||0));
+ const mine=S.soalan.filter(q=>q.to===S.me.id&&(!q.sendAt||Number(q.sendAt)<=Date.now())).sort((a,b)=>(b.at||0)-(a.at||0));
+ if(window.__kkbQuestionScheduleTimer)clearInterval(window.__kkbQuestionScheduleTimer);
+ window.__kkbQuestionScheduleTimer=setInterval(()=>{if(S.me&&location.hash==='#soalan'&&S.soalan.some(q=>q.to===S.me.id&&q.sendAt&&Number(q.sendAt)<=Date.now()&&!q._scheduleShown)){S.soalan.forEach(q=>{if(q.to===S.me.id&&q.sendAt&&Number(q.sendAt)<=Date.now())q._scheduleShown=true});rerender(true)}},15000);
  const renderQuestion=q=>{
   const objective=q.type==='objective'&&Array.isArray(q.questions);
   const oldAnswers=Array.isArray(q.answer?.answers)?q.answer.answers:[];
+  const answerContent=objective?(q.status==='dijawab'?`<div class="stack"><b class="mint">Jawapan telah dihantar dan dikunci. Jawapan tidak boleh diubah.</b>${q.questions.map((item,i)=>`<div class="field"><label><b>${i+1}. ${esc(item.text)}</b></label><p class="muted">Jawapan anda: <b>${esc(oldAnswers[i]||'—')}</b></p></div>`).join('')}</div>`:`<form class="stack" data-objective-answer="${esc(q.id)}">${q.questions.map((item,i)=>`<div class="field"><label><b>${i+1}. ${esc(item.text)}</b></label><div class="stack" style="gap:6px">${(item.options||[]).map((op,j)=>`<label class="row" style="gap:8px;font-weight:400"><input type="radio" name="ans${i}" value="${'ABCD'[j]}" required> <span>${'ABCD'[j]}. ${esc(op)}</span></label>`).join('')}</div></div>`).join('')}<button class="btn red">Hantar jawapan (muktamad)</button></form>`):(q.status==='dijawab'?`<div class="stack"><b class="mint">Jawapan telah dihantar dan dikunci. Jawapan tidak boleh diubah.</b><div class="field"><label>Jawapan anda</label><p style="white-space:pre-wrap">${esc(typeof q.answer==='string'?q.answer:'')}</p></div></div>`:`<p style="white-space:pre-wrap">${esc(q.body||'')}</p><form class="stack" data-answer="${esc(q.id)}"><div class="field"><label>Jawapan anda</label><textarea name="answer" required placeholder="Tulis jawapan di sini..."></textarea></div><button class="btn red">Hantar jawapan (muktamad)</button></form>`);
   return `<article class="card stack" style="gap:10px"><div class="row"><b class="grow">${esc(q.title||'Soalan KKB')}</b><span class="chip ${q.status==='dijawab'?'mint':'butter'}">${q.status==='dijawab'?'Dijawab':'Belum dijawab'}</span></div>
   <div class="muted" style="font-size:12px">${objective?'Soalan objektif · '+q.questions.length+' soalan':'Soalan subjektif'} · Daripada ${esc(nameOf(q.by))} · ${fmtDT(q.at)}${q.due?' · Tarikh akhir: '+esc(q.due):''}</div>
-  ${objective?`<form class="stack" data-objective-answer="${esc(q.id)}">${q.questions.map((item,i)=>`<div class="field"><label><b>${i+1}. ${esc(item.text)}</b></label><div class="stack" style="gap:6px">${(item.options||[]).map((op,j)=>`<label class="row" style="gap:8px;font-weight:400"><input type="radio" name="ans${i}" value="${'ABCD'[j]}" ${oldAnswers[i]==='ABCD'[j]?'checked':''} required> <span>${'ABCD'[j]}. ${esc(op)}</span></label>`).join('')}</div></div>`).join('')}<button class="btn red">${q.status==='dijawab'?'Kemaskini jawapan':'Hantar jawapan'}</button></form>`:
-  `<p style="white-space:pre-wrap">${esc(q.body||'')}</p><form class="stack" data-answer="${esc(q.id)}"><div class="field"><label>Jawapan anda</label><textarea name="answer" required placeholder="Tulis jawapan di sini...">${esc(typeof q.answer==='string'?q.answer:'')}</textarea></div><button class="btn red">${q.status==='dijawab'?'Kemaskini jawapan':'Hantar jawapan'}</button></form>`}</article>`;
+  ${answerContent}</article>`;
  };
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>📝 Soalan Saya</h2><p class="muted">Hanya soalan yang dihantar khas kepada akaun anda akan dipaparkan di sini.</p></div><span class="chip mint">${mine.length} soalan</span></div>
  ${mine.length?`<div class="stack">${mine.map(renderQuestion).join('')}</div>`:'<div class="empty">Tiada soalan diberikan kepada anda buat masa ini.</div>'}`;
- $$('[data-answer]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const q=S.soalan.find(x=>x.id===f.dataset.answer);if(!q||q.to!==S.me.id){toast('Akses soalan ditolak.','err');return}const answer=f.elements.answer.value.trim();if(!answer)return;if(await safe(Store.update('soalan/'+q.id,{answer,status:'dijawab',answeredAt:now()}),'Jawapan berjaya dihantar'))logAct('jawab soalan',q.title||q.id)});
- $$('[data-objective-answer]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const q=S.soalan.find(x=>x.id===f.dataset.objectiveAnswer);if(!q||q.to!==S.me.id||!Array.isArray(q.questions)){toast('Akses soalan ditolak.','err');return}const answers=q.questions.map((_,i)=>f.querySelector(`[name="ans${i}"]:checked`)?.value||'');if(answers.some(x=>!x)){toast('Sila jawab semua soalan.','err');return}const score=answers.reduce((n,a,i)=>n+(a===q.questions[i].correct?1:0),0);if(await safe(Store.update('soalan/'+q.id,{answer:{answers,score,total:q.questions.length},status:'dijawab',answeredAt:now()}),`Jawapan dihantar · Markah ${score}/${q.questions.length}`))logAct('jawab soalan objektif',`${q.title} · ${score}/${q.questions.length}`)});
+ $$('[data-answer]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const q=S.soalan.find(x=>x.id===f.dataset.answer);if(!q||q.to!==S.me.id){toast('Akses soalan ditolak.','err');return}if(q.status==='dijawab'||q.answer){toast('Jawapan sudah dihantar dan tidak boleh diubah.','err');rerender(true);return}const answer=f.elements.answer.value.trim();if(!answer)return;if(await safe(simpanJawapanMuktamad(q,answer),'Jawapan berjaya dihantar'))logAct('jawab soalan',q.title||q.id)});
+ $$('[data-objective-answer]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const q=S.soalan.find(x=>x.id===f.dataset.objectiveAnswer);if(!q||q.to!==S.me.id||!Array.isArray(q.questions)){toast('Akses soalan ditolak.','err');return}if(q.status==='dijawab'||q.answer){toast('Jawapan sudah dihantar dan tidak boleh diubah.','err');rerender(true);return}const answers=q.questions.map((_,i)=>f.querySelector(`[name="ans${i}"]:checked`)?.value||'');if(answers.some(x=>!x)){toast('Sila jawab semua soalan.','err');return}const score=answers.reduce((n,a,i)=>n+(a===q.questions[i].correct?1:0),0);if(await safe(simpanJawapanMuktamad(q,{answers,score,total:q.questions.length}),`Jawapan dihantar · Markah ${score}/${q.questions.length}`))logAct('jawab soalan objektif',`${q.title} · ${score}/${q.questions.length}`)});
 };
 
 /* ---------- Pengurusan soalan: TKP II dan ke atas ---------- */
 
 R['soalan-mgmt']=el=>{
- if(!bolehUrusSoalan()){el.innerHTML='<div class="card flat"><h3>Akses terhad</h3><p class="muted">Hanya Timbalan Pengarah II dan pangkat lebih tinggi boleh membuat dan mengurus soalan.</p></div>';return}
+ if(!bolehUrusSoalan()){el.innerHTML='<div class="card flat"><h3>Akses terhad</h3><p class="muted">Hanya Timbalan Ketua Pengarah I (TKP I)I dan pangkat lebih tinggi boleh membuat dan mengurus soalan.</p></div>';return}
  const list=[...S.soalan].sort((a,b)=>(b.at||0)-(a.at||0));
  const staff=S.staff.filter(x=>x.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
- el.innerHTML=`<style>.q-create summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:700}.q-create summary::-webkit-details-marker{display:none}.q-create summary:after{content:'＋';font-size:18px;color:var(--muted)}.q-create[open] summary:after{content:'−'}.q-create-body{padding-top:12px;margin-top:10px;border-top:1px solid var(--line);display:grid;gap:10px}.q-create-body .field{margin:0}.q-create-body input,.q-create-body select,.q-create-body textarea{padding:9px 10px}.q-item{padding:0!important;border-radius:8px;overflow:hidden}.q-item-head{display:flex;align-items:center;gap:8px;padding:7px 9px;cursor:pointer;list-style:none;min-height:38px}.q-item-head::-webkit-details-marker{display:none}.q-item-head:before{content:'＋';font-size:12px;color:var(--muted)}.q-item[open] .q-item-head:before{content:'−'}.q-item-title{font-size:12px;font-weight:700}.q-item-hint{font-size:11px;color:var(--muted);flex:1}.q-item-body{padding:0 8px 8px;display:grid;gap:6px}.q-item textarea{min-height:38px;height:38px;padding:6px 8px;resize:vertical}.q-item input,.q-item select{padding:5px 7px;min-height:30px;font-size:12px}.q-item .btn{padding:4px 8px;font-size:11px}.q-item label{font-size:11px}.q-objective-options{display:grid;grid-template-columns:1fr 1fr;gap:5px}.q-objective-bottom{display:flex;align-items:center;gap:7px}.q-objective-bottom label{white-space:nowrap}.q-objective-bottom select{max-width:80px}#objectiveQuestions{gap:5px!important}</style><div class="page-h"><div class="grow"><h2>📋 Pengurusan Soalan</h2><p class="muted">Bina soalan subjektif atau objektif dengan banyak soalan dalam satu tugasan.</p></div><span class="chip mint">Akses TKP II ke atas</span></div>
+ el.innerHTML=`<style>.q-create summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:700}.q-create summary::-webkit-details-marker{display:none}.q-create summary:after{content:'＋';font-size:18px;color:var(--muted)}.q-create[open] summary:after{content:'−'}.q-create-body{padding-top:12px;margin-top:10px;border-top:1px solid var(--line);display:grid;gap:10px}.q-create-body .field{margin:0}.q-create-body input,.q-create-body select,.q-create-body textarea{padding:9px 10px}.q-item{padding:0!important;border-radius:8px;overflow:hidden}.q-item-head{display:flex;align-items:center;gap:8px;padding:7px 9px;cursor:pointer;list-style:none;min-height:38px}.q-item-head::-webkit-details-marker{display:none}.q-item-head:before{content:'＋';font-size:12px;color:var(--muted)}.q-item[open] .q-item-head:before{content:'−'}.q-item-title{font-size:12px;font-weight:700}.q-item-hint{font-size:11px;color:var(--muted);flex:1}.q-item-body{padding:0 8px 8px;display:grid;gap:6px}.q-item textarea{min-height:38px;height:38px;padding:6px 8px;resize:vertical}.q-item input,.q-item select{padding:5px 7px;min-height:30px;font-size:12px}.q-item .btn{padding:4px 8px;font-size:11px}.q-item label{font-size:11px}.q-objective-options{display:grid;grid-template-columns:1fr 1fr;gap:5px}.q-objective-bottom{display:flex;align-items:center;gap:7px}.q-objective-bottom label{white-space:nowrap}.q-objective-bottom select{max-width:80px}#objectiveQuestions{gap:5px!important}</style><div class="page-h"><div class="grow"><h2>📋 Pengurusan Soalan</h2><p class="muted">Bina tugasan dengan banyak soalan objektif dan hantar kepada staff terpilih. Tugasan yang belum dijawab boleh diedit atau ditambah soalan selepas dihantar.</p></div><span class="chip mint">Akses TKP II ke atas</span></div>
  <form class="card" id="questionForm" style="margin-bottom:12px;padding:12px"><details class="q-create"><summary><span>＋ Buat soalan objektif</span><small class="muted">Tambah soalan & pilihan jawapan</small></summary><div class="q-create-body">
  <div class="grid g2"><div class="field"><label for="qTitle">Tajuk tugasan</label><input id="qTitle" type="text" maxlength="100" placeholder="Contoh: Ujian SOP rawatan" required></div><div class="field"><label for="qType">Jenis soalan</label><select id="qType"><option value="objective" selected>Objektif</option><option value="subjective">Subjektif</option></select></div></div>
  <div id="subjectiveBox" class="field" style="display:none"><label for="qBody">Soalan / arahan</label><textarea id="qBody" rows="2" placeholder="Tulis soalan..."></textarea></div>
  <div id="objectiveBox" class="stack"><div class="row"><b class="grow">Soalan objektif</b><button type="button" class="btn sm ghost" id="addObjectiveQ">＋ Tambah</button></div><div id="objectiveQuestions" class="stack"></div></div>
- <div class="grid g2"><div class="field"><label for="qStaff">Penerima</label><select id="qStaff" required><option value="">Pilih staff</option>${staff.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} · ${esc(SHORT[x.role]||x.role)}</option>`).join('')}</select></div><div class="field"><label for="qDue">Tarikh akhir (pilihan)</label><input id="qDue" type="date"></div></div>
+ <div class="grid g2"><div class="field"><label for="qRecipientMode">Kaedah penerima</label><select id="qRecipientMode" required><option value="all">📢 Semua staff aktif (${staff.length} orang)</option><option value="rank">Ikut pangkat / jawatan</option><option value="people">Pilih individu (boleh ramai)</option></select><small class="muted">Anda boleh hantar kepada semua, semua staff dalam pangkat tertentu, atau pilih beberapa individu serentak.</small></div><div class="field"><label for="qDue">Tarikh akhir menjawab (pilihan)</label><input id="qDue" type="date"></div><div class="field"><label for="qSchedule">📅 Jadualkan penghantaran (tarikh & masa)</label><input id="qSchedule" type="datetime-local"><small class="muted">Kosongkan untuk hantar sekarang. Jika ditetapkan, soalan hanya akan muncul kepada penerima pada tarikh dan masa ini (waktu Malaysia).</small></div></div>
+ <div class="field" id="qRankWrap" style="display:none"><label for="qRank">Pilih pangkat / jawatan</label><select id="qRank"><option value="">Pilih pangkat</option>${[...new Set(staff.map(x=>x.role).filter(Boolean))].sort((a,b)=>(RANK[b]||0)-(RANK[a]||0)).map(r=>`<option value="${esc(r)}">${esc(SHORT[r]||r)} · ${staff.filter(x=>x.role===r).length} staff</option>`).join('')}</select></div>
+ <div class="field" id="qPeopleWrap" style="display:none"><label for="qPeople">Pilih individu (boleh pilih lebih daripada seorang)</label><select id="qPeople" multiple size="7" style="min-height:150px">${staff.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} · ${esc(SHORT[x.role]||x.role)}</option>`).join('')}</select><small class="muted">Tekan Ctrl (Windows) sambil klik untuk memilih ramai staff.</small></div>
  <button class="btn red" ${staff.length?'':'disabled'}>Hantar tugasan</button></div></details></form>
  <div class="card"><div class="card-h"><h3 class="grow">Senarai tugasan dihantar</h3><span class="chip">${list.length}</span></div>
- ${list.length?`<div class="list">${list.map(q=>{const obj=q.type==='objective'&&Array.isArray(q.questions);const a=q.answer&&typeof q.answer==='object'?q.answer:null;return `<article class="li" style="align-items:flex-start"><div class="grow"><div class="row"><b>${esc(q.title||'Soalan KKB')}</b><span class="chip ${q.status==='dijawab'?'mint':'butter'}">${q.status==='dijawab'?'Dijawab':'Menunggu jawapan'}</span></div><div class="muted" style="font-size:12px;margin:5px 0">${obj?'Objektif · '+q.questions.length+' soalan':'Subjektif'} · Kepada: ${esc(nameOf(q.to))} · Oleh: ${esc(nameOf(q.by))} · ${fmtDT(q.at)}</div>${obj?`<ol>${q.questions.map(x=>`<li>${esc(x.text)} <span class="muted">(Jawapan: ${esc(x.correct)})</span></li>`).join('')}</ol>${a?`<b>Markah: ${a.score}/${a.total}</b>`:''}`:`<p style="white-space:pre-wrap;margin:6px 0">${esc(q.body||'')}</p>`}${a&&obj?`<div class="card flat" style="margin-top:8px"><b>Jawapan staff</b><p>${a.answers.map((v,i)=>`${i+1}. ${esc(v)}`).join(' · ')}</p></div>`:q.answer&&!obj?`<div class="card flat" style="margin-top:8px"><b>Jawapan ${esc(nameOf(q.to))}</b><p style="white-space:pre-wrap;margin-top:5px">${esc(q.answer)}</p></div>`:''}</div><button class="btn sm ghost" type="button" data-qdel="${esc(q.id)}">Padam</button></article>`}).join('')}</div>`:'<div class="empty">Belum ada tugasan dihantar.</div>'}</div>`;
- const type=$('#qType'),sub=$('#subjectiveBox'),obj=$('#objectiveBox'),objList=$('#objectiveQuestions');let objCount=0;
+ ${list.length?`<div class="list">${list.map(q=>{const obj=q.type==='objective'&&Array.isArray(q.questions);const a=q.answer&&typeof q.answer==='object'?q.answer:null;return `<article class="li" style="align-items:flex-start"><div class="grow"><div class="row"><b>${esc(q.title||'Soalan KKB')}</b><span class="chip ${q.status==='dijawab'?'mint':'butter'}">${q.status==='dijawab'?'Dijawab':q.status==='dijadualkan'?'Dijadualkan':'Menunggu jawapan'}</span></div><div class="muted" style="font-size:12px;margin:5px 0">${obj?'Objektif · '+q.questions.length+' soalan':'Subjektif'} · Kepada: ${esc(nameOf(q.to))} · Oleh: ${esc(nameOf(q.by))} · ${fmtDT(q.at)}${q.sendAt?' · Hantar: '+esc(new Date(Number(q.sendAt)).toLocaleString('ms-MY',{dateStyle:'medium',timeStyle:'short'})) :''}</div>${obj?`<ol>${q.questions.map(x=>`<li>${esc(x.text)} <span class="muted">(Jawapan: ${esc(x.correct)})</span></li>`).join('')}</ol>${a?`<b>Markah: ${a.score}/${a.total}</b>`:''}`:`<p style="white-space:pre-wrap;margin:6px 0">${esc(q.body||'')}</p>`}${a&&obj?`<div class="card flat" style="margin-top:8px"><b>Jawapan staff</b><p>${a.answers.map((v,i)=>`${i+1}. ${esc(v)}`).join(' · ')}</p></div>`:q.answer&&!obj?`<div class="card flat" style="margin-top:8px"><b>Jawapan ${esc(nameOf(q.to))}</b><p style="white-space:pre-wrap;margin-top:5px">${esc(q.answer)}</p></div>`:''}</div><div class="stack" style="gap:5px;min-width:68px"><button class="btn sm ghost" type="button" data-qedit="${esc(q.id)}">Edit</button><button class="btn sm ghost" type="button" data-qdel="${esc(q.id)}">Padam</button></div></article>`}).join('')}</div>`:'<div class="empty">Belum ada tugasan dihantar.</div>'}</div>`;
+ const type=$('#qType'),sub=$('#subjectiveBox'),obj=$('#objectiveBox'),objList=$('#objectiveQuestions');let objCount=0;let editingTask=null;
  const addObjectiveQuestion=()=>{const n=objCount++;const node=document.createElement('details');node.className='q-item card flat';node.dataset.objectiveItem='1';node.innerHTML=`<summary class="q-item-head"><span class="q-item-title">Soalan ${n+1}</span><span class="q-item-hint">Klik untuk isi soalan</span><button type="button" class="btn sm ghost" data-remove-objective>Buang</button></summary><div class="q-item-body"><textarea data-oq-text required placeholder="Tulis soalan..."></textarea><div class="q-objective-options">${['A','B','C','D'].map((v,i)=>`<input data-oq-option="${i}" required placeholder="${v}. Pilihan jawapan">`).join('')}</div><div class="q-objective-bottom"><label>Jawapan betul</label><select data-oq-correct><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div></div>`;node.querySelector('[data-remove-objective]').onclick=e=>{e.preventDefault();e.stopPropagation();node.remove()};objList.appendChild(node)};
  type.onchange=()=>{const isObj=type.value==='objective';sub.style.display=isObj?'none':'block';obj.style.display=isObj?'block':'none';$('#qBody').required=!isObj};$('#addObjectiveQ').onclick=addObjectiveQuestion;addObjectiveQuestion();
- $('#questionForm').onsubmit=async e=>{e.preventDefault();const to=$('#qStaff').value,title=$('#qTitle').value.trim(),isObj=type.value==='objective';if(!to||!staffById(to)||!title)return;let payload={title,to,by:S.me.id,due:$('#qDue').value||'',answer:'',status:'menunggu',at:now()};if(isObj){const nodes=[...objList.querySelectorAll('[data-objective-item]')];const questions=nodes.map(n=>({text:n.querySelector('[data-oq-text]').value.trim(),options:[0,1,2,3].map(i=>n.querySelector(`[data-oq-option="${i}"]`).value.trim()),correct:n.querySelector('[data-oq-correct]').value}));if(!questions.length||questions.some(x=>!x.text||x.options.some(o=>!o))){toast('Lengkapkan semua soalan dan pilihan jawapan.','err');return}payload.type='objective';payload.questions=questions}else{const body=$('#qBody').value.trim();if(!body){toast('Masukkan soalan.','err');return}payload.type='subjective';payload.body=body}
- const id=uid();if(await safe(Store.set('soalan/'+id,payload),'Tugasan berjaya dihantar kepada '+nameOf(to))){logAct('hantar tugasan',nameOf(to)+' · '+title);rerender(true)}
+ const recipientMode=$('#qRecipientMode'),rankWrap=$('#qRankWrap'),peopleWrap=$('#qPeopleWrap');recipientMode.onchange=()=>{rankWrap.style.display=recipientMode.value==='rank'?'block':'none';peopleWrap.style.display=recipientMode.value==='people'?'block':'none';$('#qRank').required=recipientMode.value==='rank';$('#qPeople').required=recipientMode.value==='people'};
+ $('#questionForm').onsubmit=async e=>{e.preventDefault();const title=$('#qTitle').value.trim(),isObj=type.value==='objective';if(!title)return;let recipients=[];if(!editingTask){if(recipientMode.value==='all')recipients=staff.filter(x=>x.active!==false);else if(recipientMode.value==='rank'){const role=$('#qRank').value;if(!role){toast('Sila pilih pangkat.','err');return}recipients=staff.filter(x=>x.active!==false&&x.role===role)}else{const ids=[...$('#qPeople').selectedOptions].map(o=>o.value);if(!ids.length){toast('Sila pilih sekurang-kurangnya seorang staff.','err');return}recipients=staff.filter(x=>x.active!==false&&ids.includes(x.id))}if(!recipients.length){toast('Tiada penerima aktif yang sepadan dengan pilihan.','err');return}}const scheduleValue=$('#qSchedule').value;const sendAt=scheduleValue?new Date(scheduleValue).getTime():0;if(scheduleValue&&(!Number.isFinite(sendAt)||sendAt<=Date.now())){toast('Pilih tarikh dan masa pada masa hadapan.','err');return}let payload={title,by:editingTask?.by||S.me.id,due:$('#qDue').value||'',sendAt,at:editingTask?.at||now()};if(isObj){const nodes=[...objList.querySelectorAll('[data-objective-item]')];const questions=nodes.map(n=>({text:n.querySelector('[data-oq-text]').value.trim(),options:[0,1,2,3].map(i=>n.querySelector(`[data-oq-option="${i}"]`).value.trim()),correct:n.querySelector('[data-oq-correct]').value}));if(!questions.length||questions.some(x=>!x.text||x.options.some(o=>!o))){toast('Lengkapkan semua soalan dan pilihan jawapan.','err');return}payload.type='objective';payload.questions=questions}else{const body=$('#qBody').value.trim();if(!body){toast('Masukkan soalan.','err');return}payload.type='subjective';payload.body=body}
+ if(editingTask){const targets=editingTask.batchId?S.soalan.filter(x=>x.batchId===editingTask.batchId):[S.soalan.find(x=>x.id===editingTask.id)].filter(Boolean);if(targets.some(x=>x.status==='dijawab'||x.answer)){toast('Tugasan tidak boleh diedit kerana sekurang-kurangnya seorang staff sudah menjawab.','err');return}const batch=Store.mode==='firebase'?Store.fs.batch():null;for(const target of targets){const item={...target,...payload,status:payload.sendAt&&Number(payload.sendAt)>Date.now()?'dijadualkan':'menunggu',type:payload.type,questions:payload.questions||undefined,body:payload.body||undefined};if(!payload.questions)delete item.questions;if(!payload.body)delete item.body;if(batch)batch.set(Store.fs.doc('soalan/'+target.id),item);else await Store.set('soalan/'+target.id,item)}const ok=batch?await safe(batch.commit(),'Tugasan berjaya dikemas kini'):true;if(ok){logAct('edit tugasan',title);toast('Tugasan berjaya dikemas kini.','ok');rerender(true)}return}
+ const batchId=uid();const batch=Store.mode==='firebase'?Store.fs.batch():null;for(const recipient of recipients){const id=uid();const item={...payload,batchId,to:recipient.id,answer:'',status:sendAt?'dijadualkan':'menunggu'};if(batch)batch.set(Store.fs.doc('soalan/'+id),item);else await Store.set('soalan/'+id,item)}const ok=batch?await safe(batch.commit(),'Tugasan berjaya dihantar kepada '+recipients.length+' staff'):true;if(ok){if(!batch)toast(sendAt?'Tugasan dijadualkan kepada '+recipients.length+' staff.':'Tugasan berjaya dihantar kepada '+recipients.length+' staff','ok');logAct('hantar tugasan',recipients.length+' staff · '+title);rerender(true)}
  };
+ $$('[data-qedit]').forEach(b=>b.onclick=()=>{const q=S.soalan.find(x=>x.id===b.dataset.qedit);if(!q||!bolehUrusSoalan())return;const targets=q.batchId?S.soalan.filter(x=>x.batchId===q.batchId):[q];if(targets.some(x=>x.status==='dijawab'||x.answer)){toast('Tugasan dikunci kerana sekurang-kurangnya seorang staff sudah menjawab.','err');return}editingTask=q;$('#qTitle').value=q.title||'';$('#qDue').value=q.due||'';$('#qSchedule').value=q.sendAt?(()=>{const d=new Date(Number(q.sendAt));const pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())})():'';type.value=q.type==='objective'?'objective':'subjective';type.onchange();$('#qBody').value=q.body||'';objList.innerHTML='';objCount=0;if(q.type==='objective'&&Array.isArray(q.questions)){q.questions.forEach(item=>{addObjectiveQuestion();const node=objList.lastElementChild;node.querySelector('[data-oq-text]').value=item.text||'';(item.options||[]).forEach((v,i)=>{const input=node.querySelector(`[data-oq-option="${i}"]`);if(input)input.value=v});node.querySelector('[data-oq-correct]').value=item.correct||'A';node.open=true})}else if(q.type==='objective')addObjectiveQuestion();recipientMode.disabled=true;$('#qRank').disabled=true;$('#qPeople').disabled=true;$('#qDue').focus();const details=$('.q-create');details.open=true;details.querySelector('summary span').textContent='✎ Edit tugasan / tambah soalan';const submit=$('#questionForm button[type=submit]')||$('#questionForm button.btn.red');submit.textContent='Simpan perubahan tugasan';let cancel=$('#cancelQuestionEdit');if(!cancel){cancel=document.createElement('button');cancel.type='button';cancel.id='cancelQuestionEdit';cancel.className='btn ghost';cancel.textContent='Batal edit';submit.after(cancel);cancel.onclick=()=>rerender(true)}toast('Edit tugasan ini. Penerima asal akan dikekalkan.','ok')});
  $$('[data-qdel]').forEach(b=>b.onclick=async()=>{const q=S.soalan.find(x=>x.id===b.dataset.qdel);if(!q||!bolehUrusSoalan())return;if(confirm('Padam tugasan ini?')){if(await safe(Store.del('soalan/'+q.id),'Tugasan dipadam'))logAct('padam soalan',q.title)}});
 };
 
@@ -3086,7 +3448,7 @@ R.staff=el=>{
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>Urus Staff</h2><p class="muted">Tambah staff baru, naikkan atau turunkan jabatan, dan nyahaktifkan akaun. Semua perubahan direkod dalam log.</p></div><button class="btn red" id="addS">+ Tambah staff</button></div>
  <div style="max-width:320px;margin-bottom:12px"><input type="text" id="ssq" placeholder="Cari nama atau username" value="${esc(S.ui.sq||'')}" aria-label="Cari staff"></div>
  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Staff</th><th>Username</th><th>Jabatan</th><th>Unit</th><th>Status</th><th></th></tr></thead><tbody>${list.map(s=>`<tr style="${s.active===false?'opacity:.5':''}"><td><div class="row" style="flex-wrap:nowrap">${av(s,'sm')}<b>${esc(s.name)}</b>${s.dev?'<span class="chip maroon">DEV</span>':''}${cdChip(s)}</div></td><td class="mono">@${esc(s.username)}</td>
- <td><select data-role="${esc(s.id)}" style="min-width:170px">${ROLES.map(r=>`<option ${r===s.role?'selected':''}>${r}</option>`).join('')}</select></td>
+ <td><select data-role="${esc(s.id)}" style="min-width:170px">${ROLES.map(r=>`<option ${r===s.role?'selected':''}>${roleLabel(r)}</option>`).join('')}</select></td>
  <td><div class="stack" style="gap:5px;min-width:190px"><label class="row" style="font-size:13px;flex-wrap:nowrap"><input type="checkbox" data-heli="${esc(s.id)}" ${(s.unit||[]).some(u=>/BLOODWING/i.test(u))?'checked':''}> Bloodwings</label><select data-heli-role="${esc(s.id)}" ${(s.unit||[]).some(u=>/BLOODWING/i.test(u))?'':'disabled'}><option value="BLOODWINGS" ${((s.unit||[])[0]||'')==='BLOODWINGS'?'selected':''}>Bloodwings</option><option value="TIMBALAN KETUA BLOODWINGS" ${((s.unit||[])[0]||'')==='TIMBALAN KETUA BLOODWINGS'?'selected':''}>Timbalan Ketua Bloodwings</option><option value="KETUA BLOODWINGS" ${((s.unit||[])[0]||'')==='KETUA BLOODWINGS'?'selected':''}>Ketua Bloodwings</option></select></div></td>
  <td><select data-stat="${esc(s.id)}" class="stat-sel stat-${staffStatus(s)}" aria-label="Status ${esc(s.name)}"><option value="aktif" ${staffStatus(s)==='aktif'?'selected':''}>✅ ${L('Aktif','Aktif')}</option><option value="cd" ${staffStatus(s)==='cd'?'selected':''}>⏸️ CD (${L('cooldown','cooldown')})</option><option value="nonaktif" ${staffStatus(s)==='nonaktif'?'selected':''}>⛔ ${L('Tidak aktif','Nonaktif')}</option></select></td><td><div class="row" style="flex-wrap:nowrap"><button class="btn sm ghost" data-ed="${esc(s.id)}">Edit</button></div></td></tr>`).join('')}</tbody></table></div>`;
  const sq=$('#ssq');let t;sq.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{S.ui.sq=sq.value;rerender(true);const n=$('#ssq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
@@ -3098,7 +3460,7 @@ R.staff=el=>{
   if(await safe(Store.update('staff/'+s.id,d),v==='cd'?L('Status CD (cooldown) disimpan','Status CD (cooldown) disimpan'):v==='nonaktif'?'Akaun dinyahaktifkan':'Akaun diaktifkan'))logAct(v==='cd'?'staff CD (cooldown)':v==='nonaktif'?'nyahaktif staff':'aktifkan staff',s.name)});
  const form=(s)=>modal(`<h3>${s?'Edit':'Tambah'} staff</h3><form class="stack" style="margin-top:12px"><div class="field"><label for="sn">Nama paparan</label><input type="text" id="sn" value="${esc(s?.name||'')}" placeholder="cth: DR. HELLINA" required></div>
  <div class="field"><label for="su">Username log masuk</label><input type="text" id="su" value="${esc(s?.username||'')}" placeholder="huruf kecil, tanpa ruang" required pattern="[a-z0-9._]+"></div>
- <div class="field"><label for="sr">Jabatan</label><select id="sr">${ROLES.map(r=>`<option ${r===(s?.role||'INTERN')?'selected':''}>${r}</option>`).join('')}</select></div>
+ <div class="field"><label for="sr">Jabatan</label><select id="sr">${ROLES.map(r=>`<option ${r===(s?.role||'INTERN')?'selected':''}>${roleLabel(r)}</option>`).join('')}</select></div>
  ${isDev()?`<label class="row" style="font-size:13px"><input type="checkbox" id="sdv" ${s?.dev?'checked':''}> Akses developer</label>`:''}
  ${s?.pinHash?'<label class="row" style="font-size:13px"><input type="checkbox" id="srp"> Reset PIN staff ini</label>':''}
  <div class="row"><button class="btn red">Simpan</button><button type="button" class="btn ghost" data-close>Batal</button></div><p class="muted" style="font-size:12px" id="smsg"></p></form>`,(m,close)=>{$('form',m).onsubmit=async e=>{e.preventDefault();
@@ -3129,7 +3491,7 @@ R.pantau=el=>{
 R.dev=el=>{
  const bugs=[...S.bugs].sort((a,b)=>(a.status==='selesai')-(b.status==='selesai')||b.at-a.at);
  el.innerHTML=`<div class="page-h"><div class="grow"><h2>Panel Pembangun</h2><p class="muted">${L(`Khas untuk ${esc(S.me.name)}. Uji paparan setiap jabatan, urus laporan bug, dan semak log.`,`Khusus untuk ${esc(S.me.name)}. Uji tampilan tiap jabatan, kelola laporan bug, dan cek log.`)}</p></div></div>
- <div class="grid g3" style="margin-bottom:16px"><div class="card maroon"><h3>Lihat sebagai</h3><p style="opacity:.8;font-size:13px;margin:6px 0 10px">Uji apa yang jabatan lain nampak.</p><select id="va"><option value="">Saya sendiri (akses penuh)</option>${ROLES.map(r=>`<option ${S.viewAs===r?'selected':''}>${r}</option>`).join('')}</select></div>
+ <div class="grid g3" style="margin-bottom:16px"><div class="card maroon"><h3>Lihat sebagai</h3><p style="opacity:.8;font-size:13px;margin:6px 0 10px">Uji apa yang jabatan lain nampak.</p><select id="va"><option value="">Saya sendiri (akses penuh)</option>${ROLES.map(r=>`<option ${S.viewAs===r?'selected':''}>${roleLabel(r)}</option>`).join('')}</select></div>
  <div class="card"><h3>Status data</h3><div class="list" style="margin-top:10px;font-size:13px"><div>Mod: <b>${Store.mode==='firebase'?'Dikongsi (Firebase)':Store.mode==='remote'?'Dikongsi (claude db)':'Demo (browser ini)'}</b></div><div>Staff: <b>${S.staff.length}</b> · Mesej: <b>${S.chat.length}</b> · Log: <b>${S.log.length}</b></div></div></div>
  <div class="card butter"><h3>Alat</h3><div class="row" style="margin-top:10px"><button class="btn sm" id="exp">Salin semua data (JSON)</button><button class="btn sm ghost" id="clrChat">Kosongkan chat</button><button class="btn sm ghost" id="clrLog">Kosongkan log</button>${Store.mode==='local'?'<button class="btn sm red" id="rstDemo">Reset demo</button>':''}</div></div></div>
  <div class="card" id="roleManager" style="margin-bottom:16px"><div class="card-h"><div class="grow"><h3>🧩 Urus Role / Jawatan</h3><p class="muted" style="font-size:13px">Developer boleh tambah jabatan, edit nama dan singkatan, tetapkan tahap akses serta susun kedudukan jabatan. </p></div><span class="chip butter">Custom role</span></div>
@@ -3215,7 +3577,7 @@ async function resetToNewOwner(){
  const touch=()=>{const wasLoaded=S.loaded&&!!$('.shell');if(!S.loaded){S.loaded=true;clearTimeout(timer);const sid=LS.get('kkb_session',null);const s=S.staff.find(x=>x.id===sid&&x.active!==false);if(s){S.me=s}}
   if(S.me){const fresh=staffById(S.me.id);if(!fresh||fresh.active===false){S.me=null;LS.set('kkb_session',null)}else S.me=fresh}
   if(S.me){if(!wasLoaded)rerender();else onData('staff')}else if(first){first=false;const m=$('#lmsg');m&&(m.textContent='')}};
- Store.watchCol('staff',{},d=>{for(const x of d){let next=null;if(x.role==='TIMBALAN PENGARAH'||x.role==='TIMBALAN KETUA PENGARAH')next='TIMBALAN PENGARAH I';else if(x.role==='TIMBALAN KETUA PENGARAH II')next='TIMBALAN PENGARAH II';if(next){x.role=next;Store.update('staff/'+x.id,{role:next}).catch(()=>{})}}S.staff=d;touch()});
+ Store.watchCol('staff',{},d=>{for(const x of d){const next=normalizeRole(x.role);if(next&&next!==x.role){x.role=next;Store.update('staff/'+x.id,{role:next}).catch(e=>console.warn('Migrasi role lama gagal untuk',x.id,e))}}S.staff=d;touch()});
  Store.watchCol('iban',{},d=>{S.iban=Object.fromEntries(d.map(x=>[x.id,x]));onData('iban')});
  Store.watchCol('pukat',{},d=>{S.pukat=d;onData('pukat')});
  Store.watchCol('storage',{orderBy:'at',dir:'desc',limit:200},d=>{S.storage=d;onData('storage')});
@@ -3245,5 +3607,269 @@ async function resetToNewOwner(){
  Store.watchDoc('content/rankColors',d=>{S.rankColors={...DEFAULT_RANK_COLORS,...((d&&d.colors)||{})};onData('rankColors')});
 })();
 </script>
+
+<script id="kkb-ultimate-fx-script">
+(()=>{
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const canvas=document.createElement('canvas');canvas.id='kkbFX';document.body.prepend(canvas);
+ const scan=document.createElement('div');scan.id='kkbScan';document.body.append(scan);
+ const vignette=document.createElement('div');vignette.id='kkbVignette';document.body.append(vignette);
+ const tag=document.createElement('div');tag.id='kkbFxTag';tag.textContent='KKB // COMMAND INTERFACE';document.body.append(tag);
+ const toggle=document.createElement('button');toggle.id='kkbFxToggle';toggle.type='button';toggle.textContent='✦ FX LITE';toggle.setAttribute('aria-label','Hidup atau matikan efek visual');document.body.append(toggle);
+ let enabled=!reduce,ctx=canvas.getContext('2d',{alpha:true}),w=0,h=0,dpr=1,particles=[],raf=0,last=0;
+ function resize(){
+  dpr=Math.min(devicePixelRatio||1,1.15);w=innerWidth;h=innerHeight;
+  canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(18,Math.max(9,Math.floor(w*h/65000)));
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,r:Math.random()*1.25+.4,a:Math.random()*.28+.12}));
+ }
+ function draw(t){
+  if(!enabled)return;
+  if(t-last<50){raf=requestAnimationFrame(draw);return;} // maksimum lebih kurang 20 FPS
+  last=t;ctx.clearRect(0,0,w,h);
+  for(const p of particles){
+   p.x+=p.vx;p.y+=p.vy;
+   if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+   ctx.fillStyle=`rgba(255,45,72,${p.a})`;ctx.fill();
+  }
+  raf=requestAnimationFrame(draw);
+ }
+ function start(){
+  cancelAnimationFrame(raf);
+  if(enabled){canvas.style.display='block';scan.style.display='block';last=0;raf=requestAnimationFrame(draw);}
+  else{ctx.clearRect(0,0,w,h);canvas.style.display='none';scan.style.display='none';}
+ }
+ toggle.addEventListener('click',()=>{enabled=!enabled;toggle.textContent=enabled?'✦ FX LITE':'✧ FX OFF';tag.textContent=enabled?'KKB // COMMAND INTERFACE':'KKB // LOW VISUAL MODE';start()});
+ addEventListener('resize',resize,{passive:true});resize();start();
+ // Ripple hanya untuk butang yang diklik; elak kesan berat pada keseluruhan dokumen.
+ document.addEventListener('click',e=>{
+  if(!enabled||reduce)return;
+  const el=e.target.closest('button,.btn,.iconbtn,.nav a');if(!el)return;
+  const r=el.getBoundingClientRect(),size=Math.min(Math.max(r.width,r.height)*.55,70);
+  const sp=document.createElement('span');sp.className='kkb-ripple';
+  sp.style.width=sp.style.height=size+'px';sp.style.left=(e.clientX-r.left-size/2)+'px';sp.style.top=(e.clientY-r.top-size/2)+'px';
+  if(getComputedStyle(el).position==='static')el.style.position='relative';
+  el.style.overflow='hidden';el.append(sp);setTimeout(()=>sp.remove(),500);
+ },{capture:true,passive:true});
+})();
+</script>
+
+<script id="kkb-smooth-upgrade-js">
+(()=>{
+ const boot=document.getElementById('kkb-boot'),status=document.getElementById('kkb-boot-status');
+ const line=document.getElementById('kkb-scrollline'),top=document.getElementById('kkb-topbtn');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const started=Date.now(),minimum=1900,maximum=15000;
+ let finished=false,ready=false;
+ const messages=['Menyediakan sistem KKB...','Menyambungkan pangkalan data...','Memuatkan maklumat kakitangan...','Menyediakan paparan dashboard...'];
+ let msgIndex=0;
+ const msgTimer=setInterval(()=>{if(!finished&&status){msgIndex=(msgIndex+1)%messages.length;status.textContent=messages[msgIndex]}},850);
+ function finish(){
+  if(finished||!ready||Date.now()-started<minimum)return;
+  finished=true;clearInterval(msgTimer);
+  if(status)status.textContent='Sistem sedia digunakan';
+  setTimeout(()=>boot&&boot.classList.add('done'),reduced?0:350);
+ }
+ const poll=setInterval(()=>{
+  try{if(typeof S!=='undefined'&&S.loaded)ready=true}catch(e){}
+  if(Date.now()-started>=maximum)ready=true;
+  if(ready&&Date.now()-started>=minimum){clearInterval(poll);finish()}
+ },120);
+ // Jika skrip aplikasi gagal dimuat, jangan biarkan skrin menutup kandungan selama-lamanya.
+ setTimeout(()=>{ready=true;if(Date.now()-started>=minimum){clearInterval(poll);finish()}},maximum);
+ let ticking=false;
+ const update=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  if(line)line.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+  if(top)top.classList.toggle('show',scrollY>420);
+  ticking=false;
+ };
+ addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});
+ update();
+ if(top)top.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+})();
+</script>
+
+<style id="kkb-login-welcome-style">
+#kkb-welcome{position:fixed;inset:0;z-index:1000001;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 42%,rgba(173,20,48,.28),transparent 48%),linear-gradient(145deg,#07090e,#11141d 58%,#080a10);color:#fff;opacity:0;visibility:hidden;transition:opacity .32s ease,visibility .32s ease}
+#kkb-welcome.show{opacity:1;visibility:visible}
+#kkb-welcome .kw-card{width:min(460px,100%);padding:38px 28px;text-align:center;border:1px solid rgba(255,85,110,.25);border-radius:25px;background:#111722;box-shadow:0 24px 70px #0009,0 0 45px #b31b3922}
+#kkb-welcome .kw-mark{width:78px;height:78px;margin:0 auto 20px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#ed334b,#761023);font-size:25px;font-weight:900;box-shadow:0 0 32px #e72c4366;animation:kwPulse 1.8s ease-in-out infinite}
+#kkb-welcome .kw-kicker{font-size:10px;letter-spacing:3px;color:#ff8999;font-weight:800}
+#kkb-welcome h2{font-size:clamp(22px,5vw,30px);margin:12px 0 7px;overflow-wrap:anywhere}
+#kkb-welcome p{font-size:12px;letter-spacing:1px;color:#b7bac5;margin:0}
+#kkb-welcome .kw-line{height:4px;margin:25px auto 0;max-width:260px;border-radius:9px;background:#ffffff18;overflow:hidden}
+#kkb-welcome .kw-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9f142b,#ff6477,#fff);box-shadow:0 0 12px #ff405b;animation:kwProgress 2.2s ease forwards}
+@keyframes kwPulse{50%{transform:scale(1.045);box-shadow:0 0 42px #e72c4388}}
+@keyframes kwProgress{to{width:100%}}
+@media(prefers-reduced-motion:reduce){#kkb-welcome .kw-mark{animation:none}#kkb-welcome .kw-line span{animation-duration:.01ms}}
+</style>
+<script id="kkb-login-welcome-script">
+(()=>{
+ let busy=false;
+ window.showKkbWelcome=(rawName,done)=>{
+  if(busy){done&&done();return}busy=true;
+  const fullName=String(rawName||'').trim();
+  // Paparkan dan sebut gelaran sahaja; nama anggota tidak digunakan.
+  const firstWord=fullName.replace(/\s+/g,' ').split(' ')[0]||'';
+  const titleMatch=/^(nurse|sir|madam)$/i.test(firstWord);
+  const greetingTitle=titleMatch?firstWord.replace(/^nurse$/i,'Nurse').replace(/^sir$/i,'Sir').replace(/^madam$/i,'Madam'):'Anggota KKB';
+  let el=document.getElementById('kkb-welcome');
+  if(!el){el=document.createElement('div');el.id='kkb-welcome';el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.innerHTML='<div class="kw-card"><div class="kw-mark">KKB</div><div class="kw-kicker">KEMENTERIAN KESIHATAN BLOODLINE</div><h2></h2><p>SEDANG MENYEDIAKAN DASHBOARD ANDA</p><div class="kw-line"><span></span></div></div>';document.body.append(el)}
+  el.querySelector('h2').textContent='Selamat datang, '+greetingTitle+'!';
+  const bar=el.querySelector('.kw-line span');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='kwProgress 2.2s ease forwards';
+  requestAnimationFrame(()=>el.classList.add('show'));
+  // Ucapan suara menggunakan suara terbina dalam browser; login ialah interaksi pengguna.
+  try{if('speechSynthesis'in window){speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance('Selamat datang, '+greetingTitle+'. Selamat bertugas.');utter.lang='ms-MY';utter.rate=.94;utter.pitch=1;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>/^ms(-|_)/i.test(v.lang))||voices.find(v=>/^id(-|_)/i.test(v.lang));if(voice)utter.voice=voice;speechSynthesis.speak(utter)}}catch(e){console.warn('Suara alu-aluan tidak tersedia',e)}
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{busy=false;done&&done()},340)},2300);
+ };
+})();
+</script>
+
+<style id="kkb-visible-cinematic-page-titles">
+html,body{background:#080711!important}
+body::before{
+  content:""!important;position:fixed!important;inset:-18%!important;z-index:-2!important;
+  pointer-events:none!important;display:block!important;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(255,20,65,.55) 0%,transparent 31%),
+    radial-gradient(ellipse at 88% 22%,rgba(150,15,65,.48) 0%,transparent 30%),
+    radial-gradient(ellipse at 72% 88%,rgba(255,35,75,.34) 0%,transparent 34%),
+    radial-gradient(ellipse at 18% 82%,rgba(95,20,105,.35) 0%,transparent 30%),
+    linear-gradient(130deg,#080711 0%,#1b0b19 48%,#080d19 100%)!important;
+  background-size:160% 160%!important;
+  animation:kkbBgPulse 16s ease-in-out infinite alternate!important;
+}
+body::after{
+  content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;
+  pointer-events:none!important;display:block!important;opacity:.42!important;
+  background:
+    linear-gradient(rgba(255,45,80,.17) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,45,80,.17) 1px,transparent 1px),
+    radial-gradient(circle at 50% 45%,transparent 0 25%,rgba(0,0,0,.28) 80%)!important;
+  background-size:38px 38px,38px 38px,100% 100%!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 75%,transparent 100%)!important;
+}
+@keyframes kkbBgPulse{
+  0%{transform:translate3d(-2%,0,0) scale(1);filter:hue-rotate(-8deg) brightness(.9)}
+  100%{transform:translate3d(2%,1%,0) scale(1.08);filter:hue-rotate(9deg) brightness(1.18)}
+}
+.shell,.main{background:transparent!important}
+.page{background:rgba(7,8,18,.25)!important}
+.rail,.topbar{backdrop-filter:blur(18px)!important;background:rgba(8,8,18,.88)!important}
+.page-title-banner{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;
+  margin:0 0 22px;padding:20px 24px;border-radius:20px;
+  border:1px solid rgba(255,65,95,.55);
+  background:linear-gradient(110deg,rgba(104,8,35,.86),rgba(22,12,31,.92) 55%,rgba(8,22,38,.88));
+  box-shadow:0 12px 38px rgba(0,0,0,.28),0 0 28px rgba(230,20,65,.18),inset 0 1px rgba(255,255,255,.09);
+}
+.page-title-banner::before{
+  content:"";position:absolute;width:230px;height:230px;right:-65px;top:-130px;border-radius:50%;
+  border:1px solid rgba(255,85,115,.38);box-shadow:0 0 0 18px rgba(255,50,90,.045),0 0 0 38px rgba(255,50,90,.035);
+}
+.page-title-icon{
+  width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;
+  border-radius:16px;font-size:27px;background:rgba(255,35,75,.15);
+  border:1px solid rgba(255,100,125,.5);box-shadow:0 0 22px rgba(255,25,70,.22);
+}
+.page-title-copy{position:relative;z-index:1;min-width:0}
+.page-title-copy small{display:block;color:#ff9eae;font-size:10px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:5px}
+.page-title-copy h1{margin:0;color:#fff!important;font-size:clamp(21px,3vw,30px);font-weight:950;letter-spacing:.3px;text-shadow:0 2px 18px rgba(255,30,75,.3)}
+.page-title-copy p{margin:5px 0 0;color:rgba(255,255,255,.72);font-size:12px}
+@media(max-width:600px){.page-title-banner{padding:15px 16px;margin-bottom:16px}.page-title-icon{width:46px;height:46px;flex-basis:46px}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+</style>
+
+
+<style id="kkb-medical-atmosphere-effects">
+/* MEDICAL / EMERGENCY RESPONSE VISUAL IDENTITY */
+body{
+  --medic-red:#ef334b;
+  --medic-red-soft:rgba(239,51,75,.18);
+  --medic-cyan:#69dce8;
+}
+/* Subtle medical cross watermark in the page background */
+body::before{
+  background-image:
+    radial-gradient(ellipse at 12% 18%,rgba(255,20,65,.52) 0%,transparent 31%),
+    radial-gradient(ellipse at 88% 22%,rgba(150,15,65,.43) 0%,transparent 30%),
+    radial-gradient(ellipse at 72% 88%,rgba(255,35,75,.30) 0%,transparent 34%),
+    radial-gradient(ellipse at 18% 82%,rgba(95,20,105,.30) 0%,transparent 30%),
+    linear-gradient(130deg,#080711 0%,#1b0b19 48%,#080d19 100%)!important;
+}
+.page-title-banner{
+  border-color:rgba(239,51,75,.65)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.30),0 0 30px rgba(239,51,75,.20),inset 0 1px rgba(255,255,255,.10)!important;
+}
+.page-title-banner::after{
+  content:"✚";
+  position:absolute;right:28px;top:50%;transform:translateY(-50%);
+  color:rgba(255,255,255,.10);font-size:78px;font-weight:900;
+  text-shadow:0 0 26px rgba(239,51,75,.35);
+  animation:kkbMedicCrossPulse 3.8s ease-in-out infinite;
+  pointer-events:none;
+}
+.page-title-icon{
+  color:#fff!important;
+  background:linear-gradient(145deg,rgba(239,51,75,.34),rgba(90,15,40,.22))!important;
+  border-color:rgba(255,105,125,.65)!important;
+  box-shadow:0 0 0 5px rgba(239,51,75,.055),0 0 25px rgba(239,51,75,.25)!important;
+  animation:kkbMedicIconPulse 3s ease-in-out infinite;
+}
+/* Glass panels with a clean clinical-red edge */
+.card,.panel,.stat-card,.section-card,.content-card{
+  border-color:rgba(239,75,95,.20)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.035)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+.card:hover,.panel:hover,.stat-card:hover,.section-card:hover,.content-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,85,110,.48)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.25),0 0 22px rgba(239,51,75,.10)!important;
+}
+/* Animated pulse accent on primary actions */
+button.primary,.btn-primary,.button-primary,[class*="btn-primary"]{
+  box-shadow:0 0 0 1px rgba(255,255,255,.06),0 5px 18px rgba(220,25,60,.22);
+}
+button.primary:hover,.btn-primary:hover,.button-primary:hover,[class*="btn-primary"]:hover{
+  box-shadow:0 0 0 1px rgba(255,130,145,.22),0 0 24px rgba(239,51,75,.28);
+}
+/* A small medical signal line under page headings */
+.page-title-copy h1{
+  position:relative;
+  text-shadow:0 2px 18px rgba(255,30,75,.34);
+}
+.page-title-copy h1::after{
+  content:"";
+  display:block;width:clamp(70px,12vw,128px);height:3px;margin-top:8px;border-radius:5px;
+  background:linear-gradient(90deg,#ff304f,#ff8b9b,transparent);
+  box-shadow:0 0 12px rgba(255,48,79,.55);
+  transform-origin:left;animation:kkbMedicLine 3.5s ease-in-out infinite;
+}
+@keyframes kkbMedicCrossPulse{
+  0%,100%{opacity:.42;filter:drop-shadow(0 0 3px rgba(239,51,75,.25))}
+  50%{opacity:.9;filter:drop-shadow(0 0 16px rgba(239,51,75,.65))}
+}
+@keyframes kkbMedicIconPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(239,51,75,.045),0 0 12px rgba(239,51,75,.16)}
+  50%{box-shadow:0 0 0 7px rgba(239,51,75,.08),0 0 25px rgba(239,51,75,.32)}
+}
+@keyframes kkbMedicLine{
+  0%,100%{opacity:.65;transform:scaleX(.72)}
+  50%{opacity:1;transform:scaleX(1)}
+}
+@media(max-width:600px){
+  .page-title-banner::after{right:14px;font-size:56px}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-title-banner::after,.page-title-icon,.page-title-copy h1::after{animation:none!important}
+  .card,.panel,.stat-card,.section-card,.content-card{transition:none!important}
+}
+</style>
+
 </body>
 </html>
