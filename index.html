@@ -1943,6 +1943,59 @@ body::after{
 }
 </style>
 
+
+<style id="kkb-mobile-stability-final">
+/* Final mobile stability layer: override conflicting legacy responsive rules */
+@media (max-width: 900px) {
+  html, body { width:100%; min-width:0; overflow-x:clip; }
+  body { position:relative; overscroll-behavior-x:none; }
+  #app { width:100%; min-width:0; min-height:100vh; }
+  .shell { display:block!important; width:100%!important; min-width:0!important; height:auto!important; min-height:100vh!important; overflow:visible!important; }
+  .main { display:block!important; box-sizing:border-box!important; width:100%!important; max-width:100%!important; min-width:0!important; height:auto!important; min-height:100vh!important; margin:0!important; padding:12px 12px calc(92px + env(safe-area-inset-bottom))!important; overflow:visible!important; }
+  #page, #page > *, .page, .topbar, .page-h, .page-title-banner { box-sizing:border-box; min-width:0!important; max-width:100%!important; }
+  .rail { position:fixed!important; inset:0 auto 0 0!important; display:flex!important; flex-direction:column!important; width:min(310px,88vw)!important; max-width:88vw!important; height:100vh!important; max-height:100vh!important; margin:0!important; border-radius:0 20px 20px 0!important; overflow:hidden!important; transform:translate3d(-110%,0,0)!important; transition:transform .22s ease-out!important; z-index:120!important; }
+  body.nav-open .rail { transform:translate3d(0,0,0)!important; }
+  .rail .nav { flex:1 1 auto!important; min-height:0!important; overflow-y:auto!important; overflow-x:hidden!important; -webkit-overflow-scrolling:touch; }
+  .scrim { display:block!important; position:fixed!important; inset:0!important; opacity:0!important; visibility:hidden!important; pointer-events:none!important; z-index:110!important; }
+  body.nav-open .scrim { opacity:1!important; visibility:visible!important; pointer-events:auto!important; }
+  .mobilebar { display:flex!important; position:fixed!important; left:8px!important; right:8px!important; bottom:calc(7px + env(safe-area-inset-bottom))!important; width:auto!important; max-width:none!important; z-index:100!important; box-sizing:border-box!important; overflow-x:auto!important; overflow-y:hidden!important; -webkit-overflow-scrolling:touch; }
+  .mobilebar a,.mobilebar button { flex:1 0 0!important; min-width:48px!important; min-height:48px!important; }
+  .mb-pill { z-index:99!important; bottom:calc(8px + env(safe-area-inset-bottom))!important; }
+  body.mbar-off .mobilebar { pointer-events:none!important; }
+  .topbar { display:flex!important; flex-wrap:wrap!important; gap:8px!important; }
+  .topbar .grow { flex:1 1 100%!important; min-width:0!important; }
+  .row { flex-wrap:wrap!important; min-width:0!important; }
+  .row > * { min-width:0!important; max-width:100%!important; }
+  .grid,.g2,.g3,.g4,.hero,.board,.prof,.snk-wrap { grid-template-columns:minmax(0,1fr)!important; }
+  .card,.panel,.field,.copybox { min-width:0!important; max-width:100%!important; }
+  .tbl-wrap { display:block!important; width:100%!important; max-width:100%!important; overflow-x:auto!important; overflow-y:hidden!important; -webkit-overflow-scrolling:touch!important; }
+  .tbl-wrap table,.tbl { min-width:600px; }
+  .modal-bg { position:fixed!important; inset:0!important; z-index:150!important; overflow-y:auto!important; align-items:flex-end!important; padding:8px!important; }
+  .modal { box-sizing:border-box!important; width:100%!important; max-width:600px!important; max-height:88vh!important; max-height:88dvh!important; overflow:auto!important; overscroll-behavior:contain; }
+  input,select,textarea { box-sizing:border-box!important; max-width:100%!important; font-size:16px!important; }
+  button,a { -webkit-tap-highlight-color:transparent; }
+  .page, .msg, .toast, .ann, .tour-ico { animation:none!important; }
+  .kw-live-grid,.kw-live-metric,.interview-management-shell .card { contain:none!important; }
+}
+@media (max-width:420px) {
+  .main { padding-left:9px!important; padding-right:9px!important; }
+  .mobilebar { gap:2px!important; }
+  .mobilebar b { font-size:9px!important; }
+  .mobilebar span { font-size:17px!important; }
+  .mobilebar a,.mobilebar button { padding-left:2px!important; padding-right:2px!important; }
+  .card { padding:12px!important; }
+  .modal { padding:13px!important; }
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:900px) {
+  .mobilebar { bottom:4px!important; }
+  .mobilebar a,.mobilebar button { min-height:40px!important; }
+  .main { padding-bottom:68px!important; }
+  .modal { max-height:94vh!important; max-height:94dvh!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rail,.mobilebar,.scrim,* { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; }
+}
+</style>
 </head>
 <body>
 <div id="kkb-boot" role="status" aria-label="Memuatkan KKB-HUB-SYSTEM"><div class="boot-card"><div class="boot-mark">KKB</div><h2>KKB-HUB-SYSTEM</h2><p>ULTIMATE CYBER RED EDITION</p><div class="boot-track"><div class="boot-fill"></div></div><div class="boot-status" id="kkb-boot-status">Menyediakan sistem...</div></div></div><div id="kkb-scrollline"></div><button id="kkb-topbtn" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
