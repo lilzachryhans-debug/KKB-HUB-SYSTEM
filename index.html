@@ -1262,6 +1262,222 @@ img.dashboard-crest{display:block!important;visibility:visible!important;positio
 @media(max-width:600px){.kw-medical-equipment{grid-template-columns:1fr}.kw-device-rack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.kw-ecg-wave path,.kw-device{animation:none!important}}
 
+
+
+/* =========================================================
+   KKB-HUB MOBILE FIRST COMPATIBILITY PATCH
+   Optimised for Android phones, iPhone and small tablets
+   ========================================================= */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-padding-bottom:100px;
+}
+body{
+  width:100%;
+  min-width:0;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+#app,.shell,.main,.page,.card,.grid,.stack,.row,
+.login,.login-card,.login-side,.interview-management-shell{
+  min-width:0;
+  max-width:100%;
+}
+img,video,canvas,svg,iframe{
+  max-width:100%;
+}
+button,a,input,select,textarea{
+  touch-action:manipulation;
+}
+input,select,textarea{
+  min-width:0;
+  max-width:100%;
+}
+button,.btn,.iconbtn,.mobilebar a,.mobilebar button{
+  min-height:42px;
+}
+.tbl-wrap{
+  display:block;
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.tbl-wrap table{
+  min-width:560px;
+}
+.modal-bg{
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.modal{
+  width:min(520px,100%);
+  max-height: min(90dvh, 900px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.copybox code,.kw-prev,.mono{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+@media (max-width:900px){
+  html,body,#app{height:auto!important;min-height:100%;overflow-x:hidden}
+  .shell{
+    display:block!important;
+    width:100%;
+    height:auto!important;
+    min-height:100dvh;
+  }
+  .main{
+    width:100%;
+    min-width:0;
+    height:auto!important;
+    min-height:100dvh;
+    overflow:visible!important;
+    padding:12px 14px calc(112px + env(safe-area-inset-bottom))!important;
+  }
+  .rail{
+    position:fixed!important;
+    top:0!important;
+    bottom:0!important;
+    left:0!important;
+    height:100dvh!important;
+    max-height:100dvh;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    z-index:100;
+  }
+  .scrim{z-index:95!important}
+  .mobilebar{
+    position:fixed!important;
+    left:10px!important;
+    right:10px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    width:auto!important;
+    max-width:none!important;
+    z-index:90!important;
+    display:flex!important;
+    align-items:stretch;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .mobilebar::-webkit-scrollbar{display:none}
+  .mobilebar a,.mobilebar button{
+    min-width:0;
+    min-height:48px;
+    flex:1 0 0;
+  }
+  .mb-pill{z-index:89!important}
+  .topbar{width:100%;min-width:0}
+  .topbar .grow{min-width:0;flex:1 1 100%}
+  .page-h{align-items:flex-start}
+  .page-h .grow{min-width:0;width:100%}
+  .hero,.board,.prof,.g2,.g3,.g4,.login,.snk-wrap{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .grid{grid-template-columns:minmax(0,1fr)!important}
+  .row{align-items:stretch}
+  .row>.btn{flex:1 1 auto;justify-content:center}
+  .card{width:100%;padding:15px!important}
+  .login{min-height:100dvh}
+  .login-art{
+    min-height:clamp(190px,32dvh,320px)!important;
+    margin:10px 10px 0!important;
+    border-radius:24px!important;
+  }
+  .login-art .cap{
+    left:18px!important;
+    right:18px!important;
+    bottom:18px!important;
+    max-width:none!important;
+  }
+  .login-art .cap h1{font-size:clamp(30px,9vw,54px)!important}
+  .login-side{padding:22px 16px 32px!important}
+  .login-card{width:100%;max-width:460px}
+  .chat{
+    width:100%;
+    height:calc(100dvh - 245px)!important;
+    min-height:340px;
+    max-height:720px;
+  }
+  .chat-list{padding:16px 10px}
+  .chat-in{flex-wrap:nowrap;min-width:0}
+  .chat-in input{min-width:0;flex:1 1 auto}
+  .kw-live-grid{grid-template-columns:1fr}
+  .kw-radar{margin-inline:auto}
+  .rk-head{grid-template-columns:22px 28px minmax(0,1fr) 70px!important}
+  .rk-bar-wrap{grid-column:3/5;grid-row:2}
+  .snk-wrap{width:100%}
+  .snk-phone{width:100%;max-width:440px;margin-inline:auto}
+  .sim-wrap{width:100%;max-width:100%;min-height:380px}
+  .interview-management-shell{padding:12px!important}
+  .interview-management-shell .card{min-width:0}
+  .modal-bg{padding:10px!important;align-items:center!important}
+  .modal{width:100%!important;max-width:560px;max-height:88dvh!important;padding:16px!important}
+  .toasts{left:10px!important;right:10px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
+  .toast{max-width:none}
+}
+@media (max-width:600px){
+  body{font-size:14px}
+  h1{font-size:clamp(25px,7vw,34px)}
+  h2{font-size:21px}
+  h3{font-size:17px}
+  .main{padding-left:10px!important;padding-right:10px!important}
+  .card{padding:13px!important;border-radius:18px!important}
+  .page-h{gap:9px}
+  .page-h p{font-size:13px}
+  .row{gap:7px}
+  .btn{padding:10px 13px;font-size:13px}
+  .field{min-width:0;width:100%}
+  input[type=text],input[type=password],input[type=date],
+  input[type=datetime-local],input[type=time],input[type=number],
+  select,textarea{
+    width:100%;
+    min-height:44px;
+    padding:11px 12px;
+    font-size:16px!important;
+  }
+  textarea{min-height:100px}
+  .tbl th,.tbl td{white-space:nowrap;font-size:12px}
+  .ann{align-items:flex-start}
+  .ann-date{width:46px;height:52px}
+  .ann-date b{font-size:20px}
+  .notes{grid-template-columns:minmax(0,1fr)!important}
+  .org .node{width:min(100%,290px);min-width:0}
+  .copybox{width:100%;min-width:0}
+  .copybox code{width:100%;min-width:0}
+  .pair-row{align-items:stretch}
+  .pair-row input{flex:1 1 100%;width:100%}
+  .pair-row .pair-area{flex:1 1 100%;width:100%}
+  .sim-hud.tl{max-width:48%}
+  .sim-chat{max-width:calc(100% - 165px)}
+  .sim-act{max-width:calc(100% - 30px)}
+}
+@media (max-width:380px){
+  .main{padding-left:8px!important;padding-right:8px!important}
+  .mobilebar{left:6px!important;right:6px!important;gap:1px!important}
+  .mobilebar b{font-size:8.5px!important}
+  .mobilebar span{font-size:16px!important}
+  .mobilebar a,.mobilebar button{padding:5px 1px!important}
+  .card{padding:11px!important}
+  .btn{padding:9px 10px;font-size:12px}
+  .chat-in .btn{padding:8px 10px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:900px){
+  .login{grid-template-columns:minmax(0,1fr) minmax(280px,1fr)!important}
+  .login-art{min-height:calc(100dvh - 20px)!important}
+  .login-side{padding:12px!important}
+  .mobilebar{bottom:4px!important}
+  .main{padding-bottom:78px!important}
+  .modal{max-height:94dvh!important}
+}
+@supports(padding:max(0px)){
+  .main{padding-bottom:max(112px,calc(92px + env(safe-area-inset-bottom)))}
+}
+
 </style>
 
 <style id="kkb-black-red-white-neon-theme">
